@@ -1,10 +1,10 @@
 // Lexicon home-screen app worker.
 // Own files: cache first, refreshed in the background, so the app opens offline and instantly.
 // Everything else (Wiktionary, translation lookups): straight to the network, never cached.
-const SHELL = 'lexicon-shell-v7';
+const SHELL = 'lexicon-shell-v8';
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(SHELL).then(c => c.addAll(['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.svg'])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(SHELL).then(c => c.addAll(['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.svg'].map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => e.waitUntil((async () => {
@@ -19,7 +19,8 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const cache = await caches.open(SHELL);
     const hit = await cache.match(r, { ignoreSearch: true });
-    const net = fetch(r).then(res => {
+    // cache: 'no-cache' asks the server every time, so a stale browser copy never lands in the shell cache
+    const net = fetch(r.url, { cache: 'no-cache' }).then(res => {
       if (res.ok) cache.put(r, res.clone());
       return res;
     }).catch(() => hit || cache.match('./'));
