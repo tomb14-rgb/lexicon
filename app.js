@@ -52695,7 +52695,7 @@ function LexiconAtlasMission({i,leg,title,onExit,onComplete}){
       F.jsx('p',{className:'lex-atlas-clue',lang:question.kind==='Translate the request'?'en':question.lang,children:question.prompt}),
       F.jsx('div',{className:'lex-relay-options',role:'group','aria-label':'Choose an answer',children:options.map(option=>F.jsx('button',{type:'button',lang:question.kind==='Read the sign'?'en':question.lang,disabled:choice!==null,onClick:()=>setChoice(option),'data-answer':choice!==null&&option===question.answer?'correct':choice===option?'wrong':undefined,children:option},option))}),
       choice!==null&&F.jsxs(F.Fragment,{children:[
-        F.jsx('p',{role:'status',className:'lex-atlas-feedback','data-correct':choice===question.answer,children:(choice===question.answer?'Correct. ':'Not quite. ')+question.note}),
+        F.jsx('p',{role:'status',className:'lex-atlas-feedback','data-correct':choice===question.answer,children:[choice===question.answer?'Correct. ':F.jsxs(F.Fragment,{children:['Not quite. ',F.jsx('strong',{lang:question.kind==='Read the sign'?'en':question.lang,children:question.answer}), ' ']}),question.note]}),
         F.jsx('button',{ref:next,type:'button',onClick:()=>{setAnswers([...answers,choice]);setChoice(null);},children:index===questions.length-1?'See result':'Next clue'})
       ]})
     ]}):F.jsxs(F.Fragment,{children:[

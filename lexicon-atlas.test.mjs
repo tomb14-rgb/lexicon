@@ -8,6 +8,18 @@ assert.equal(STAGES.length,12);
 assert.equal(REGIONS.length,4);
 assert.equal(new Set(STAGES.flatMap(s=>s.questions.map(q=>q.prompt))).size,48);
 assert.equal(atlasQuestions(FINAL_INDEX,0).length,6);
+const clues=[...STAGES.flatMap(s=>s.questions),...atlasQuestions(FINAL_INDEX,0)];
+assert.equal(clues.length,54);
+assert.deepEqual([...new Set(clues.map(q=>q.lang))].sort(),['es','fr']);
+for (const q of clues) {
+  assert.equal(new Set(q.options).size,3);
+  assert(q.options.includes(q.answer));
+  assert(q.note.length>40);
+  if(q.kind==='Fill the gap')assert.equal(q.prompt.split('___').length,2);
+}
+assert.match(atlasQuestions(0,0)[0].prompt,/non assurée/);
+assert.match(STAGES[4].questions[0].prompt,/Parada suprimida/);
+
 assert.equal(atlasStatus(log,0,date).ready,true);
 assert.equal(run(date,1,0),null);
 assert.equal(run(date,0,1),null);
