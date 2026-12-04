@@ -52564,10 +52564,66 @@ function LexiconWordRelay({lang,earned,onExit}){
     ]})
   ]});
 }
+const atlasMarks={
+  compass:'M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2Z M12 7v10M7 12h10',
+  jade:'M3 16h18M5 17v-6m14 6v-6M5 12c4 0 4-5 7-5s3 5 7 5M8 16v-4m8 4v-4',
+  ochre:'M2 14c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3M2 19c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3M12 3v4',
+  coral:'M3 18h18M7 16a5 5 0 0 1 10 0M12 3v4m-7 0 2 3m12-3-2 3M2 13h3m14 0h3',
+  violet:'m2 19 6-10 3 4 4-9 7 15H2Zm10-9 3 1 2-1',
+  sign:'M12 3v18M6 6h12l3 3-3 3H6V6Z',
+  fill:'M3 7h11m3 0h4M3 12h6m3 0h9M3 17h18',
+  reply:'M3 4h18v13H9l-5 4v-4H3V4Zm4 5h10M7 12h7',
+  translate:'M3 7h18m-4-4 4 4-4 4m4 6H3m4-4-4 4 4 4',
+  final:'m12 2 2.5 6.5 7 .5-5.5 4.7 1.8 7-5.8-4-5.8 4 1.8-7L2.5 9l7-.5L12 2Z'
+};
+function LexiconAtlasMark({name, size=26}){
+  return F.jsx('svg',{width:size,height:size,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:'1.4',strokeLinecap:'round',strokeLinejoin:'round','aria-hidden':true,children:F.jsx('path',{d:atlasMarks[name]??atlasMarks.compass})});
+}
+const atlasPoints=[[337,84],[374,110],[382,118],[307,176],[247,207],[141,205],[278,287],[368,215],[346,211],[296,196],[290,218],[302,226]];
+const atlasRoutes=['M266 39Q306 43 337 84T374 110L382 118','M382 118Q348 128 307 176T247 207Q197 195 141 205','M141 205Q190 270 278 287Q363 264 368 215L346 211','M346 211Q319 203 296 196L290 218L302 226'];
+const atlasLabels=[[266,39,'London',-10,-9],[337,84,'Calais',10,-9],[382,118,'Paris',12,6],[307,176,'Bordeaux',-8,-10],[247,207,'Bilbao',-10,15],[141,205,'Santiago',-10,17],[278,287,'València',11,9],[368,215,'Marseille',14,7],[346,211,'Montpellier',5,-12],[296,196,'Pau',-7,-11],[302,226,'Huesca',-7,17]];
+const atlasCoordinates=['50°57′N 1°51′E','48°51′N 2°21′E','48°51′N 2°21′E','44°50′N 0°35′W','43°16′N 2°56′W','42°53′N 8°33′W','39°28′N 0°23′W','43°18′N 5°22′E','43°37′N 3°53′E','43°18′N 0°22′W','42°34′N 0°33′W','42°08′N 0°25′W'];
+function LexiconAtlasMap({region,status}){
+  return F.jsxs('div',{className:'lex-atlas-map-panel',children:[
+    F.jsxs('div',{className:'lex-atlas-map-caption',children:[
+      F.jsx('span',{children:'Route chart / Europe West'}),
+      F.jsx('span',{children:'FR + ES'})
+    ]}),
+    F.jsxs('svg',{className:'lex-atlas-map',viewBox:'72 15 445 303',fill:'none','aria-hidden':true,children:[
+      F.jsx('path',{className:'lex-map-grid',d:'M92 44H500M92 88H500M92 132H500M92 176H500M92 220H500M92 264H500M92 308H500M105 34V308M155 34V308M205 34V308M255 34V308M305 34V308M355 34V308M405 34V308M455 34V308M500 34V308'}),
+      F.jsx('ellipse',{className:'lex-map-grid',cx:320,cy:167,rx:184,ry:118,transform:'rotate(-19 320 167)'}),
+      F.jsx('path',{className:'lex-map-coast',d:'M221 21l17 5 17-11 38 3-6 14-21 7 4 12-9 7-35 3-16 9-16-2 16-9 10-13-5-6 7-9-1-10ZM500 17 458 19 436 33l-19 6-23-1-24 13-25 16-8 17-25 4-20 1-13 9-11-3-10-10-10-1 3 21-14 3-16-8-4 7 18 19 19 4 9 10 24 9 11 17-3 14-16 15-17 1-25-3-19-9-37 0-22 8-24 3-11 14 12 23-5 20 9 12-3 23 14 10 35 6 20-9 26-9 25 0 21-13 15-17-1-12 8-11 18-11 10-16 19-9 22-1 11-8 21-2 18-13 18 2 21-13 20-26 26-16 12-27 21-18 20-6V17Z'}),
+      F.jsx('path',{className:'lex-map-border',d:'M236 195q25-7 43 0t29 7q16 5 31 16M153 231l28 3 8 19-12 22 5 15M427 133l-8 16 24 13 6 16'}),
+      F.jsx('path',{className:'lex-map-border',d:'M334 275l9-11 20-5 7 8-7 10-19 3-10-5ZM413 223l7-1 7 10-6 17-5 2-6-10 3-18Z'}),
+      F.jsx('text',{className:'lex-map-water',x:114,y:146,children:'ATLANTIC'}),
+      F.jsx('text',{className:'lex-map-water',x:365,y:296,children:'MEDITERRANEAN'}),
+      F.jsx('text',{className:'lex-map-water',x:409,y:101,children:'FRANCE'}),
+      F.jsx('text',{className:'lex-map-water',x:202,y:261,children:'SPAIN'}),
+      F.jsx('path',{className:'lex-map-train',d:'M469 47v35m-15-17h30m-21-9 6-9 6 9'}),
+      F.jsx('text',{className:'lex-map-water',x:466,y:42,children:'N'}),
+      ...atlasRoutes.map((d,i)=>F.jsx('path',{d,className:'lex-map-line','data-selected':i===region,'data-clear':status.seals>=(i+1)*3},i)),
+      ...atlasPoints.map(([cx,cy],i)=>F.jsxs('g',{'data-node':i<status.seals?'cleared':i===status.i?'current':'ahead',children:[
+        i===status.i&&F.jsx('circle',{className:'lex-map-halo',cx,cy,r:8}),
+        F.jsx('circle',{className:'lex-map-node',cx,cy,r:i===status.i?4.7:3.1}),
+      ]},i)),
+      ...atlasLabels.map(([x,y,name,dx,dy])=>F.jsx('text',{className:'lex-map-label',x:x+dx,y:y+dy,children:name},name))
+    ]}),
+    F.jsxs('div',{className:'lex-atlas-map-key',children:[
+      F.jsxs('span',{children:[F.jsx('i',{'data-key':'current','aria-hidden':true}),'Selected route']}),
+      F.jsxs('span',{children:[F.jsx('i',{'data-key':'clear','aria-hidden':true}),'Sealed']}),
+      F.jsxs('span',{children:[F.jsx('i',{'data-key':'ahead','aria-hidden':true}),'Ahead']})
+    ]})
+  ]});
+}
 function LexiconAtlas(){
   const xp=V(s=>s.totalXP), ledger=V(s=>s.atlasRecords);
   const [open,setOpen]=y.useState(false),[playing,setPlaying]=y.useState(null),[notice,setNotice]=y.useState('');
   const [today,setToday]=y.useState(()=>cp());
+  const [inspect,setInspect]=y.useState(null), briefing=y.useRef(null), wasPlaying=y.useRef(false);
+  y.useEffect(()=>{
+    if(wasPlaying.current&&!playing)briefing.current?.focus();
+    wasPlaying.current=!!playing;
+  },[playing]);
   y.useEffect(()=>{
     const refresh=()=>setToday(cp());
     const timer=setInterval(refresh,30000);
@@ -52575,6 +52631,7 @@ function LexiconAtlas(){
     return ()=>{clearInterval(timer);window.removeEventListener('focus',refresh);};
   },[]);
   const status=atlasStatus(ledger,xp,today), current=STAGES[status.i], continent=REGIONS[status.region];
+  const selected=inspect??status.region, regionInfo=REGIONS[selected];
   const title=status.finished?'Expedition complete':current?.title??'The Grand Crossing';
   const date=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(status.opens));
   const complete=(i,leg,answers)=>{
@@ -52584,26 +52641,41 @@ function LexiconAtlas(){
   };
   return F.jsxs('section',{className:'lex-atlas','aria-label':'Language Atlas',children:[
     F.jsxs('button',{type:'button',className:'lex-atlas-head','aria-expanded':open,onClick:()=>{setOpen(!open);setPlaying(null);},children:[
-      F.jsx('span',{className:'lex-atlas-compass','aria-hidden':true,children:'✥'}),
-      F.jsxs('span',{children:[F.jsx('strong',{children:'Language Atlas'}),F.jsx('small',{children:'A French and Spanish travel campaign'})]}),
-      F.jsxs('span',{className:'lex-atlas-tally',children:[F.jsx('strong',{children:`${status.seals} / 12`}),F.jsx('small',{children:'weekly seals'})]}),
-      F.jsx('span',{'aria-hidden':true,children:open?'−':'+'})
+      F.jsx('span',{className:'lex-atlas-compass','aria-hidden':true,children:F.jsx(LexiconAtlasMark,{name:'compass',size:35})}),
+      F.jsxs('span',{className:'lex-atlas-brand',children:[F.jsx('small',{className:'lex-atlas-kicker',children:'The field journal · 01'}),F.jsx('strong',{children:'Language Atlas'}),F.jsx('small',{children:'A French and Spanish travel campaign'})]}),
+      F.jsxs('span',{className:'lex-atlas-tally',children:[F.jsx('strong',{children:`${status.seals} / 12`}),F.jsx('small',{children:'weekly seals'}),F.jsx('progress',{'aria-label':'Atlas seals',value:status.seals,max:12})]}),
+      F.jsx('span',{className:'lex-atlas-expand','aria-hidden':true,children:open?'−':'+'})
     ]}),
     open&&F.jsxs('div',{className:'lex-atlas-body',children:[
       F.jsx('p',{className:'lex-atlas-notice',role:'status',children:notice}),
       playing?F.jsx(LexiconAtlasMission,{...playing,title,onExit:()=>setPlaying(null),onComplete:complete}):F.jsxs(F.Fragment,{children:[
-        F.jsx('ol',{className:'lex-atlas-routes','aria-label':'Passport routes',children:REGIONS.map((r,j)=>{
-          const count=Math.max(0,Math.min(3,status.seals-j*3));
-          return F.jsxs('li',{'data-colour':r.colour,'data-current':j===status.region,children:[
-            F.jsxs('span',{className:'lex-atlas-region',children:[F.jsx('span',{'aria-hidden':true,children:r.icon}),F.jsx('strong',{children:r.name})]}),
-            F.jsx('small',{children:r.route}),
-            F.jsx('span',{className:'lex-atlas-seals','aria-label':`${count} of 3 seals`,children:[0,1,2].map(n=>F.jsx('i',{'data-earned':n<count,'aria-hidden':true,children:n<count?'✦':'·'},n))}),
-            F.jsx('small',{children:count===3?'Route complete':xp<r.xp?`${r.xp} XP to open`:count===0&&j>status.region?'Passport route ahead':'Route open'})
-          ]},r.name);
-        })}),
-        F.jsxs('div',{className:'lex-atlas-next',children:[
-          F.jsx('small',{children:status.finished?'Passport complete':current?`Seal ${status.i+1} · ${current.city} · ${status.leg?'Day 2: Checkpoint':'Day 1: Fieldwork'}`:'Final expedition · French + Spanish'}),
-          F.jsx('h3',{children:title}),
+        F.jsxs('div',{className:'lex-atlas-chart',children:[
+          F.jsx(LexiconAtlasMap,{region:selected,status}),
+          F.jsx('ol',{className:'lex-atlas-routes','aria-label':'Passport routes',children:REGIONS.map((r,j)=>{
+            const count=Math.max(0,Math.min(3,status.seals-j*3));
+            return F.jsx('li',{children:F.jsxs('button',{type:'button','aria-pressed':selected===j,'aria-current':j===status.region?'location':undefined,'data-current':j===status.region,'data-complete':count===3, onClick:()=>setInspect(j),children:[
+              F.jsx('span',{className:'lex-atlas-waypoint',children:F.jsx(LexiconAtlasMark,{name:r.colour})}),
+              F.jsxs('span',{className:'lex-atlas-stop-copy',children:[
+                F.jsx('strong',{children:r.name}),
+                F.jsx('small',{children:count===3?'Route complete':xp<r.xp?`${r.xp} XP to open`:count===0&&j>status.region?'Route ahead':'Route open'}),
+                F.jsx('span',{className:'lex-atlas-seals',role:'img','aria-label':`${count} of 3 seals`,children:[0,1,2].map(n=>F.jsx('i',{'data-earned':n<count,'aria-hidden':true},n))})
+              ]})
+            ]})},r.name);
+          })}),
+          F.jsx('div',{className:'lex-atlas-route-detail','aria-live':'polite',children:F.jsxs(F.Fragment,{children:[
+            F.jsxs('span',{children:[F.jsx('strong',{children:regionInfo.name}),F.jsx('small',{children:regionInfo.route})]}),
+            F.jsx('span',{className:'lex-atlas-kicker',children:`Route 0${selected+1} / 04`})
+          ]})}),
+        ]}),
+        F.jsxs('div',{className:'lex-atlas-next lex-atlas-briefing','data-available':status.ready,'data-clear':status.finished,children:[
+          F.jsxs('div',{className:'lex-atlas-briefing-top',children:[
+            F.jsx('span',{className:'lex-atlas-waypoint',children:F.jsx(LexiconAtlasMark,{name:status.finished?'final':continent.colour})}),
+            F.jsxs('div',{children:[
+              F.jsx('small',{className:'lex-atlas-kicker',children:status.finished?'Passport complete':current?`Seal ${status.i+1} · ${current.city} · ${status.leg?'Day 2: Checkpoint':'Day 1: Fieldwork'}`:'Final expedition · French + Spanish'}),
+              F.jsx('h3',{ref:briefing,tabIndex:-1,children:title})
+            ]}),
+            current&&F.jsx('small',{className:'lex-atlas-coordinate',children:atlasCoordinates[status.i]})
+          ]}),
           F.jsx('p',{children:status.finished?'All 12 seals and the final expedition are in your passport. Master Cartographer unlocked.':status.xpLeft?`Earn ${status.xpLeft} more XP to open the ${continent.name} route.`:!status.ready?status.leg?`Come back ${date} for the second day of this seal.`:`Your next stop opens ${date}.`:current?'Get both right. You can try again if you miss one.':'Get six mixed-language clues right to earn Master Cartographer.'}),
           status.ready&&F.jsx('button',{type:'button',onClick:()=>{setNotice('');setPlaying({i:status.i,leg:status.leg});},children:current?status.leg?'Start checkpoint':'Start fieldwork':'Start expedition'})
         ]}),
@@ -52629,18 +52701,25 @@ function LexiconAtlasMission({i,leg,title,onExit,onComplete}){
   const options=question?[...question.options.slice(offset),...question.options.slice(0,offset)]:[];
   y.useEffect(()=>{head.current?.focus();},[index]);
   y.useEffect(()=>{if(choice!==null)next.current?.focus();},[choice]);
-  return F.jsxs('div',{className:'lex-atlas-next',children:[
-    F.jsx('small',{children:question?`${languageName[question.lang]} · ${index+1} of ${questions.length}`:'Mission result'}),
-    F.jsx('h3',{ref:head,tabIndex:-1,children:question?question.kind:title}),
+  const glyph=question?{'Read the sign':'sign','Fill the gap':'fill','Choose the reply':'reply','Translate the request':'translate'}[question.kind]:pass?'final':'compass';
+  return F.jsxs('div',{className:'lex-atlas-next lex-atlas-mission',children:[
+    F.jsxs('div',{className:'lex-atlas-briefing-top',children:[
+      F.jsx('span',{key:glyph,className:'lex-atlas-waypoint lex-atlas-mission-badge',children:F.jsx(LexiconAtlasMark,{name:glyph,size:29})}),
+      F.jsxs('div',{children:[
+        F.jsx('small',{className:'lex-atlas-kicker',children:question?`${languageName[question.lang]} · Clue ${index+1} of ${questions.length}`:'Mission result'}),
+        F.jsx('h3',{ref:head,tabIndex:-1,children:question?question.kind:title})
+      ]}),
+    ]}),
+    F.jsx('ol',{className:'lex-atlas-clue-rail','aria-label':`${answers.length} of ${questions.length} clues answered`,children:questions.map((q,j)=>F.jsx('li',{'aria-hidden':true,'data-phase':j===index?'current':j>index?'ahead':q.answer===answers[j]?'right':'miss',children:j+1},j))}),
     question?F.jsxs(F.Fragment,{children:[
       F.jsx('p',{className:'lex-atlas-clue',lang:question.kind==='Translate the request'?'en':question.lang,children:question.prompt}),
       F.jsx('div',{className:'lex-relay-options',role:'group','aria-label':'Choose an answer',children:options.map(option=>F.jsx('button',{type:'button',lang:question.kind==='Read the sign'?'en':question.lang,disabled:choice!==null,onClick:()=>setChoice(option),'data-answer':choice!==null&&option===question.answer?'correct':choice===option?'wrong':undefined,children:option},option))}),
       choice!==null&&F.jsxs(F.Fragment,{children:[
-        F.jsx('p',{role:'status',children:(choice===question.answer?'Correct. ':'Not quite. ')+question.note}),
+        F.jsx('p',{role:'status',className:'lex-atlas-feedback','data-correct':choice===question.answer,children:(choice===question.answer?'Correct. ':'Not quite. ')+question.note}),
         F.jsx('button',{ref:next,type:'button',onClick:()=>{setAnswers([...answers,choice]);setChoice(null);},children:index===questions.length-1?'See result':'Next clue'})
       ]})
     ]}):F.jsxs(F.Fragment,{children:[
-      F.jsx('p',{role:'status',children:`${questions.filter((q,j)=>q.answer===answers[j]).length}/${questions.length} correct.`}),
+      F.jsx('p',{role:'status',className:'lex-atlas-feedback','data-correct':pass,children:`${questions.filter((q,j)=>q.answer===answers[j]).length}/${questions.length} correct.`}),
       F.jsx('button',{type:'button',onClick:()=>pass?onComplete(i,leg,answers):setAnswers([]),children:pass?'Record in passport':'Try again'})
     ]}),
     F.jsx('button',{type:'button',className:'lex-atlas-back',onClick:onExit,children:'Back to atlas'})
