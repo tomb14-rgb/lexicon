@@ -236,3 +236,39 @@ section[aria-labelledby="lex-saved-heading"] > div:first-child [role=status] {co
 .lex-relay-options button[data-answer=wrong] {text-decoration:line-through}
 .lex-relay-options button:disabled {cursor:default}
 @media (max-width:530px) {.lex-bookmark-grid {grid-template-columns:repeat(3,minmax(0,1fr));}.lex-bookmark-head {gap:7px;}.lex-relay-options {display:grid;grid-template-columns:1fr;}}
+
+/* Language Atlas passport */
+.lex-atlas{border:1px solid var(--border,#bcb199);border-radius:1rem;margin-block:1rem;overflow:hidden}
+.lex-atlas-head{display:grid;grid-template-columns:2.5rem minmax(0,1fr) max-content auto;gap:.65rem;align-items:center;width:100%;padding:.85rem 1rem;text-align:left;background:transparent;color:inherit}
+.lex-atlas-head strong,.lex-atlas-head small{display:block}
+.lex-atlas-compass{display:grid;place-items:center;aspect-ratio:1;border:1px solid currentColor;border-radius:50%;font-size:1.55rem}
+.lex-atlas-tally{text-align:right;font-variant-numeric:tabular-nums}
+.lex-atlas-body{padding:0 1rem 1rem}
+.lex-atlas-notice:empty{margin:0}
+.lex-atlas-notice:not(:empty){font-weight:600;margin:.5rem 0 1rem}
+.lex-atlas-routes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;list-style:none;padding:0;margin:0 0 .75rem}
+.lex-atlas-routes li{--route:#14614f;background:#e4f0e9;color:#122b23;border:2px solid transparent;border-radius:.65rem;min-width:0;padding:.6rem;font-size:.95rem;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:.28rem}
+.lex-atlas-routes [data-colour=ochre]{--route:#775717;background:#f6ead1;color:#422e09}
+.lex-atlas-routes [data-colour=coral]{--route:#993b37;background:#f9e3dc;color:#54211e}
+.lex-atlas-routes [data-colour=violet]{--route:#594484;background:#eee7f6;color:#35264e}
+.lex-atlas-routes [data-current=true]{border-color:var(--route)}
+.lex-atlas-region{display:flex;gap:.35rem;line-height:1.2}
+.lex-atlas-region>span{color:var(--route)}
+.lex-atlas-seals{display:flex;gap:.22rem;margin-top:auto;padding-top:.12rem}
+.lex-atlas-seals i{font-style:normal;width:1.23rem;height:1.23rem;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;line-height:1}
+.lex-atlas-seals i[data-earned=true]{background:var(--route);color:white;border-color:var(--route)}
+.lex-atlas-next{padding:.75rem;border:1px solid var(--border,#bcb199);border-radius:.65rem}
+.lex-atlas-next>*+*{margin-top:.55rem}
+.lex-atlas-next h3{font-size:1.25rem;font-weight:650;line-height:1.25}
+.lex-atlas-next>button{display:inline-block;background:transparent;color:inherit;border:1px solid currentColor;border-radius:.5rem;min-height:44px;padding:.4rem .8rem;font-weight:600}
+.lex-atlas-next>button.lex-atlas-back{margin-inline-start:.5rem;font-weight:400}
+.lex-atlas-clue{font-size:1.15rem;font-weight:600}
+.lex-atlas-rules{font-size:.875rem;line-height:1.45;margin:.8rem 0 0}
+.lex-atlas :is(button,h3):focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:610px){.lex-atlas-routes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:365px){.lex-atlas-head{grid-template-columns:1.9rem minmax(0,1fr) max-content auto;gap:.4rem;padding-inline:.65rem}.lex-atlas-body{padding-inline:.65rem}}
+.lex-atlas-itinerary{margin-top:.65rem}
+.lex-atlas-itinerary summary{cursor:pointer;min-height:44px;padding:.65rem 0}
+.lex-atlas-itinerary ol{margin:0 0 .5rem 1.5rem;padding:0;list-style:decimal}
+.lex-atlas-itinerary li{padding:.32rem .15rem;border-bottom:1px solid var(--border,#bcb199)}
+.lex-atlas-itinerary li small{margin-inline-start:.55rem;font-weight:600}

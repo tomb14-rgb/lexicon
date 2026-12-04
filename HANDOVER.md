@@ -43,3 +43,6 @@ record and merge in sync; the review schedule and IndexedDB schema do not
 change. The service worker pre-caches the progression module with the app.
 
 Run `node lexicon-progress.test.mjs` for the progression checks.
+
+### Language Atlas
+The optional campaign is on Today and Games alongside the Bookmark Shelf. Across four regions, 12 weekly seals require two curated practice legs on different local days (translation, sign-reading, dialogue and gap-fill); the next stop becomes eligible seven days after starting the previous one. There is no missed-week penalty. Regional thresholds are 0, 90, 210 and 360 total XP. The six-question final expedition opens no sooner than day 84 and awards the Master Cartographer stamp. Atlas fieldwork, seals and the expedition award existing Lexicon XP; existing tools never require a campaign unlock. The service worker pre-caches the curated content and the existing gamification store keeps the passport offline, with a merged ledger on existing account sync. Run `node lexicon-atlas.test.mjs` to simulate the full campaign.
