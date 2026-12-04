@@ -1,3 +1,4 @@
+import { BOOKMARKS, RELAY_UNLOCK, RELAY_XP, LANGS, languageName, bookmarkStatus, practiceCredit, mergePracticeIds, mergeRelay, relayQuestions } from './lexicon-progress.mjs';
 var e = Object.create,
   t = Object.defineProperty,
   n = Object.getOwnPropertyDescriptor,
@@ -23158,6 +23159,7 @@ var cp = () => Qf(),
         streakFreezes: 1,
         lastFreezeUsedDate: null,
         totalXP: 0,
+        bookmarkRelay: [],
         dailyXP: 0,
         dailyXPGoal: 50,
         dailyQuestsDate: ``,
@@ -23371,6 +23373,19 @@ var cp = () => Qf(),
                 ),
             t().event(`puzzle`),
             t().qualify());
+        },
+        recordBookmarkPractice(lang, ids) {
+          const state=t(), day=cp(), history=lp(state,day);
+          const {ids:credited,xp}=practiceCredit(history.bookmarkPractice?.[lang],lang,ids);
+          if(!xp)return;
+          e({historyMap:{...state.historyMap,[day]:{...history,bookmarkPractice:{...history.bookmarkPractice,[lang]:credited}}}});
+          t().award(xp,'Word Bank practice',lang);
+        },
+        recordBookmarkRelay(lang) {
+          const state=t(), earned=mergeRelay(state.bookmarkRelay,[]);
+          if(!LANGS.includes(lang)||!bookmarkStatus(state.totalXP).relay||earned.includes(lang))return;
+          e({bookmarkRelay:mergeRelay(earned,[lang])});
+          t().award(RELAY_XP,'Word Relay',lang);
         },
         recordWorkout(e) {
           (t().award(15, `Word workout`, e), t().event(`workout`));
@@ -39888,6 +39903,7 @@ typeof window < `u` &&
     r0 ||
       (n0.some((n) => e[n] !== t[n]) && e0(`prefs`),
       (e.totalXP !== t.totalXP ||
+        e.bookmarkRelay !== t.bookmarkRelay ||
         e.historyMap !== t.historyMap ||
         e.quests !== t.quests ||
         e.currentStreak !== t.currentStreak ||
@@ -39910,6 +39926,7 @@ function a0(e, t) {
     xp: Math.max(e.xp, t.xp),
     puzzlesSolved: i0(e.puzzlesSolved, t.puzzlesSolved),
     cardsReviewed: Math.max(e.cardsReviewed, t.cardsReviewed),
+    bookmarkPractice: mergePracticeIds(e.bookmarkPractice,t.bookmarkPractice),
   };
   return (
     (e.fr != null || t.fr != null) && (n.fr = Math.max(e.fr ?? 0, t.fr ?? 0)),
@@ -40005,6 +40022,7 @@ function u0(e, t) {
     streakFreezes: f.streakFreezes,
     lastFreezeUsedDate: f.lastFreezeUsedDate,
     totalXP: a,
+    bookmarkRelay: mergeRelay(e.bookmarkRelay,t.bookmarkRelay),
     ...p,
     historyMap: n,
     dailyXPGoal: o.dailyXPGoal,
@@ -51893,6 +51911,7 @@ function w4() {
   return (0, F.jsxs)(`div`, {
     className: `space-y-7`,
     children: [
+      (0,F.jsx)(LexiconBookmarkShelf,{compact:true}),
       (0, F.jsxs)(`section`, {
         children: [
           (0,F.jsxs)('div',{className:'lex-games-filter',children:[(0,F.jsx)('span',{children:'Game language'}),(0,F.jsx)(S0,{label:'Game language'})]}),
@@ -52479,6 +52498,106 @@ function I4() {
     ],
   });
 }
+function LexiconWordRelay({lang,earned,onExit}){
+  const [questions,setQuestions]=y.useState(()=>relayQuestions(lang));
+  const [number,setNumber]=y.useState(0),[choice,setChoice]=y.useState(null),[score,setScore]=y.useState(0);
+  const chooseGate=y.useRef(false), nextGate=y.useRef(false);
+  const feedback=y.useRef(null), prompt=y.useRef(null);
+  const question=questions[number], done=!question, correct=question&&choice===question.answer;
+  y.useEffect(()=>{
+    // Re-open with a fresh set; a changed question receives keyboard focus.
+    const id=requestAnimationFrame(()=>prompt.current?.focus());
+    return ()=>cancelAnimationFrame(id);
+  },[number,questions]);
+  y.useEffect(()=>{
+    if(choice===null)return;
+    const id=requestAnimationFrame(()=>feedback.current?.focus());
+    return ()=>cancelAnimationFrame(id);
+  },[choice]);
+  const choose=option=>{
+    if(chooseGate.current)return;
+    chooseGate.current=true;setChoice(option);
+    if(option===question.answer)setScore(s=>s+1);
+  };
+  const next=()=>{
+    if(!chooseGate.current||nextGate.current)return;
+    nextGate.current=true;
+    if(number===questions.length-1 && score===questions.length)V.getState().recordBookmarkRelay(lang);
+    setChoice(null);setNumber(n=>n+1);chooseGate.current=false;nextGate.current=false;
+  };
+  const again=()=>{
+    chooseGate.current=false;nextGate.current=false;setNumber(0);setScore(0);setChoice(null);setQuestions(relayQuestions(lang));
+  };
+  return F.jsxs('div',{className:'lex-relay-game',children:[
+    F.jsx('h3',{ref:prompt,tabIndex:-1,children:done?'Word Relay complete':`${languageName[lang]} · Word ${number+1} of ${questions.length}`}),
+    done?F.jsxs(F.Fragment,{children:[
+      F.jsx('p',{role:'status',children:score===questions.length?`3 of 3 correct. ${languageName[lang]} relay stamp earned.`:`${score} of 3 correct. Match all three to earn the stamp.`}),
+      F.jsxs('div',{className:'lex-relay-actions',children:[
+        F.jsx('button',{type:'button',onClick:again,children:'Play again'}),
+        F.jsx('button',{type:'button',onClick:onExit,children:'Back to bookmarks'})
+      ]})
+    ]}):F.jsxs(F.Fragment,{children:[
+      F.jsx('p',{className:'lex-relay-word',lang,children:question.word}),
+      F.jsx('p',{children:'Choose its English meaning.'}),
+      F.jsx('div',{role:'group','aria-label':'English meanings',className:'lex-relay-options',children:question.options.map(option=>
+        F.jsx('button',{type:'button',disabled:choice!==null,'data-answer':choice!==null&&option===question.answer?'correct':choice===option?'wrong':undefined,onClick:()=>choose(option),children:option},option)
+      )}),
+      choice!==null&&F.jsx('p',{role:'status',children:correct?'Correct.':`Not quite. The answer is “${question.answer}”.`}),
+      F.jsxs('div',{className:'lex-relay-actions',children:[
+        choice!==null&&F.jsx('button',{ref:feedback,type:'button',onClick:next,children:number+1===questions.length?'See result':'Next word'}),
+        F.jsx('button',{type:'button',onClick:onExit,children:'Back to bookmarks'}),
+        earned&&F.jsx('small',{children:'Stamp already earned'})
+      ]})
+    ]})
+  ]});
+}
+function LexiconBookmarkShelf({compact=false}){
+  const totalXP=V(state=>state.totalXP),relay=V(state=>state.bookmarkRelay),[open,setOpen]=y.useState(false),[playing,setPlaying]=y.useState(null);
+  const heading=y.useRef(null),returning=y.useRef(false);
+  const {xp,next,unlocked,previous,relay:unlockedRelay}=bookmarkStatus(totalXP);
+  const stamps=mergeRelay(relay,[]);
+  const close=()=>{setPlaying(null);returning.current=true;};
+  y.useEffect(()=>{
+    if(open&&!playing&&returning.current){
+      returning.current=false;heading.current?.focus();
+    }
+  },[open,playing]);
+  return F.jsxs('section',{className:'lex-bookmark-shelf','aria-label':'Bookmark Shelf',children:[
+    F.jsxs('button',{
+      ref:heading,type:'button',className:'lex-bookmark-head','aria-expanded':open,
+      onClick:()=>{setOpen(v=>!v);setPlaying(null);},children:[
+        F.jsx('span',{className:'lex-bookmark-glyph','aria-hidden':true,children:'✦'}),
+        F.jsxs('span',{children:[
+          F.jsx('strong',{children:'Bookmark Shelf'}),
+          F.jsx('small',{children:next?`${next.xp-xp} XP to ${next.name}`:'All five bookmarks unlocked'})
+        ]}),
+        F.jsxs('span',{className:'lex-bookmark-score',children:[F.jsx('b',{children:`${xp.toLocaleString('en-GB')} XP`}),F.jsx('small',{children:`${unlocked.length} of ${BOOKMARKS.length}`})]}),
+        F.jsx('span',{'aria-hidden':true,children:open?'−':'+'})
+      ]
+    }),
+    open&&F.jsxs('div',{className:'lex-bookmark-body',children:[
+      !compact&&next&&F.jsx('progress',{'aria-label':'XP towards next bookmark',value:xp-previous,max:next.xp-previous}),
+      !playing?F.jsxs(F.Fragment,{children:[
+        F.jsx('ul',{className:'lex-bookmark-grid','aria-label':'Collectible bookmarks',children:BOOKMARKS.map(mark=>{
+          const earned=xp>=mark.xp;
+          return F.jsxs('li',{'data-earned':earned,'data-swatch':mark.swatch,children:[
+            F.jsx('span',{className:'lex-bookmark-ribbon','aria-hidden':true,children:earned?mark.mark:'·'}),
+            F.jsx('strong',{children:mark.name}),
+            F.jsx('small',{children:earned?'Collected':`${mark.xp.toLocaleString('en-GB')} XP`})
+          ]},mark.id);
+        })}),
+        F.jsxs('div',{className:'lex-relay-card',children:[
+          F.jsx('h3',{children:'Word Relay'}),
+          F.jsx('p',{children:unlockedRelay?'Match three words to their meanings. Earn a stamp and bonus XP the first time you clear each language.':`A three-word bonus challenge, unlocked at ${RELAY_UNLOCK} XP.`}),
+          unlockedRelay?F.jsx('div',{className:'lex-relay-actions',children:LANGS.map(lang=>
+            F.jsx('button',{type:'button',onClick:()=>setPlaying(lang),children:`${languageName[lang]} Relay${stamps.includes(lang)?' ✓':''}`},lang)
+          )}):F.jsx('strong',{className:'lex-relay-locked',children:`${RELAY_UNLOCK-xp} XP to unlock`}),
+        ]}),
+        F.jsx('p',{className:'lex-bookmark-hint',children:'Earn XP with reviews, saved-word practice and puzzles. Existing XP counts.'})
+      ]}):F.jsx(LexiconWordRelay,{key:playing,lang:playing,earned:stamps.includes(playing),onExit:close})
+    ]})
+  ]});
+}
 function L4() {
   const cards = Vh(), pair = D4();
   const raw=R(e=>e.query), query=y.useDeferredValue(raw).trim();
@@ -52496,6 +52615,7 @@ function L4() {
       !raw.trim()&&!query&&(0,F.jsxs)('div',{className:'lex-today-modules',children:[
       (0,F.jsx)(I4,{}),
       (0,F.jsx)(O4,{pair,cards}),
+      (0,F.jsx)(LexiconBookmarkShelf,{}),
       (0,F.jsx)(f1,{}),
       (0,F.jsxs)('div',{className:'lex-today-primary',children:[(0,F.jsx)(c1,{}),(0,F.jsx)(N4,{})]}),
       (0,F.jsx)(b4,{}),
@@ -52617,7 +52737,7 @@ function practiceQuestions(mode,scope,all,offline){
 }
 function PracticeQuiz({mode,questions,title,sourceLabel}){
   const close=R(e=>e.close),modal=y.useRef(null),answered=y.useRef(new Set()),advancing=y.useRef(new Set());
-  const [results,setResults]=y.useState([]),[index,setIndex]=y.useState(0);
+  const [results,setResults]=y.useState([]),[index,setIndex]=y.useState(0),saved=y.useRef([]),counted=y.useRef(false);
   y.useEffect(()=>{
     const node=modal.current,changed=[];
     let child=node;
@@ -52630,16 +52750,31 @@ function PracticeQuiz({mode,questions,title,sourceLabel}){
   const question=questions[index];
   const finish=verdict=>{
     if(answered.current.has(index))return;answered.current.add(index);setResults(old=>[...old,verdict]);
-    if(verdict!=='skipped'&&question.type!=='familiarise')void e1({cardId:question.entry.id,lang:question.entry.lang,kind:mode==='flash'?'recall':mode,correct:verdict!=='wrong',rating:verdict==='wrong'?1:3}).catch(()=>R.getState().toast('Practice answer could not be saved.','error'));
+    if(verdict!=='skipped'&&question.type!=='familiarise'){
+      const {id,lang}=question.entry;
+      const correct=verdict!=='wrong';
+      saved.current.push(e1({cardId:id,lang,kind:mode==='flash'?'recall':mode,correct,rating:correct?3:1})
+        .then(()=>correct?{id,lang}:null)
+        .catch(()=>{R.getState().toast('Practice answer could not be saved.','error');return null;}));
+    }
   };
-  const next=()=>{if(!answered.current.has(index)||advancing.current.has(index))return;advancing.current.add(index);setIndex(i=>i+1);};
+  const next=()=>{
+    if(!answered.current.has(index)||advancing.current.has(index))return;
+    advancing.current.add(index);setIndex(i=>i+1);
+    if(index===questions.length-1&&!counted.current){
+      counted.current=true;
+      void Promise.all(saved.current).then(entries=>{
+        for(const lang of LANGS)V.getState().recordBookmarkPractice(lang,entries.filter(entry=>entry?.lang===lang).map(entry=>entry.id));
+      });
+    }
+  };
   const heading=title||practiceModes.find(item=>item[0]===mode)?.[1];
   return F.jsx('div',{ref:modal,role:'dialog','aria-modal':true,'aria-label':heading,onKeyDown:e=>{if(e.key==='Escape'){e.preventDefault();close();}},
     children:F.jsx(D_,{onClose:close,title:heading,subtitle:sourceLabel,right:question?F.jsx('span',{className:'tabular-nums text-ink-2',children:`${index+1} of ${questions.length}`}):null,
       children:F.jsx('div',{className:'mx-auto max-w-xl px-4 pb-8',children:question?F.jsx(PracticePrompt,{question,onAnswer:finish,onNext:next},index):
         F.jsxs('div',{className:'space-y-4',children:[
           F.jsx(N_,{icon:questions.length?'check':'cards',title:questions.length?'Session complete':'No words for this session',
-            children:questions.length?`${results.filter(v=>v==='exact'||v==='accent').length} correct · ${results.filter(v=>v==='skipped').length} skipped`:'Choose another practice mode or save more words in Word Bank.'}),
+            children:questions.length?`${results.filter(v=>v==='exact'||v==='accent').length} correct · ${results.filter(v=>v==='skipped').length} skipped. Correct answers can earn XP for your Bookmark Shelf.`:'Choose another practice mode or save more words in Word Bank.'}),
           F.jsx(J,{tone:'accent',className:'w-full',onClick:close,children:'Done'})]})})})});
 }
 function PracticePrompt({question,onAnswer,onNext}){

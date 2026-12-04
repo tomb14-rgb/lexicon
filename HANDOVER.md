@@ -25,3 +25,21 @@ shortcuts, centred navigation, local language filters and Today-to-dictionary
 lookup; mobile capture, failed-save retry and meaning selection; active v20
 service worker, cached redesign assets and a new corpus lookup after reloading
 offline. Physical iPhone and desktop Safari were not tested.
+
+## v21 Bookmark Shelf
+
+Today and Games now show a compact shelf that carries over the existing XP,
+including five increasingly rare bookmarks (40, 120, 300, 650 and 1,200 XP).
+At 120 XP, Word Relay opens as an optional three-word meaning match in French
+and Spanish. The first 3/3 in each language earns a stamp and 20 base XP;
+replays are available but do not earn another reward. No existing mode,
+dictionary feature or saved word is locked.
+
+A finished Word Bank practice session now adds 3 base XP for each correct,
+successfully saved card not credited earlier that day, capped at 12 cards per
+language per day. Skips, wrong answers, failed saves and unfinished practice
+do not earn XP. Both new markers are additive to the existing gamification
+record and merge in sync; the review schedule and IndexedDB schema do not
+change. The service worker pre-caches the progression module with the app.
+
+Run `node lexicon-progress.test.mjs` for the progression checks.
