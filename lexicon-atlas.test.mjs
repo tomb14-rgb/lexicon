@@ -14,11 +14,11 @@ assert.deepEqual([...new Set(clues.map(q=>q.lang))].sort(),['es','fr']);
 for (const q of clues) {
   assert.equal(new Set(q.options).size,3);
   assert(q.options.includes(q.answer));
-  assert(q.note.length>40);
+  assert(q.note.length>12 && q.note.length<135);
   if(q.kind==='Fill the gap')assert.equal(q.prompt.split('___').length,2);
 }
-assert.match(atlasQuestions(0,0)[0].prompt,/non assurée/);
-assert.match(STAGES[4].questions[0].prompt,/Parada suprimida/);
+assert.match(atlasQuestions(0,0)[0].prompt,/Embarquement à 14 h 10/);
+assert.match(STAGES[4].questions[0].prompt,/Parada fuera de servicio/);
 
 assert.equal(atlasStatus(log,0,date).ready,true);
 assert.equal(run(date,1,0),null);
