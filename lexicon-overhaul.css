@@ -1,21 +1,36 @@
-html { scrollbar-gutter: stable; }
-.lex-header { padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
-.lex-header-grid { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:10px; min-height:60px; padding:8px 10px; max-width:1180px; margin:auto; border-radius:20px; }
-.lex-header-leading,.lex-header-actions,.lex-header-centre { display:flex; align-items:center; gap:6px; min-width:0; }
-.lex-header-leading { grid-column:1; }
-.lex-header-centre { grid-column:2; justify-content:center; }
-.lex-header-actions { grid-column:3; justify-content:end; }
-.lex-header-search { flex:1 1 11rem; min-width:0; }
-.lex-header-search input { width:100%; }
-.lex-header-nav { display:flex; align-items:center; height:40px; padding:3px; border-radius:999px; flex:none; }
-.lex-header button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-.lex-brand { flex:none; }
-@media (min-width:900px) and (max-width:1020px) { .lex-brand { display:none; } .lex-header-grid {gap:6px;} }
-@media (max-width:899px) {
-  .lex-header-grid { grid-template-columns:auto minmax(0,1fr) auto; gap:6px 8px; padding:6px 10px 8px; }
-  .lex-header-leading { grid-row:1; }
-  .lex-header-actions { grid-row:1; }
-  .lex-header-centre { grid-row:2; grid-column:1 / -1; }
-  .lex-header-search { flex-basis:100%; }
-  .lex-header [role="radio"] { min-height:36px; }
+/* Notebook shell: equal-width navigation with a stable centre. */
+html { scrollbar-gutter:stable; }
+.lex-header {padding:max(9px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
+.lex-header-grid {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;min-height:58px;padding:7px 12px;max-width:1120px;margin:auto;border-radius:20px}
+.lex-brand {grid-column:1;display:flex;justify-self:start;align-items:center;gap:7px;border-radius:10px;padding:2px 6px;min-height:44px}
+.lex-brand-word {font-size:20px;font-weight:650;letter-spacing:-.03em}
+.lex-header-actions {grid-column:3;display:flex;align-items:center;gap:7px;justify-content:end;white-space:nowrap}
+.lex-header-nav {grid-column:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:462px;max-width:100%;padding:3px;border-radius:999px}
+.lex-desktop-tab {position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border-radius:999px;white-space:nowrap;font-size:13px;font-weight:650}
+.lex-desktop-tab:hover {color:var(--ink)}
+.lex-tab-lens {position:absolute;inset:0;z-index:-1;border-radius:inherit}
+.lex-tab-due {width:5px;height:5px;border-radius:50%;background:var(--ribbon);position:absolute;right:7px;top:8px}
+.lex-header button:focus-visible,.lex-lookup-clear:focus-visible,.lex-today-link:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.lex-main-desktop {padding:20px 24px 60px}
+.lex-today-layout,.lex-today-modules {display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+#lexicon-lookup-results {min-width:0}
+.lex-today-lookup {display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:11px 0 0;min-width:0}
+.lex-lookup-heading {display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lex-lookup-title {font-size:clamp(24px,3vw,34px);line-height:1.04;font-weight:650;letter-spacing:-.03em}
+.lex-lookup-editions {font-size:12px;color:var(--ink-2);letter-spacing:.015em}
+.lex-lookup-field {display:flex;align-items:center;min-width:0;gap:11px;min-height:52px;padding:0 10px 0 14px;border:1px solid color-mix(in srgb,var(--ink-3) 24%,transparent);border-radius:16px}
+.lex-lookup-field:focus-within {border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 23%,transparent)}
+.lex-lookup-field input {flex:1;min-width:0;width:0;outline:none;border:none;background:transparent;font-size:17px}
+.lex-lookup-field input::placeholder {color:var(--ink-3)}
+.lex-lookup-clear {display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;color:var(--ink-2)}
+.lex-lookup-shortcut {display:grid;place-items:center;width:25px;height:26px;border-radius:7px;border:1px solid color-mix(in srgb,var(--ink-3) 24%,transparent);color:var(--ink-2)}
+.lex-practice-filters,.lex-games-filter {display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.lex-games-filter {justify-content:flex-end;margin-bottom:8px;font-size:14px;color:var(--ink-2)}
+@media(max-width:899px){
+  html{scrollbar-gutter:auto}
+  .lex-header-grid {min-height:52px;grid-template-columns:minmax(0,1fr) auto;padding:4px 9px}
+  .lex-header-actions{grid-column:2}
+  .lex-today-layout,.lex-today-modules{gap:15px}
+  .lex-lookup-shortcut{display:none}
 }
+@media (prefers-reduced-motion:reduce){.lex-header-nav *{transition:none!important}}

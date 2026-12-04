@@ -1,0 +1,212 @@
+/* Lexicon · paper, cloth and colour. Scoped to Today and Word Bank.
+   No raster assets; linework is drawn by CSS. */
+:root {
+  --lex-book-page:#fbf8ef;
+  --lex-book-page-2:#f3ecdb;
+  --lex-book-ink:#222a25;
+  --lex-book-muted:#4f5b52;
+  --lex-book-rule:#d7cdb5;
+  --lex-book-accent:#28584d;
+  --lex-book-cloth:#285149;
+  --lex-book-cloth-hi:#466a58;
+  --lex-book-fold:#e8ddc4;
+  --lex-book-shadow:#342b1a24;
+  --lex-bank-page:#fcfbf7;
+  --lex-bank-muted:#48564d;
+  --lex-bank-ink:#232d26;
+  --lex-bank-border:#d2dcd4;
+  --lex-bank-focus:#275750;
+  --lex-bank-flash:#315e55; --lex-bank-flash-pale:#e8f0eb;
+  --lex-bank-cloze:#6c4263; --lex-bank-cloze-pale:#f3e8f0;
+  --lex-bank-choice:#80602d; --lex-bank-choice-pale:#f5edda;
+  --lex-bank-sound:#325b78; --lex-bank-sound-pale:#e8eff5;
+}
+[data-theme=dark] {
+  --lex-book-page:#242e29;
+  --lex-book-page-2:#202824;
+  --lex-book-ink:#f7f0dd;
+  --lex-book-muted:#cbd2c3;
+  --lex-book-rule:#4e594d;
+  --lex-book-accent:#c2d7ad;
+  --lex-book-cloth:#486956;
+  --lex-book-cloth-hi:#69916e;
+  --lex-book-fold:#30392d;
+  --lex-book-shadow:#0008;
+  --lex-bank-page:#252b29;
+  --lex-bank-muted:#cad4ce;
+  --lex-bank-ink:#f3f4ea;
+  --lex-bank-border:#424e47;
+  --lex-bank-focus:#c1ddbc;
+  --lex-bank-flash:#bbe0cc; --lex-bank-flash-pale:#303f36;
+  --lex-bank-cloze:#e0bdd7; --lex-bank-cloze-pale:#443742;
+  --lex-bank-choice:#f0d195; --lex-bank-choice-pale:#453c2c;
+  --lex-bank-sound:#b1d5ed; --lex-bank-sound-pale:#33414b;
+}
+.lex-today-hero.surface {
+  position:relative;
+  isolation:isolate;
+  padding:clamp(16px,2.4vw,25px) clamp(18px,3.8vw,42px) clamp(16px,2.2vw,24px) clamp(28px,4vw,48px);
+  border:1px solid var(--lex-book-rule);
+  border-radius:12px 19px 19px 12px;
+  color:var(--lex-book-ink);
+  background:linear-gradient(90deg, var(--lex-book-page-2), var(--lex-book-page) 7%, var(--lex-book-page) 91%, var(--lex-book-page-2));
+  box-shadow:0 1px 0 var(--lex-book-fold),0 3px 0 -1px var(--lex-book-rule),0 5px 0 -2px var(--lex-book-fold),0 11px 22px -17px var(--lex-book-shadow);
+  backdrop-filter:none;
+}
+.lex-today-hero.surface::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-1px auto -1px -1px;
+  width:clamp(11px,1.9vw,22px);
+  border-radius:11px 0 0 11px;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 2px,#ffffff17 2px 3px),
+    linear-gradient(90deg,var(--lex-book-cloth),var(--lex-book-cloth-hi) 65%,var(--lex-book-cloth));
+  box-shadow:1px 0 1px #182b2226,inset -1px 0 0 #141e1644;
+  pointer-events:none;
+}
+.lex-today-hero.surface::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:1px 1px 1px 18px;
+  border-radius:0 17px 17px 0;
+  background:repeating-linear-gradient(0deg,#514a2908 0 1px,transparent 1px 4px);
+  opacity:.46;
+  pointer-events:none;
+}
+.lex-today-hero #lex-today-word {
+  color:var(--lex-book-accent);
+  font-size:11px;
+  line-height:1.24;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  font-weight:750;
+}
+.lex-today-hero .lex-today-sense {
+  font-family:Charter,Georgia,serif;
+  font-size:clamp(33px,4.6vw,51px);
+  line-height:.97;
+  letter-spacing:-.034em;
+  font-weight:700;
+  margin:.16em 0 .11em;
+}
+.lex-today-hero .lex-today-definition,
+.lex-today-hero .lex-today-translation {color:var(--lex-book-muted);font-size:14px;line-height:1.33}
+.lex-today-hero .lex-today-pair {margin-top:14px;gap:12px 24px}
+.lex-today-hero .lex-today-language {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  border-top:1px solid var(--lex-book-rule);
+  padding-top:9px;
+}
+.lex-today-hero .lex-today-language .lex-today-eyebrow {color:var(--lex-book-accent);font-size:11px;font-weight:720;letter-spacing:.085em;text-transform:uppercase}
+.lex-today-hero .lex-today-language h3 {
+  font-size:clamp(29px,3.3vw,40px);margin-block:2px 0;
+  line-height:1.03;letter-spacing:-.025em;
+}
+.lex-today-hero .lex-today-ipa { color:var(--lex-book-muted);font-size:12px;margin-top:3px }
+.lex-today-hero .lex-today-example {font-size:16px;margin-block:7px 2px}
+.lex-today-hero .lex-today-capture {margin-top:auto;padding-top:7px;gap:7px}
+.lex-today-hero .lex-today-capture button {
+  min-height:44px;
+  border-radius:6px;
+  box-shadow:none;
+  text-shadow:none;
+  color:var(--lex-book-accent);
+  border:1px solid var(--lex-book-rule);
+  background:color-mix(in srgb,var(--lex-book-page) 70%,var(--lex-book-fold));
+}
+.lex-today-hero .lex-today-save {display:inline-flex;align-items:center;gap:7px;padding:5px 9px;font-size:12px;line-height:1.22}
+.lex-today-hero .lex-today-save::before {
+  content:"";width:9px;height:13px;flex:none;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 69%,0 100%);
+  background:var(--lex-book-accent);
+}
+.lex-today-hero .lex-today-save:disabled {
+  opacity:1;
+  color:var(--lex-book-muted);
+  background:transparent;
+}
+.lex-today-hero .lex-today-save:disabled::before {opacity:.55}
+.lex-today-hero .lex-today-capture button:focus-visible,
+section[aria-labelledby^="lex-practice"] :is(button,select):focus-visible,
+section[aria-labelledby^="lex-saved"] :is(button,input):focus-visible {
+  outline:2px solid var(--lex-bank-focus);outline-offset:2px;
+}
+@media(min-width:570px) {
+  .lex-today-hero .lex-today-language + .lex-today-language::before {
+    content:"";position:absolute;inset:0 auto 0 -12px;width:1px;
+    background:linear-gradient(transparent,var(--lex-book-rule) 12%,var(--lex-book-rule) 85%,transparent);
+    pointer-events:none;
+  }
+}
+section[aria-labelledby="lex-practice-heading"],
+section[aria-labelledby="lex-saved-heading"] {color:var(--lex-bank-ink)}
+:is(#lex-practice-heading,#lex-saved-heading) {
+  font-family:Charter,Georgia,serif;
+  font-size:clamp(24px,3.2vw,33px);
+  line-height:1.05;letter-spacing:-.025em;
+  color:var(--lex-bank-flash);
+}
+section[aria-labelledby="lex-practice-heading"] select {
+  max-width:min(18rem,100%);
+  min-height:44px;
+  padding-inline:10px;
+  color:var(--lex-bank-flash);
+  background:var(--lex-bank-flash-pale);
+  border:1px solid var(--lex-bank-border);
+  border-radius:8px;
+  box-shadow:none;
+}
+section[aria-labelledby="lex-practice-heading"] > .surface {
+  color:var(--lex-bank-ink);
+  background:linear-gradient(130deg,var(--lex-bank-flash-pale),var(--lex-bank-page));
+  border-color:var(--lex-bank-border);border-radius:11px;
+  box-shadow:0 2px 0 -1px var(--lex-bank-border);
+}
+#lex-practice-flash {--mode-tint:var(--lex-bank-flash);--mode-page:var(--lex-bank-flash-pale)}
+#lex-practice-cloze {--mode-tint:var(--lex-bank-cloze);--mode-page:var(--lex-bank-cloze-pale)}
+#lex-practice-choice {--mode-tint:var(--lex-bank-choice);--mode-page:var(--lex-bank-choice-pale)}
+#lex-practice-dictation {--mode-tint:var(--lex-bank-sound);--mode-page:var(--lex-bank-sound-pale)}
+button[id^="lex-practice-"].surface {
+  min-width:0;
+  align-items:flex-start;
+  gap:10px;
+  padding:11px 12px;
+  border:1px solid color-mix(in srgb,var(--mode-tint) 27%,var(--mode-page));
+  border-inline-start:3px solid color-mix(in srgb,var(--mode-tint) 88%,var(--mode-page));
+  border-radius:7px 11px 11px 7px;
+  background:linear-gradient(110deg,var(--mode-page),var(--lex-bank-page) 82%);
+  color:var(--lex-bank-ink);
+  box-shadow:0 2px 0 -1px var(--lex-bank-border);
+  backdrop-filter:none;
+}
+button[id^="lex-practice-"].surface strong {font-size:15px;line-height:1.15;color:var(--mode-tint);overflow-wrap:anywhere}
+button[id^="lex-practice-"].surface > span > span {color:var(--lex-bank-muted);font-size:13px;line-height:1.25;margin-top:4px;overflow-wrap:anywhere}
+button[id^="lex-practice-"].surface > :first-child {color:var(--mode-tint);flex:none}
+button[id^="lex-practice-"].surface:disabled {opacity:1;background:color-mix(in srgb,var(--mode-page) 68%,var(--lex-bank-page))}
+button[id^="lex-practice-"].surface:disabled > :first-child {opacity:.72}
+@media (hover:hover) {
+  button[id^="lex-practice-"].surface:not(:disabled):hover {border-color:var(--mode-tint);background:var(--mode-page)}
+}
+section[aria-labelledby="lex-saved-heading"] input {
+  min-height:44px;
+  color:var(--lex-bank-ink);
+  background:var(--lex-bank-page);
+  border:1px solid var(--lex-bank-border);
+  border-radius:8px;
+  box-shadow:none;
+}
+section[aria-labelledby="lex-saved-heading"] input::placeholder {color:var(--lex-bank-muted);opacity:1}
+section[aria-labelledby="lex-saved-heading"] > [role=status],
+section[aria-labelledby="lex-saved-heading"] > div:first-child [role=status] {color:var(--lex-bank-muted)}
+@media(max-width:390px) {
+  .lex-today-hero .lex-today-pair {gap:11px}
+  .lex-today-hero .lex-today-language {padding-top:7px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .lex-today-hero button,button[id^="lex-practice-"].surface {transition:none!important;transform:none!important}
+}

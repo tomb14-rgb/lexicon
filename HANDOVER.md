@@ -10,3 +10,18 @@ This is the static GitHub Pages app. No build step is required. Serve this folde
 - Regression checks covered Chromium desktop/touch emulation, saved-record upgrade, concurrent capture, offline reload and core lookup, provider failure/cache, both Connections modes, and four practice modes (speech mocked). Physical iPhone/desktop Safari and device audio were not tested.
 
 Static checks: `node --check app.js && node --check sw.js && node dictionary.test.cjs`.
+
+## v20 interface refinement
+
+Today owns dictionary search; the slash and Command-K shortcuts jump there.
+Entry cards save with a plus, and switches expose only meaningfully different
+senses instead of listing every corpus sense. Common words prioritise the
+everyday learner sense. Practice and Games retain their local language
+controls. Navigation is fixed and symmetric; paper and cloth styling uses CSS.
+Offline corpus, existing card schema and progress records are unchanged.
+
+v20 verification: Chromium at 320, 390, 900 and 1440 px, including keyboard
+shortcuts, centred navigation, local language filters and Today-to-dictionary
+lookup; mobile capture, failed-save retry and meaning selection; active v20
+service worker, cached redesign assets and a new corpus lookup after reloading
+offline. Physical iPhone and desktop Safari were not tested.
