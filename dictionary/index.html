@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en-GB"><meta charset="utf-8"><title>Lexicon Word Bank</title>
+<script>
+  const here = new URL(location.href);
+  const target = new URL(location.pathname.endsWith('/') ? '../' : './', here);
+  target.search = here.search;
+  target.searchParams.set('tab', 'revise');
+  location.replace(target);
+</script>
+<a href="../?tab=revise">Open Word Bank</a>
+</html>
