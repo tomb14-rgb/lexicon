@@ -22617,7 +22617,7 @@ var yf = `lexicon_appearance_v1`,
     leading: `standard`,
     paper: `warm`,
     personality: `balanced`,
-    accent: `orange`,
+    accent: `cobalt`,
     gender: `badge`,
     density: `comfortable`,
     console: `expanded`,
@@ -40408,7 +40408,7 @@ function N0({ tab: e, go: t }) {
   let n = y0();
   return (0, F.jsx)(`nav`, {
     "data-chrome": !0,
-    className: `glass fixed inset-x-3 z-30 mx-auto flex h-[64px] max-w-[460px] rounded-[24px] p-1`,
+    className: `glass lex-mobile-nav fixed inset-x-3 z-30 mx-auto flex max-w-[460px] p-1`,
     style: { bottom: `max(10px, calc(env(safe-area-inset-bottom) - 12px))` },
     "aria-label": `Sections`,
     children: _0.map((r) =>
@@ -52091,7 +52091,7 @@ function T4({ g: e, r: t, lang: n, onOpen: r, compact: i }) {
     type: `button`,
     onClick: r,
     className: q(
-      `surface flex flex-col rounded-[var(--r-card)] text-left transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-px active:scale-[.985]`,
+      `surface lex-game-tile flex flex-col rounded-[var(--r-card)] text-left transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-px active:scale-[.985]`,
       i ? `p-4` : `p-5`,
     ),
     children: [
@@ -53461,7 +53461,7 @@ function J4() {
               onChange: o(`accent`),
               options: [
                 { value: `orange`, label: `Signal orange`, swatch: `#FF4D00` },
-                { value: `cobalt`, label: `Cobalt`, swatch: `#0057B8` },
+                { value: `cobalt`, label: `Cobalt`, swatch: `#1244E3` },
                 { value: `vermilion`, label: `Vermilion`, swatch: `#D62828` },
                 { value: `emerald`, label: `Emerald`, swatch: `#15803D` },
                 { value: `plum`, label: `Plum`, swatch: `#7E22CE` },
@@ -65386,7 +65386,7 @@ function T7() {
     className: `space-y-6`,
     children: [
       (0, F.jsx)(`div`, {
-        className: `grid grid-cols-2 gap-3 sm:grid-cols-4`,
+        className: `lex-insight-stats grid grid-cols-2 gap-3 sm:grid-cols-4`,
         children: [
           {
             k: `Streak`,
@@ -66416,7 +66416,7 @@ function V7() {
           children: [
             t !== `today` &&
               (0, F.jsxs)(`div`, {
-                className: `mb-5 px-1`,
+                className: `lex-page-title mb-5 px-1`,
                 children: [
                   (0, F.jsx)(`h1`, { className: `large-title`, children: c }),
                   s &&
@@ -66443,7 +66443,7 @@ function V7() {
             children: [
               (0, F.jsx)(M0, { tab: t, go: l }),
               (0, F.jsx)(`main`, {
-                className: 'lex-main-desktop',
+                className: 'lex-main-desktop lex-main',
                 children: (0, F.jsx)(`div`, {
                   className: `mx-auto max-w-[1100px]`,
                   children: u,
@@ -66455,7 +66455,7 @@ function V7() {
             children: [
               (0, F.jsx)(M0, { tab: t, go: l, compact: true }),
               (0, F.jsx)(`main`, {
-                className: `px-4 pt-1`,
+                className: `lex-main px-4 pt-1`,
                 style: {
                   paddingBottom: `calc(env(safe-area-inset-bottom) + 104px)`,
                 },
