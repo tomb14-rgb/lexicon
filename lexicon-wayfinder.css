@@ -329,7 +329,7 @@ html[data-theme=dark]{
   font-size:calc(clamp(38px,6.1vw,69px)*var(--font-scale,1));
   overflow-wrap:anywhere;
 }
-.lex-today-lookup .lex-lookup-heading{position:relative;display:grid;align-content:center;gap:7px;min-height:clamp(96px,16vw,177px);isolation:isolate}
+.lex-today-lookup .lex-lookup-heading{position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:7px;min-height:clamp(96px,16vw,177px);isolation:isolate;container-type:inline-size}
 .lex-today-lookup .lex-lookup-heading::after{
   content:"";position:absolute;z-index:-1;pointer-events:none;
   inset:-25% -4% -24% auto;width:clamp(100px,39%,306px);
@@ -337,7 +337,7 @@ html[data-theme=dark]{
   transform:rotate(5deg);filter:drop-shadow(0 5px 10px #0f22775c);
 }
 .lex-today-lookup .lex-lookup-title,.lex-today-lookup .lex-lookup-editions{position:relative;max-width:73%;width:fit-content}
-.lex-today-lookup .lex-lookup-title{text-shadow:0 2px 6px #10237883}
+.lex-today-lookup .lex-lookup-title{max-width:none;white-space:nowrap;overflow-wrap:normal;text-shadow:0 2px 6px #10237883}
 .lex-today-lookup .lex-lookup-editions{padding:4px 8px;border-radius:20px;background:#102b8978}
 .lex-mobile-nav.glass{
   background:color-mix(in srgb,var(--wf-paper) 94%,transparent);
@@ -582,12 +582,12 @@ dialog.lex-mission-dialog::backdrop{
 .lex-settings-body :is(.well,.lens,.key){border-radius:999px}
 .lex-settings-body button:focus-visible{outline:2px solid var(--wf-focus);outline-offset:2px}
 @media (max-width:575px){
-  .lex-today-lookup .lex-lookup-heading::after{inset:-37% -9% -31% auto;width:clamp(112px,48%,200px)}
-  .lex-today-lookup .lex-lookup-editions{max-width:78%}
+  .lex-today-lookup .lex-lookup-heading::after{inset:-37% -9% -31% auto;width:min(38%,200px)}
+  .lex-today-lookup .lex-lookup-title{font-size:min(calc(38px * var(--font-scale,1)),14.8cqi)}
+  .lex-today-lookup .lex-lookup-editions{max-width:68%}
   .lex-passport-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (max-width:365px){
-  .lex-today-lookup .lex-lookup-title{max-width:none}
   .lex-today-lookup .lex-lookup-heading::after{opacity:.82}
   .lex-mobile-nav.glass{height:71px}
   .lex-mobile-nav.glass button>span.lex-dock-puck{width:36px;height:36px}
