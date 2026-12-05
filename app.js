@@ -37416,7 +37416,7 @@ function T_({
     ],
   });
 }
-function E_({ open: e, onClose: t, children: n, title: r, wide: i }) {
+function E_({ open: e, onClose: t, children: n, title: r, wide: i, styleKind }) {
   let a = Rh(),
     o = rf();
   return (
@@ -37444,6 +37444,8 @@ function E_({ open: e, onClose: t, children: n, title: r, wide: i }) {
             (0, F.jsxs)(ef.div, {
               role: `dialog`,
               "aria-modal": !0,
+              "aria-label":styleKind==="settings"?"Settings":undefined,
+              "data-panel":styleKind,
               className: q(
                 `sheet absolute flex flex-col overflow-hidden`,
                 a
@@ -37479,7 +37481,7 @@ function E_({ open: e, onClose: t, children: n, title: r, wide: i }) {
                   }),
                 r !== void 0 &&
                   (0, F.jsxs)(`div`, {
-                    className: `flex shrink-0 items-center gap-3 px-4 pt-2 pb-2`,
+                    className: `lex-sheet-title flex shrink-0 items-center gap-3 px-4 pt-2 pb-2`,
                     onPointerDown: (e) => !a && o.start(e),
                     children: [
                       (0, F.jsx)(`div`, {
@@ -37505,7 +37507,8 @@ function E_({ open: e, onClose: t, children: n, title: r, wide: i }) {
     })
   );
 }
-function D_({ children: e, onClose: t, title: n, subtitle: r, right: i }) {
+function D_({ children: e, onClose: t, title: n, subtitle: r, right: i, studio, language }) {
+  const quiet=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let a = (0, y.useRef)(null);
   return (
     (0, y.useEffect)(() => {
@@ -37514,16 +37517,17 @@ function D_({ children: e, onClose: t, title: n, subtitle: r, right: i }) {
     (0, F.jsxs)(ef.div, {
       ref: a,
       tabIndex: -1,
-      className: `fixed inset-0 z-40 flex flex-col outline-none`,
-      style: { background: `var(--wall), var(--wall-base)` },
-      initial: { opacity: 0, y: 24 },
+      className: q(`fixed inset-0 z-40 flex flex-col outline-none`,studio&&'lex-play-shell'),
+      'data-studio':studio, 'data-language':language,
+      style: studio?undefined:{ background: `var(--wall), var(--wall-base)` },
+      initial: { opacity: 0, y: quiet?0:24 },
       animate: { opacity: 1, y: 0 },
-      exit: { opacity: 0, y: 24 },
-      transition: { type: `spring`, stiffness: 380, damping: 36 },
+      exit: { opacity: 0, y: quiet?0:24 },
+      transition: quiet?{duration:0}:{ type: `spring`, stiffness: 380, damping: 36 },
       children: [
         (0, F.jsx)(`header`, {
           "data-chrome": !0,
-          className: `pt-safe shrink-0`,
+          className: q(`pt-safe shrink-0`,studio&&"lex-play-top"),
           children: (0, F.jsxs)(`div`, {
             className: `mx-auto flex h-16 w-full max-w-3xl items-center gap-3 px-4`,
             children: [
@@ -37536,7 +37540,7 @@ function D_({ children: e, onClose: t, title: n, subtitle: r, right: i }) {
                 className: `min-w-0 flex-1 text-center`,
                 children: [
                   (0, F.jsx)(`div`, {
-                    className: `truncate text-[17px] font-semibold`,
+                    className: q(studio?"lex-play-name":"truncate",`text-[17px] font-semibold`),
                     children: n,
                   }),
                   r &&
@@ -37554,7 +37558,7 @@ function D_({ children: e, onClose: t, title: n, subtitle: r, right: i }) {
           }),
         }),
         (0, F.jsx)(`div`, {
-          className: `min-h-0 flex-1 overflow-y-auto overscroll-contain pb-safe`,
+          className: q(`min-h-0 flex-1 overflow-y-auto overscroll-contain pb-safe`,studio&&"lex-play-body"),
           children: e,
         }),
       ],
@@ -40254,7 +40258,7 @@ function S0({ className: e, label = 'Practice language' }) {
         r({ gameLang: e, quizLang: n === `mixed` ? `mixed` : e }));
     };
   return (0, F.jsx)(`div`, {
-    className: q(`well relative flex h-9 items-center rounded-full p-[3px]`, e),
+    className: q(`well lex-language-pills relative flex h-9 items-center rounded-full p-[3px]`, e),
     role: `radiogroup`,
     "aria-label": label,
     children: [`fr`, `es`].map((e) =>
@@ -40430,7 +40434,7 @@ function N0({ tab: e, go: t }) {
                 transition: v0,
               }),
             (0, F.jsxs)(`span`, {
-              className: `relative`,
+              className: `relative lex-dock-puck`,
               children: [
                 (0, F.jsx)(K, { name: r.icon, size: 22, stroke: 1.9 }),
                 r.id === `revise` &&
@@ -43555,7 +43559,7 @@ function DictionaryWordCard({sense,locale,savedWords}) {
  const persisted=entry&&lexiconSavedCard(savedWords,entry);
  const saved=Boolean(persisted||receipt);
  (0,y.useEffect)(()=>{if(persisted&&receipt)setReceipt(null);},[persisted,receipt]);
- if(!entry) return (0,F.jsxs)("section",{className:"surface lx-dict-card",children:[
+ if(!entry) return (0,F.jsxs)("section",{className:"surface lx-dict-card","data-language":locale,children:[
   (0,F.jsx)("h3",{className:"lx-dict-language",children:name}),
   (0,F.jsx)("p",{className:"lx-dict-muted",children:"No verified equivalent for this sense."})
  ]});
@@ -48031,7 +48035,7 @@ function _2({ puzzle: e, saved: t, id: n, lib: r }) {
             : ``;
     };
   return (0, F.jsxs)(`div`, {
-    className: `mx-auto flex min-h-full max-w-lg flex-col px-3 pb-4`,
+    className: `lex-wordle-play mx-auto flex min-h-full max-w-lg flex-col px-3 pb-4`,
     children: [
       (0, F.jsxs)(`p`, {
         className: `pt-1 text-center text-[15px] text-ink-2`,
@@ -48045,7 +48049,7 @@ function _2({ puzzle: e, saved: t, id: n, lib: r }) {
         className: `flex flex-1 flex-col items-center justify-center py-4`,
         children: [
           (0, F.jsx)(`div`, {
-            className: `grid gap-1.5`,
+            className: `lex-letter-board grid gap-1.5`,
             style: { width: `min(330px, 84vw)` },
             children: T.map((e, t) =>
               (0, F.jsx)(
@@ -48136,7 +48140,7 @@ function _2({ puzzle: e, saved: t, id: n, lib: r }) {
       }),
       !_ &&
         (0, F.jsxs)(`div`, {
-          className: `space-y-1.5 select-none`,
+          className: `lex-letter-keyboard space-y-1.5 select-none`,
           children: [
             (0, F.jsx)(`div`, {
               className: `no-scrollbar flex justify-center gap-1 overflow-x-auto`,
@@ -48275,7 +48279,7 @@ function b2({ puzzle: e, saved: t, id: n }) {
       z.tick();Xf(5);setSelection(selected);T({selected},'playing');
     };
   return (0, F.jsxs)(`div`, {
-    className: `mx-auto flex min-h-full max-w-xl flex-col px-3 pt-2 pb-6`,
+    className: `lex-connections-play mx-auto flex min-h-full max-w-xl flex-col px-3 pt-2 pb-6`,
     children: [
       (0, F.jsxs)(`p`, {
         className: `mb-4 text-center text-[15px] text-ink-2`,
@@ -48719,7 +48723,7 @@ function x2({ puzzle: e, saved: t, id: n }) {
       }),
     xe = E || te;
   return (0, F.jsxs)(`div`, {
-    className: `mx-auto flex min-h-full max-w-4xl flex-col px-3 pb-4`,
+    className: `lex-crossword-play mx-auto flex min-h-full max-w-4xl flex-col px-3 pb-4`,
     children: [
       (0, F.jsxs)(`div`, {
         className: `mx-auto flex w-full max-w-[380px] items-center justify-between gap-3 py-2`,
@@ -48750,7 +48754,7 @@ function x2({ puzzle: e, saved: t, id: n }) {
             className: `flex flex-col items-center`,
             children: [
               (0, F.jsx)(`div`, {
-                className: `surface grid grid-cols-5 gap-[4px] rounded-[24px] p-[7px]`,
+                className: `surface lex-crossword-grid grid grid-cols-5 gap-[4px] rounded-[24px] p-[7px]`,
                 style: { width: i ? 380 : `min(360px, 92vw)` },
                 children: d.map((e, t) =>
                   e === `#`
@@ -48777,7 +48781,7 @@ function x2({ puzzle: e, saved: t, id: n }) {
                           className: q(
                             `tile relative grid aspect-square place-items-center rounded-[10px] text-[clamp(22px,7vw,30px)] font-bold uppercase transition-colors`,
                             t === x && !xe
-                              ? `bg-accent text-accent-ink`
+                              ? `lex-crossword-active bg-accent text-accent-ink`
                               : ce.has(t) && !xe
                                 ? `bg-[color-mix(in_oklab,var(--accent)_24%,var(--cell))]`
                                 : `bg-[var(--cell)]`,
@@ -50603,6 +50607,7 @@ function r4({ game: e, lang: t, number: n, seed: r }) {
     [T, ee] = (0, y.useState)(() => !s2(e));
   return (0, F.jsxs)(D_, {
     onClose: i,
+    studio:"puzzle",language:t,
     title: qp[e][t],
     subtitle:
       s && c.n > 1
@@ -50616,6 +50621,7 @@ function r4({ game: e, lang: t, number: n, seed: r }) {
       onClick: () => ee(!0),
     }),
     children: [
+      F.jsxs('div',{className:'lex-play-trail','aria-hidden':true,children:[F.jsx('span',{children:t==='fr'?'FR':'ES'}),F.jsx('span',{children:n===undefined?'Word workouts':'Daily puzzles'}),F.jsx('span',{className:'lex-play-dot'})]}),
       s &&
         f !== void 0 &&
         _ &&
@@ -52630,7 +52636,8 @@ function LexiconAtlas(){
     ]}),
     open&&F.jsxs('div',{className:'lex-atlas-body',children:[
       F.jsx('p',{className:'lex-atlas-notice',role:'status',children:notice}),
-      playing?F.jsx(LexiconAtlasMission,{...playing,title,onExit:()=>setPlaying(null),onComplete:complete}):F.jsxs(F.Fragment,{children:[
+      playing&&F.jsx(LexiconMissionDialog,{...playing,title,onExit:()=>setPlaying(null),onComplete:complete}),
+      F.jsxs(F.Fragment,{children:[
         F.jsxs('div',{className:'lex-atlas-next lex-atlas-briefing','data-available':status.ready,'data-clear':status.finished,children:[
           F.jsxs('div',{className:'lex-atlas-briefing-top',children:[
             F.jsx('span',{className:'lex-atlas-waypoint',children:F.jsx(LexiconAtlasMark,{name:status.finished?'final':continent.colour})}),
@@ -52659,6 +52666,14 @@ function LexiconAtlas(){
             F.jsx(LexiconAtlasMap,{region:selected,status})
           ]})}),
         ]}),
+        F.jsxs('section',{className:'lex-atlas-passport','aria-label':'Passport stamps',children:[
+          F.jsxs('div',{className:'lex-passport-heading',children:[F.jsx('h3',{children:'Field passport'}),F.jsx('strong',{children:`${status.seals} of 12 seals`})]}),
+          F.jsx('ol',{className:'lex-passport-grid',children:STAGES.map((stage,j)=>F.jsxs('li',{'data-earned':j<status.seals,'data-next':j===status.i,children:[
+            F.jsx('span',{className:'lex-passport-stamp','aria-hidden':true,children:j<status.seals?'✓':String(j+1).padStart(2,'0')}),
+            F.jsx('span',{children:stage.city}),
+            F.jsx('small',{className:'sr-only',children:j<status.seals?'Sealed':j===status.i?'Current':'Ahead'})
+          ]},stage.title))}),
+        ]}),
         F.jsxs('details',{className:'lex-atlas-itinerary',children:[
           F.jsx('summary',{children:'View all 12 stops'}),
           F.jsx('ol',{children:STAGES.map((stage,j)=>F.jsxs('li',{children:[
@@ -52671,6 +52686,22 @@ function LexiconAtlas(){
     ]})
   ]});
 }
+function LexiconMissionDialog(props){
+  const dialog=y.useRef(null);
+  y.useEffect(()=>{
+    const node=dialog.current;
+    if(!node||typeof node.showModal!=='function')return;
+    if(!node.open)node.showModal();
+    node.querySelector('h3')?.focus();
+    return ()=>{if(node.open)node.close();};
+  },[]);
+  return F.jsxs('dialog',{ref:dialog,className:'lex-mission-dialog','aria-label':'Language Atlas mission',
+    onCancel:e=>{e.preventDefault();props.onExit();},
+    children:[
+      F.jsx('button',{type:'button',className:'lex-mission-close','aria-label':'Close mission',onClick:props.onExit,children:F.jsx(K,{name:'close',size:19})}),
+      F.jsx(LexiconAtlasMission,props)
+    ]});
+}
 function LexiconAtlasMission({i,leg,title,onExit,onComplete}){
   const [answers,setAnswers]=y.useState([]),[choice,setChoice]=y.useState(null);
   const head=y.useRef(null), next=y.useRef(null);
@@ -52682,7 +52713,7 @@ function LexiconAtlasMission({i,leg,title,onExit,onComplete}){
   y.useEffect(()=>{head.current?.focus();},[index]);
   y.useEffect(()=>{if(choice!==null)next.current?.focus();},[choice]);
   const glyph=question?{'Read the sign':'sign','Fill the gap':'fill','Choose the reply':'reply','Translate the request':'translate'}[question.kind]:pass?'final':'compass';
-  return F.jsxs('div',{className:'lex-atlas-next lex-atlas-mission',children:[
+  return F.jsxs('div',{className:'lex-atlas-next lex-atlas-mission','data-result':question?undefined:pass?'pass':'retry',children:[
     F.jsxs('div',{className:'lex-atlas-briefing-top',children:[
       F.jsx('span',{key:glyph,className:'lex-atlas-waypoint lex-atlas-mission-badge',children:F.jsx(LexiconAtlasMark,{name:glyph,size:29})}),
       F.jsxs('div',{children:[
@@ -52925,8 +52956,11 @@ function PracticeQuiz({mode,questions,title,sourceLabel}){
   };
   const heading=title||practiceModes.find(item=>item[0]===mode)?.[1];
   return F.jsx('div',{ref:modal,role:'dialog','aria-modal':true,'aria-label':heading,onKeyDown:e=>{if(e.key==='Escape'){e.preventDefault();close();}},
-    children:F.jsx(D_,{onClose:close,title:heading,subtitle:sourceLabel,right:question?F.jsx('span',{className:'tabular-nums text-ink-2',children:`${index+1} of ${questions.length}`}):null,
-      children:F.jsx('div',{className:'mx-auto max-w-xl px-4 pb-8',children:question?F.jsx(PracticePrompt,{question,onAnswer:finish,onNext:next},index):
+    children:F.jsx(D_,{onClose:close,title:heading,subtitle:sourceLabel,studio:'practice',language:question?.entry?.lang,right:question?F.jsx('span',{className:'lex-round-count tabular-nums',children:`${index+1}/${questions.length}`}):null,
+      children:F.jsx('div',{className:'lex-practice-content mx-auto max-w-xl px-4 pb-8',children:question?F.jsxs(F.Fragment,{children:[
+        F.jsxs('div',{className:'lex-practice-progress',children:[F.jsx('span',{children:'Session progress'}),F.jsx('progress',{'aria-label':'Practice session progress',value:index,max:questions.length})]}),
+        F.jsx(PracticePrompt,{question,onAnswer:finish,onNext:next},index)
+      ]}):
         F.jsxs('div',{className:'space-y-4',children:[
           F.jsx(N_,{icon:questions.length?'check':'cards',title:questions.length?'Session complete':'No words for this session',
             children:questions.length?`${results.filter(v=>v==='exact'||v==='accent').length} correct · ${results.filter(v=>v==='skipped').length} skipped. Correct answers can earn XP for your Bookmark Shelf.`:'Choose another practice mode or save more words in Word Bank.'}),
@@ -52942,8 +52976,8 @@ function PracticePrompt({question,onAnswer,onNext}){
   const audio=async slow=>{if(audioGate.current)return;audioGate.current=true;setAudio('Playing…');const ok=await playPracticeAudio(entry,slow);audioGate.current=false;
     if(live.current)setAudio(ok?'':'Audio isn’t available for this word. Try again or skip it.');};
   const cloze=type==='example'||type==='translation',selfGrade=['flash','familiarise','choice-recall'].includes(type);
-  return F.jsxs('div',{className:'space-y-4',children:[
-    F.jsxs('section',{className:'surface rounded-[28px] p-6 text-center',children:[
+  return F.jsxs('div',{className:'lex-practice-question space-y-4','data-verdict':verdict||undefined,children:[
+    F.jsxs('section',{className:'surface lex-practice-prompt rounded-[28px] p-6 text-center',children:[
       F.jsx(P_,{lang:entry.lang}),F.jsx('p',{className:'mt-3 text-[20px] text-ink',children:type==='translation'?`Translate “${clue}” into ${wm[entry.lang]}`:clue}),
       cloze&&F.jsxs('p',{className:'serif mt-3 text-[23px]',lang:entry.lang,children:[before,F.jsx('strong',{className:'rounded-lg px-2',children:verdict?display:'_____'}),after]}),
       type==='familiarise'&&!verdict&&F.jsx('p',{className:'serif mt-3 text-[25px]',lang:entry.lang,children:revealed?display:'Read the word to familiarise yourself with its spelling.'}),
@@ -52953,11 +52987,12 @@ function PracticePrompt({question,onAnswer,onNext}){
         F.jsx(J,{onClick:()=>audio(true),disabled:audioState==='Playing…',children:'Play slower'}),
         F.jsx('p',{role:'status',className:'w-full text-[14px] text-ink-2',children:audioState})]}),
       revealed&&!verdict&&type!=='familiarise'&&F.jsx('p',{className:'serif mt-4 text-[24px]',lang:type==='flash'?entry.lang:'en',children:display}),
-      verdict&&F.jsxs('div',{role:'status',className:'mt-3',children:[
+      verdict&&F.jsxs('div',{role:'status',className:'lex-practice-feedback mt-3','data-verdict':verdict,children:[
+        F.jsx('span',{className:'lex-feedback-mark','aria-hidden':true,children:verdict==='exact'?'✓':verdict==='accent'?'~':verdict==='wrong'?'×':'↪'}),
         F.jsx('p',{className:verdict==='wrong'?'text-danger':'text-ink-2',children:{exact:'Correct',accent:'Nearly right. Check the accents.',wrong:'Not quite',skipped:'Skipped'}[verdict]}),
         !cloze&&F.jsx('p',{className:'serif mt-1 text-[24px]',children:display})]})]}),
     verdict?F.jsx('button',{ref:nextRef,type:'button',onClick:onNext,className:'key-accent min-h-11 w-full rounded-full px-4 font-semibold',children:'Next'}):
-    type==='choice'?F.jsx('div',{className:'grid gap-2',children:question.options.map(option=>F.jsx(J,{size:'lg',onClick:()=>grade(option===display?'exact':'wrong'),children:option},option))}):
+    type==='choice'?F.jsx('div',{className:'lex-practice-choices grid gap-2',children:question.options.map(option=>F.jsx(J,{size:'lg',onClick:()=>grade(option===display?'exact':'wrong'),children:option},option))}):
     selfGrade?F.jsx('div',{className:'grid gap-2',children:!revealed?F.jsx(J,{tone:'accent',size:'lg',onClick:()=>reveal(true),children:'Reveal answer'}):
       type==='familiarise'?F.jsx(J,{tone:'accent',size:'lg',onClick:()=>grade('skipped'),children:'Continue'}):[
         F.jsx(J,{tone:'accent',size:'lg',onClick:()=>grade('exact'),children:'I knew it'},'yes'),
@@ -66062,6 +66097,7 @@ function P7() {
     open: e,
     onClose: () => t(!1),
     title: `Settings`,
+    styleKind:"settings",
     children: (0, F.jsx)(`div`, {
       className: `px-4 pt-1 pb-6`,
       children: (0, F.jsx)(F7, {}),
@@ -66073,8 +66109,9 @@ function F7() {
     t = R((e) => e.toast),
     [n, r] = (0, y.useState)(!1);
   return (0, F.jsxs)(`section`, {
-    className: `space-y-3`,
+    className: `lex-settings-body space-y-3`,
     children: [
+      F.jsx('div',{className:'lex-settings-ticket',children:F.jsx('p',{children:'Make Lexicon yours'})}),
       (0, F.jsxs)(j_, {
         children: [
           (0, F.jsx)(I7, { lang: `fr` }),
