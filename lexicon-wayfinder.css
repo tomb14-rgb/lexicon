@@ -636,3 +636,99 @@ dialog.lex-mission-dialog::backdrop{
 .lex-section-arrive{animation:lex-section-in .16s ease-out both}
 @keyframes lex-section-in{from{opacity:.76}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.lex-section-arrive{animation:none}}
+
+/* Language Atlas: one route poster, one next move, everything else folded away. */
+.lex-header-nav{grid-template-columns:repeat(5,minmax(0,1fr));width:548px}
+.lex-mobile-nav.glass button{min-width:0}
+.lex-expedition{
+  max-width:650px;margin:0 auto;display:grid;gap:12px;
+}
+.lex-expedition :is(h1,h2,p,ol){margin:0}
+.lex-expedition-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 1px}
+.lex-expedition-heading h1{font:800 clamp(29px,6vw,46px)/.99 var(--wf-display);letter-spacing:-.055em}
+.lex-expedition-tally{background:var(--wf-paper);border:1px solid var(--grid-hairline);color:var(--wf-focus);border-radius:100px;padding:7px 10px;display:inline-flex;align-items:center;gap:5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lex-expedition-poster{
+  --route-ink:#123b73;--route-paper:#1559ad;--route-land:#204b95;--route-sun:#a8f4e3;--route-stroke:#81cdea80;
+  position:relative;isolation:isolate;overflow:hidden;color:#fff;background:var(--route-paper);border-radius:26px;
+  min-height:clamp(170px,33vw,220px);padding:17px 18px 12px;display:grid;align-content:space-between;gap:33px;
+  box-shadow:inset 0 1px 0 #ffffff66,0 11px 25px -18px var(--route-ink);
+}
+.lex-expedition-poster[data-route=ochre]{--route-ink:#173f55;--route-paper:#146177;--route-land:#175971;--route-sun:#fbe2a0;--route-stroke:#abe5d86b}
+.lex-expedition-poster[data-route=coral]{--route-ink:#5f2e4d;--route-paper:#9d3f61;--route-land:#782d59;--route-sun:#ffdc94;--route-stroke:#ffcdb17d}
+.lex-expedition-poster[data-route=violet]{--route-ink:#322567;--route-paper:#504091;--route-land:#383178;--route-sun:#ffd0dd;--route-stroke:#e2d5ff78}
+.lex-expedition-topo{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.lex-expedition-poster-copy small,.lex-expedition-next small{
+  display:block;font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
+}
+.lex-expedition-poster h2{max-width:76%;font:800 clamp(25px,6.6vw,44px)/1 var(--wf-display);letter-spacing:-.042em;margin:.2rem 0 0;text-wrap:balance}
+.lex-expedition-poster-copy small{color:#fff}
+.lex-expedition-stops{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0}
+.lex-expedition-stops::before{content:'';position:absolute;top:15px;left:16.67%;right:16.67%;border-top:1px dashed #fff8}
+.lex-expedition-stops li{position:relative;display:grid;justify-items:center;gap:3px;text-align:center;min-width:0}
+.lex-expedition-stops li>span:first-child{width:31px;height:31px;border-radius:50%;background:var(--route-ink);color:#fff;border:1px solid #fff9;display:grid;place-items:center;font-size:12px;font-weight:750}
+.lex-expedition-stops li[data-phase=current]>span:first-child{background:var(--route-sun);color:var(--route-ink);border-color:#fff;box-shadow:0 0 0 3px #ffffff38}
+.lex-expedition-stops li[data-phase=sealed]>span:first-child{background:white;color:var(--route-ink)}
+.lex-expedition-stops li strong{font-size:11px;letter-spacing:.01em;line-height:1.5;text-wrap:balance;text-shadow:0 1px 4px #2228}
+.lex-expedition-selector,.lex-expedition-training{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.lex-expedition-selector button,.lex-expedition-training button,.lex-relay-toggle{
+  min-width:0;padding:7px 4px;border:1px solid var(--grid-hairline);border-radius:15px;background:var(--wf-paper);color:var(--ink);
+  box-shadow:var(--card-shadow);font-weight:750;transition:background .16s ease, transform .16s ease;
+}
+.lex-expedition-selector button{display:grid;justify-items:center;gap:1px;font-size:11px;min-height:51px;line-height:1.1}
+.lex-expedition-selector button svg{color:var(--wf-focus)}
+.lex-expedition-selector button[aria-pressed=true]{background:var(--wf-sail);border-color:transparent;color:#fff;box-shadow:inset 0 1px 0 #fff6,var(--wf-glow)}
+.lex-expedition-selector button[aria-pressed=true] svg{color:var(--wf-cyan)}
+.lex-expedition-selector button[data-complete=true] span::after{content:' ✓'}
+.lex-expedition :is(button,summary):active{transform:translateY(1px)}
+.lex-expedition-next,.lex-relay-standalone{padding:12px;border:1px solid var(--grid-hairline);background:var(--wf-paper);border-radius:20px;box-shadow:var(--card-shadow)}
+.lex-expedition-next-row{display:flex;align-items:center;gap:10px;padding-bottom:2px}
+.lex-expedition-next-row>div{min-width:0}
+.lex-expedition-next small{color:var(--ink-2)}
+.lex-expedition-next h2{color:var(--ink);font:800 clamp(20px,4vw,27px)/1.12 var(--wf-display);letter-spacing:-.03em;hyphens:auto}
+.lex-expedition-mission-mark{height:44px;width:44px;flex:0 0 44px;border-radius:15px;background:var(--wf-ice);color:var(--wf-focus);display:grid;place-items:center}
+.lex-expedition-time,.lex-expedition-announcement{display:block;color:var(--ink-2);font-size:12px;padding:6px 0 0 54px}
+.lex-expedition-announcement:empty{display:none}
+.lex-expedition-play{
+  margin-top:9px;min-height:45px;width:100%;border-radius:13px;font-size:14px;font-weight:800;color:#fff;background:var(--wf-sail);
+  box-shadow:inset 0 1px 0 #fff5,var(--wf-glow);display:flex;justify-content:center;align-items:center;gap:8px;
+}
+.lex-expedition-play span{color:var(--wf-cyan);font-size:19px}
+.lex-expedition-training{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
+.lex-expedition-training button{
+  display:grid;grid-template-columns:19px minmax(0,1fr);align-items:center;gap:2px 6px;padding:8px 7px;text-align:left;background:var(--wf-soft);
+  font-size:11px;line-height:1.18
+}
+.lex-expedition-training button svg{color:var(--wf-focus);grid-row:span 2}
+.lex-expedition-training button span{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.lex-expedition-training button[data-covered=true] span{color:var(--wf-focus)}
+.lex-expedition-training progress{grid-column:1/-1;width:100%;height:5px;margin-top:3px;accent-color:var(--wf-focus)}
+.lex-expedition-passport.lex-atlas-passport{margin:0;padding:0 11px;background:transparent;border:0;border-bottom:1px solid var(--grid-hairline);border-radius:0;box-shadow:none}
+.lex-expedition-passport summary{display:flex;align-items:center;gap:7px;min-height:44px;color:var(--ink);cursor:pointer;list-style:none}
+.lex-expedition-passport summary::-webkit-details-marker{display:none}
+.lex-expedition-passport summary strong{font-size:13px}
+.lex-expedition-passport summary span{margin-inline-start:auto;color:var(--ink-2);font-size:12px}
+.lex-expedition-passport summary::after{content:'+';color:var(--wf-focus);font-size:18px;font-weight:800}
+.lex-expedition-passport[open] summary::after{content:'−'}
+.lex-expedition-passport p{max-width:44ch;color:var(--ink-2);font-size:12px;margin:8px 0 12px}
+.lex-relay-toggle{width:100%;min-height:43px;display:flex;align-items:center;gap:8px;box-shadow:none;border:0;text-align:left;padding:4px}
+.lex-relay-toggle svg,.lex-relay-toggle span{color:var(--wf-focus)}
+.lex-relay-toggle small{margin-left:auto;color:var(--ink-2)}
+.lex-relay-standalone>p{margin:5px;color:var(--ink-2);font-size:13px}
+@media(min-width:650px){
+  .lex-expedition{gap:15px}
+  .lex-expedition-poster{padding:22px 24px 16px}
+  .lex-expedition-selector button{font-size:12px;min-height:57px}
+  .lex-expedition-stops li strong{font-size:13px}
+  .lex-expedition-next{padding:16px}
+  .lex-expedition-training button{padding:10px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .lex-expedition *, .lex-relay-standalone *{transition:none!important;animation:none!important}
+}
+.lex-expedition-topo{animation:lex-atlas-route-in .28s ease both}
+.lex-expedition-training button{min-height:44px}
+@keyframes lex-atlas-route-in{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.lex-expedition-training progress{appearance:none;-webkit-appearance:none;border:0;border-radius:20px;overflow:hidden;background:var(--grid-hairline)}
+.lex-expedition-training progress::-webkit-progress-bar{background:var(--grid-hairline)}
+.lex-expedition-training progress::-webkit-progress-value{background:var(--wf-sail);border-radius:20px}
+.lex-expedition-training progress::-moz-progress-bar{background:var(--wf-focus);border-radius:20px}

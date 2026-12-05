@@ -1,10 +1,10 @@
 import { normalXP } from './lexicon-progress.mjs';
 
 export const REGIONS = [
-  {name:'Channel Crossing', route:'London → Calais → Paris', xp:0, colour:'jade', icon:'↗'},
-  {name:'Atlantic Route', route:'Bordeaux → Bilbao → Santiago', xp:90, colour:'ochre', icon:'≈'},
-  {name:'Mediterranean Line', route:'València → Marseille → Montpellier', xp:210, colour:'coral', icon:'☉'},
-  {name:'Mountain Passage', route:'Pau → Jaca → Huesca', xp:360, colour:'violet', icon:'△'},
+  {name:'Channel Crossing', route:'London → Calais → Paris', colour:'jade', icon:'↗'},
+  {name:'Atlantic Route', route:'Bordeaux → Bilbao → Santiago', colour:'ochre', icon:'≈'},
+  {name:'Mediterranean Line', route:'València → Marseille → Montpellier', colour:'coral', icon:'☉'},
+  {name:'Mountain Passage', route:'Pau → Jaca → Huesca', colour:'violet', icon:'△'},
 ];
 const q = (lang, kind, prompt, answer, wrong1, wrong2, note) => ({lang,kind,prompt,answer,options:[answer,wrong1,wrong2],note});
 const fr = (...args) => q('fr',...args), es = (...args) => q('es',...args);
@@ -95,7 +95,15 @@ export function mergeAtlas(...sources) {
   }
   return clean;
 }
-export function atlasStatus(value,xp,today) {
+export function atlasTraining(history,from,today) {
+  const tracks=[{type:'game',field:'atlasGameXP',target:20,xp:0},{type:'review',field:'atlasReviewXP',target:6,xp:0}];
+  for (const [day,values] of Object.entries(history??{})) {
+    if(!validDay(day)||day<from||day>today)continue;
+    for(const track of tracks)track.xp=Math.min(track.target,track.xp+normalXP(values?.[track.field]));
+  }
+  return tracks.map(({type,xp,target})=>({type,xp,target}));
+}
+export function atlasStatus(value,today,history) {
   const saved=mergeAtlas(value);
   let seals=0, previousStart=null, previousEnd=null;
   for(let i=0;i<FINAL_INDEX;i++){
@@ -108,17 +116,20 @@ export function atlasStatus(value,xp,today) {
   if(previousEnd&&previousEnd>opens)opens=previousEnd;
   if(leg===1)opens=plusDays(saved[`${i}:0`],1);
   const region=i===FINAL_INDEX?REGIONS.length-1:STAGES[i].region;
-  const xpLeft=Math.max(0,REGIONS[region].xp-normalXP(xp));
+  // The first mission is a tutorial. A second leg already begun is always honoured.
+  // Activities on seal day can fund the next stop; older stops' activity cannot.
+  const training=i>0&&leg===0?atlasTraining(history,previousEnd,today):null;
+  const xpLeft=training?.reduce((left,track)=>left+track.target-track.xp,0)??0;
   const finished=i===FINAL_INDEX&&saved[`${i}:0`]>=opens&&saved[`${i}:0`]<=today;
-  return {i,leg,region,seals,opens,xpLeft,finished,ready:!finished&&opens<=today&&!xpLeft};
+  return {i,leg,region,seals,opens,training,finished,ready:!finished&&opens<=today&&!xpLeft};
 }
 export function atlasQuestions(i,leg) {
   if(i===FINAL_INDEX&&leg===0)return expedition;
   return (leg===0||leg===1)?STAGES[i]?.questions.slice(leg*2,leg*2+2)??[]:[];
 }
-export function submitAtlas(value,xp,today,i,leg,answers) {
+export function submitAtlas(value,today,i,leg,answers,history) {
   if(!validDay(today))return null;
-  const st=atlasStatus(value,xp,today);
+  const st=atlasStatus(value,today,history);
   if(!st.ready||st.i!==i||st.leg!==leg)return null;
   const questions=atlasQuestions(i,leg);
   if(!Array.isArray(answers)||answers.length!==questions.length||!questions.every((q,j)=>q.answer===answers[j]))return null;
