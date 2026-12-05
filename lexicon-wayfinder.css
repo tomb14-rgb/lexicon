@@ -632,3 +632,7 @@ dialog.lex-mission-dialog::backdrop{
   background:color-mix(in srgb,var(--wf-paper) 62%,var(--wf-ice));box-shadow:var(--wf-glow);
 }
 .lex-crossword-grid .lex-crossword-active{background:var(--wf-sail);color:#fff}
+/* One keyed section mount: rapid taps should not hit a transient old navigation tree. */
+.lex-section-arrive{animation:lex-section-in .16s ease-out both}
+@keyframes lex-section-in{from{opacity:.76}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.lex-section-arrive{animation:none}}

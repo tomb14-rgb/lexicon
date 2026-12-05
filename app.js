@@ -66440,17 +66440,9 @@ function V7() {
         z.tick();Xf(6);n(e);window.scrollTo({top:0});
       }
     },
-    u = (0, F.jsx)(Uu, {
-      mode: `wait`,
-      initial: !1,
-      children: (0, F.jsxs)(
-        ef.div,
-        {
-          initial: { opacity: 0 },
-          animate: { opacity: 1 },
-          exit: { opacity: 0 },
-          transition: { duration: 0.16, ease: `easeOut` },
-          children: [
+    u = (0, F.jsxs)(`div`, {
+      className:'lex-section-arrive',
+      children: [
             t !== `today` &&
               (0, F.jsxs)(`div`, {
                 className: `lex-page-title mb-5 px-1`,
@@ -66467,11 +66459,8 @@ function V7() {
             t === `revise` && (0, F.jsx)(z4, {}),
             t === `games` && (0, F.jsx)(w4, {}),
             t === `insights` && (0, F.jsx)(T7, {}),
-          ],
-        },
-        t,
-      ),
-    });
+      ],
+    }, t);
   return (0, F.jsxs)(`div`, {
     className: `min-h-dvh`,
     children: [

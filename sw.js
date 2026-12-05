@@ -1,7 +1,7 @@
 // Lexicon home-screen app worker.
 // Own files: cache first, refreshed in the background, so the app opens offline and instantly.
 // Everything else (Wiktionary, translation lookups): straight to the network, never cached.
-const SHELL = 'lexicon-shell-v28';
+const SHELL = 'lexicon-shell-v29';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(SHELL).then(c => c.addAll(['./', './app.js', './lexicon-progress.mjs', './lexicon-atlas.mjs', './lexicon-overhaul.css', './lexicon-book.css', './lexicon-wayfinder.css', './lexicon-route-pattern.svg', './lexicon-sticker.svg', './lexicon-dictionary.js', './dictionary.css', ...'abcdefghijklmnopqrstuvwxyz_'.split('').map(l=>'./dictionary/'+l+'.dict'), './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.svg'].map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
