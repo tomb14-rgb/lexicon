@@ -1,27 +1,26 @@
-/* Editorial palette: quiet ivory and ink, backed by related clay and ochre.
-   Sage is the counterpoint for language labels, progress and positive feedback.
-   The user's accent changes interactive details, not the reading surfaces. */
+/* Lexicon interpretation of DESIGN-claude.md. Cream and near-black
+   surfaces lead; coral marks primary actions, not whole panels. */
 html {
-  --paper: #faf7f0;
-  --paper-soft: #f3ede2;
-  --paper-card: #f0e7d8;
-  --paper-selected: #e9ddca;
-  --paper-rule: #ded4c5;
-  --night: #211c18;
-  --night-raised: #302722;
-  --night-soft: #28211c;
-  --night-rule: #55443a;
-  --night-text: #e6d9cd;
-  --coral: #a44833;
-  --editorial-hero: #4a2d24;
-  --editorial-hero-light: #634234;
-  --gold-accent: #d6a86a;
-  --sage: #365747;
-  --sage-wash: #e4ebdf;
-  --clay-wash: #f0dfd4;
-  --muted-on-dark: #f1dfd0;
-  --focus-on-dark: #ffce91;
-  --coral-active: #8c3928;
+  --paper: #faf9f5;
+  --paper-soft: #f5f0e8;
+  --paper-card: #efe9de;
+  --paper-selected: #e8e0d2;
+  --paper-rule: #e6dfd8;
+  --night: #181715;
+  --night-raised: #252320;
+  --night-soft: #1f1e1b;
+  --night-rule: #45413c;
+  --night-text: #d6d3cc;
+  --coral: #cc785c;
+  --editorial-hero: var(--night);
+  --editorial-hero-light: var(--night-raised);
+  --gold-accent: #e8a55a;
+  --sage: #355f56;
+  --sage-wash: #e4ece8;
+  --clay-wash: var(--chassis-well);
+  --muted-on-dark: #d6d3cc;
+  --focus-on-dark: #e69b81;
+  --coral-active: #a9583e;
   --editorial: Copernicus, 'Tiempos Headline', Charter, 'Bitstream Charter', 'Iowan Old Style', Georgia, serif;
   --sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --chassis: var(--paper);
@@ -29,15 +28,15 @@ html {
   --chassis-well: var(--paper-soft);
   --grid-hairline: var(--paper-rule);
   --bevel-color: var(--paper-rule);
-  --ink: #29221d;
-  --ink-2: #4e4238;
-  --ink-3: #675c51;
+  --ink: #141413;
+  --ink-2: #3d3d3a;
+  --ink-3: #6c6a64;
   --fill-strong: var(--paper-selected);
   --key-press: var(--chassis-well);
   --wall-base: var(--chassis);
   --wall: none;
   --card-shadow: none;
-  --key-drop: 0 1px 2px #29221d12;
+  --key-drop: 0 1px 2px #14141312;
   --key-drop-press: none;
   --bevel: 0 0 transparent;
   --recess: none;
@@ -53,7 +52,7 @@ html {
   --wf-focus: var(--signal-ink);
   --wf-blue: var(--signal-ink);
   --wf-blue-deep: var(--ink);
-  --wf-glow: 0 1px 3px #29221d14;
+  --wf-glow: 0 1px 3px #14141314;
   --wf-sail: linear-gradient(var(--editorial-hero), var(--editorial-hero));
   --wf-cyan: #e6bb86;
   --wf-pattern: none;
@@ -72,7 +71,8 @@ html {
 html:not([data-accent]), html[data-accent='orange'] {
   --signal: var(--coral);
   --signal-press: var(--coral-active);
-  --signal-ink: #963e2b;
+  --on-accent: #141413;
+  --signal-ink: #944b34;
 }
 html[data-accent]:not([data-accent='orange']) { --on-accent: #fff; }
 html[data-theme='light']:is([data-paper='warm'], [data-paper='auto']) {
@@ -81,7 +81,7 @@ html[data-theme='light']:is([data-paper='warm'], [data-paper='auto']) {
   --chassis-well: var(--paper-soft);
   --grid-hairline: var(--paper-rule);
   --bevel-color: var(--paper-rule);
-  --ink: #29221d;
+  --ink: #141413;
 }
 html[data-theme='light'][data-paper='white'] { --paper-card: #f4f3ef; }
 html:not([data-personality='hardware']) { --r-card: 12px; --r-ctl: 8px; --r-chip: 9999px; }
@@ -93,16 +93,16 @@ html[data-theme='dark'] {
   --grid-hairline: var(--night-rule);
   --bevel-color: #11100e;
   --paper-card: var(--night-raised);
-  --ink: #faf7f0;
+  --ink: #faf9f5;
   --ink-2: var(--night-text);
-  --ink-3: #b2a194;
-  --fill-strong: #3c352e;
-  --key-press: #44352d;
-  --editorial-hero: #36251f;
-  --editorial-hero-light: #51372d;
-  --sage: #b8d5be;
-  --sage-wash: #293d32;
-  --clay-wash: #44302a;
+  --ink-3: #a09d96;
+  --fill-strong: #35332f;
+  --key-press: #34322e;
+  --editorial-hero: var(--night);
+  --editorial-hero-light: var(--night-raised);
+  --sage: #9bc7ba;
+  --sage-wash: #263632;
+  --clay-wash: var(--chassis-well);
   --glass-fill: var(--chassis);
   --wf-paper: var(--chassis-key);
   --wf-soft: var(--chassis-well);
@@ -117,7 +117,7 @@ html[data-theme='dark'] {
   --lex-bank-choice-pale: var(--chassis-well);
   --lex-bank-sound-pale: var(--chassis-well);
 }
-html[data-theme='dark']:not([data-accent]), html[data-theme='dark'][data-accent='orange'] { --signal-ink: #f3ae94; }
+html[data-theme='dark']:not([data-accent]), html[data-theme='dark'][data-accent='orange'] { --signal-ink: #e69b81; }
 html[data-theme='dark'][data-paper='oled'] {
   --chassis: #000;
   --chassis-key: #151412;
@@ -158,10 +158,10 @@ body { font-family: var(--sans); }
   height: 66px;
   background: var(--chassis);
   border-color: var(--grid-hairline);
-  box-shadow: 0 2px 12px #29221d19;
+  box-shadow: 0 2px 12px #14141319;
   backdrop-filter: none;
 }
-.lex-mobile-nav.glass button { border-radius: var(--r-ctl); }
+.lex-mobile-nav.glass button { border-radius: var(--r-ctl); color: var(--ink-2); }
 .lex-mobile-nav.glass button[aria-current='page'] { color: var(--ink); background: var(--chassis-well); }
 .lex-mobile-nav.glass button > span.lex-dock-puck,
 .lex-mobile-nav.glass button[aria-current='page'] > span.lex-dock-puck {
@@ -338,14 +338,14 @@ button[id^='lex-practice-'].surface, .lex-practice-question .lex-practice-prompt
 .lex-expedition-play span, .lex-expedition-selector button[aria-pressed='true'] svg { color: inherit; }
 .lex-atlas-clue { background: var(--night-raised); }
 dialog.lex-mission-dialog { background: var(--night); border-color: var(--night-rule); box-shadow: 0 16px 70px #0006; }
-dialog.lex-mission-dialog::backdrop { background: #29221d85; }
+dialog.lex-mission-dialog::backdrop { background: #14141385; }
 .lex-mission-dialog .lex-atlas-clue { border-inline-color: var(--coral); }
-.lex-mission-dialog .lex-relay-options button { background: var(--paper); color: #29221d; border-color: var(--paper-rule); box-shadow: none; }
+.lex-mission-dialog .lex-relay-options button { background: var(--paper); color: #141413; border-color: var(--paper-rule); box-shadow: none; }
 
 .sheet[data-panel='settings'] {
   background: var(--chassis-key);
   border-radius: var(--r-card);
-  box-shadow: 0 20px 70px #29221d40;
+  box-shadow: 0 20px 70px #14141340;
 }
 .sheet[data-panel='settings'] .lex-sheet-title {
   color: var(--ink);
@@ -417,18 +417,18 @@ dialog.lex-mission-dialog::backdrop { background: #29221d85; }
 .lex-header-actions button.key { background: var(--chassis-key); }
 .lex-today-lookup .lex-lookup-editions { max-width: 100%; }
 .lex-today-console.surface { background: var(--chassis-key); }
-.lex-today-hero .lex-today-language:nth-child(2) { background: var(--sage-wash); }
-.lex-today-hero .lex-today-language:nth-child(2) .lex-today-eyebrow { color: var(--sage); }
+.lex-today-hero .lex-today-language:nth-child(2) { background: var(--chassis-key); }
+.lex-today-hero .lex-today-language:nth-child(2) .lex-today-eyebrow { color: var(--ink-2); }
 .lex-today-hero .lex-today-audio { border-color: var(--grid-hairline); }
 .lex-main .lang-badge.lang-fr, .lex-play-body .lang-badge.lang-fr {
-  background: var(--clay-wash);
+  background: var(--chassis-well);
   border-color: var(--grid-hairline);
-  color: var(--signal-ink);
+  color: var(--ink-2);
 }
 .lex-main .lang-badge.lang-es, .lex-play-body .lang-badge.lang-es {
-  background: var(--sage-wash);
+  background: var(--chassis-well);
   border-color: var(--grid-hairline);
-  color: var(--sage);
+  color: var(--ink-2);
 }
 .lx-dict-audio.key { background: var(--chassis-well); border-color: var(--grid-hairline); }
 .lx-dict-card details summary { color: var(--signal-ink); }
@@ -451,7 +451,7 @@ dialog.lex-mission-dialog::backdrop { background: #29221d85; }
 .lex-letter-keyboard button:focus-visible, .lex-crossword-grid button:focus-visible { outline-color: var(--signal-ink); }
 .lex-play-body .connections-tile.key[aria-pressed='true']:is(:hover, :active) {
   background: var(--signal-press);
-  color: var(--on-accent);
+  color: #fff;
   border-color: var(--signal-ink);
 }
 .lex-connections-play .connections-selection { color: var(--signal-ink); }
@@ -463,22 +463,21 @@ dialog.lex-mission-dialog::backdrop { background: #29221d85; }
 }
 .lex-daily-games.surface .surface:focus-visible { outline-color: var(--focus-on-dark); }
 
-/* Atlas route posters share the same light value and dusty pigments, so they
-   remain distinct by route name, terrain, and icon as well as by colour. */
+/* Route identity stays in the map marks. All posters use the brief's dark surface. */
 .lex-expedition-poster[data-route='jade'] {
-  --route-ink: #263d32; --route-land: #304b3d; --route-paper: #3b5747;
+  --route-ink: var(--night); --route-land: var(--night-raised); --route-paper: var(--night);
   --route-sun: #e8c38b; --route-stroke: #d1d9a69c;
 }
 .lex-expedition-poster[data-route='ochre'] {
-  --route-ink: #402d1e; --route-land: #56402d; --route-paper: #62503a;
+  --route-ink: var(--night); --route-land: var(--night-raised); --route-paper: var(--night);
   --route-sun: #f0cf99; --route-stroke: #ecd2aa9c;
 }
 .lex-expedition-poster[data-route='coral'] {
-  --route-ink: #4e2822; --route-land: #663b32; --route-paper: #75463a;
+  --route-ink: var(--night); --route-land: var(--night-raised); --route-paper: var(--night);
   --route-sun: #f4bc9d; --route-stroke: #edbca99c;
 }
 .lex-expedition-poster[data-route='violet'] {
-  --route-ink: #3f2a38; --route-land: #533d48; --route-paper: #604753;
+  --route-ink: var(--night); --route-land: var(--night-raised); --route-paper: var(--night);
   --route-sun: #ebc1ac; --route-stroke: #dcbca99c;
 }
 .lex-expedition-poster { color: var(--paper); box-shadow: none; border: 1px solid var(--route-ink); }
@@ -501,7 +500,45 @@ dialog.lex-mission-dialog::backdrop { background: #29221d85; }
   border-color: var(--focus-on-dark);
   box-shadow: 0 0 0 2px var(--gold-accent);
 }
-.lex-mission-dialog .lex-relay-options button[data-answer='correct'] { background: #e4ebdf; color: #234032; border-color: #8ca48a; }
+.lex-mission-dialog .lex-relay-options button[data-answer='correct'] { background: #e4ece8; color: #234032; border-color: #8ca48a; }
 .lex-mission-dialog .lex-relay-options button[data-answer='wrong'] { background: #f4ddd7; color: #6d2f29; border-color: #ce9187; }
 
-.lex-settings-body .lex-settings-ticket { background: var(--clay-wash); color: var(--signal-ink); }
+.lex-settings-body .lex-settings-ticket { background: var(--chassis-well); color: var(--ink-2); }
+
+/* A little book construction: cream paper, a narrow cloth spine and the
+   shallow shadow of a few pages. Keep the full-screen canvas flat. */
+html {
+  --paper-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.065'/%3E%3C/svg%3E");
+  --book-edge: #d7cebe;
+  --cloth-edge: #a69b89;
+  --cloth-light: #c2b9a9;
+  --book-shadow: #24201621;
+}
+html[data-theme='dark'] {
+  --book-edge: #4a4640;
+  --cloth-edge: #45413c;
+  --cloth-light: #5a554d;
+  --book-shadow: #0007;
+}
+.lex-today-hero.surface,
+.lx-dict-results .lx-dict-card.surface {
+  background-image: var(--paper-fibre);
+  box-shadow: inset 0 1px 0 #fff1, 0 2px 0 -1px var(--book-edge),
+    0 5px 0 -3px var(--book-edge), 0 10px 16px -12px var(--book-shadow);
+}
+.lex-today-hero.surface {
+  padding-inline-start: clamp(24px, 5vw, 45px);
+}
+.lex-today-hero.surface::before {
+  display: block;
+  inset: -1px auto -1px -1px;
+  width: clamp(8px, 2vw, 14px);
+  border-radius: calc(var(--r-card) - 1px) 0 0 calc(var(--r-card) - 1px);
+  background: var(--paper-fibre), linear-gradient(90deg, var(--cloth-edge), var(--cloth-light));
+  box-shadow: inset -1px 0 var(--book-edge);
+}
+.lex-today-hero .lex-today-language,
+.lex-today-hero .lex-today-language:nth-child(2) {
+  background-color: var(--chassis-key);
+  background-image: var(--paper-fibre);
+}
