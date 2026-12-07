@@ -1,0 +1,393 @@
+/* Lexicon's editorial theme. Layout and interaction rules live with the existing screens. */
+html {
+  --paper: #faf9f5;
+  --paper-soft: #f5f0e8;
+  --paper-card: #efe9de;
+  --paper-selected: #e8e0d2;
+  --paper-rule: #e6dfd8;
+  --night: #181715;
+  --night-raised: #252320;
+  --night-soft: #1f1e1b;
+  --night-rule: #413a32;
+  --night-text: #e5ddd1;
+  --coral: #cc785c;
+  --coral-active: #a9583e;
+  --editorial: Copernicus, 'Tiempos Headline', Charter, 'Bitstream Charter', 'Iowan Old Style', Georgia, serif;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --chassis: var(--paper);
+  --chassis-key: var(--paper);
+  --chassis-well: var(--paper-soft);
+  --grid-hairline: var(--paper-rule);
+  --bevel-color: var(--paper-rule);
+  --ink: #141413;
+  --ink-2: #3d3d3a;
+  --ink-3: #6c6a64;
+  --fill-strong: var(--paper-selected);
+  --key-press: var(--chassis-well);
+  --wall-base: var(--chassis);
+  --wall: linear-gradient(var(--chassis), var(--chassis));
+  --card-shadow: none;
+  --key-drop: 0 1px 2px #14141312;
+  --key-drop-press: none;
+  --bevel: 0 0 transparent;
+  --recess: none;
+  --on-accent: #21140f;
+  --accent-ink: var(--on-accent);
+  --accent-soft: color-mix(in srgb, var(--signal) 14%, transparent);
+  --glass-fill: var(--chassis);
+  --sheet-fill: var(--chassis-key);
+  --panel-fill: var(--chassis-key);
+  --wf-paper: var(--chassis-key);
+  --wf-soft: var(--chassis-well);
+  --wf-ice: var(--fill-strong);
+  --wf-focus: var(--signal-ink);
+  --wf-blue: var(--signal-ink);
+  --wf-blue-deep: var(--ink);
+  --wf-glow: 0 1px 3px #14141314;
+  --wf-sail: linear-gradient(var(--night), var(--night));
+  --wf-cyan: #e8a55a;
+  --wf-pattern: none;
+  --wf-sticker: none;
+  --wf-puck: var(--chassis-key);
+  --wf-puck-rim: var(--grid-hairline);
+  --wf-puck-shadow: none;
+  --lex-book-page: var(--chassis-key);
+  --lex-book-page-2: var(--chassis-well);
+  --lex-book-accent: var(--signal-ink);
+  --lex-bank-flash-pale: var(--chassis-well);
+  --lex-bank-cloze-pale: var(--chassis-well);
+  --lex-bank-choice-pale: var(--chassis-well);
+  --lex-bank-sound-pale: var(--chassis-well);
+}
+html:not([data-accent]), html[data-accent='orange'] {
+  --signal: var(--coral);
+  --signal-press: var(--coral-active);
+  --signal-ink: #944b34;
+}
+html[data-accent]:not([data-accent='orange']) { --on-accent: #fff; }
+html[data-theme='light']:is([data-paper='warm'], [data-paper='auto']) {
+  --chassis: var(--paper);
+  --chassis-key: var(--paper);
+  --chassis-well: var(--paper-soft);
+  --grid-hairline: var(--paper-rule);
+  --bevel-color: var(--paper-rule);
+  --ink: #141413;
+}
+html[data-theme='light'][data-paper='white'] { --paper-card: #f4f3ef; }
+html:not([data-personality='hardware']) { --r-card: 12px; --r-ctl: 8px; --r-chip: 9999px; }
+html[data-personality='soft'] { --r-card: 16px; --r-ctl: 12px; }
+html[data-theme='dark'] {
+  --chassis: var(--night);
+  --chassis-key: var(--night-raised);
+  --chassis-well: var(--night-soft);
+  --grid-hairline: var(--night-rule);
+  --bevel-color: #11100e;
+  --paper-card: var(--night-raised);
+  --ink: #faf9f5;
+  --ink-2: var(--night-text);
+  --ink-3: #a09d96;
+  --fill-strong: #3c352e;
+  --key-press: #35302a;
+  --glass-fill: var(--chassis);
+  --wf-paper: var(--chassis-key);
+  --wf-soft: var(--chassis-well);
+  --wf-ice: var(--fill-strong);
+  --wf-focus: var(--signal-ink);
+  --wf-glow: 0 1px 3px #0006;
+  --wf-puck: var(--chassis-key);
+  --wf-puck-rim: var(--grid-hairline);
+  --wf-puck-shadow: none;
+  --lex-bank-flash-pale: var(--chassis-well);
+  --lex-bank-cloze-pale: var(--chassis-well);
+  --lex-bank-choice-pale: var(--chassis-well);
+  --lex-bank-sound-pale: var(--chassis-well);
+}
+html[data-theme='dark']:not([data-accent]), html[data-theme='dark'][data-accent='orange'] { --signal-ink: #e69b81; }
+html[data-theme='dark'][data-paper='oled'] {
+  --chassis: #000;
+  --chassis-key: #151412;
+  --chassis-well: #0e0d0c;
+  --glass-fill: var(--chassis);
+  --wf-paper: var(--chassis-key);
+}
+body::after { display: none; }
+body { font-family: var(--sans); }
+.text-accent { color: var(--signal-ink); }
+
+.lex-header {
+  background: var(--chassis);
+  border-bottom: 1px solid var(--grid-hairline);
+  padding-top: env(safe-area-inset-top);
+}
+.lex-header-grid.glass {
+  min-height: 64px;
+  max-width: 1200px;
+  background: var(--chassis);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.lex-brand-word { font: 400 23px/1.1 var(--editorial); letter-spacing: -.025em; }
+.lex-brand > svg { filter: none; }
+.lex-header-nav.well { background: transparent; border: 0; box-shadow: none; }
+.lex-header-actions button.key { color: var(--ink); }
+.lex-desktop-tab { border-radius: var(--r-ctl); }
+.lex-desktop-tab[aria-current='page'] { color: var(--ink); }
+.lex-desktop-tab .lex-tab-lens { background: var(--fill-strong); border: 0; box-shadow: none; }
+.lex-tab-due { background: var(--signal); border: 0; }
+.lex-mobile-nav.glass {
+  border-radius: var(--r-card);
+  height: 66px;
+  background: var(--chassis);
+  border-color: var(--grid-hairline);
+  box-shadow: 0 2px 12px #14141319;
+  backdrop-filter: none;
+}
+.lex-mobile-nav.glass button { border-radius: var(--r-ctl); }
+.lex-mobile-nav.glass button[aria-current='page'] { color: var(--ink); background: var(--chassis-well); }
+.lex-mobile-nav.glass button > span.lex-dock-puck,
+.lex-mobile-nav.glass button[aria-current='page'] > span.lex-dock-puck {
+  width: 28px;
+  height: 28px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+.lex-main .lex-page-title .large-title,
+.lex-today-lookup .lex-lookup-title,
+.lex-today-hero :is(.lex-today-sense, .lex-today-language h3),
+.lx-dict-meaning h2, .lx-dict-headword,
+.lex-game-tile .serif, .lex-play-name,
+:is(#lex-practice-heading, #lex-saved-heading),
+.lex-expedition :is(h1, h2), .lex-passport-heading h3,
+.sheet[data-panel='settings'] .lex-sheet-title > div {
+  font-family: var(--editorial);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -.022em;
+}
+.lex-main .lex-page-title .large-title {
+  font-size: calc(clamp(36px, 5vw, 56px) * var(--font-scale, 1));
+}
+.lex-today-lookup {
+  margin-top: 0;
+  padding: clamp(18px, 4vw, 44px) 2px clamp(4px, 1.5vw, 20px);
+  background: var(--chassis);
+  color: var(--ink);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.lex-today-lookup::before,
+.lex-today-lookup .lex-lookup-heading::after,
+.lex-game-tile.surface::after { display: none; }
+.lex-today-lookup .lex-lookup-heading { min-height: 0; gap: 5px; }
+.lex-today-lookup .lex-lookup-title {
+  max-width: 100%;
+  font-size: calc(clamp(38px, 6vw, 64px) * var(--font-scale, 1));
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-shadow: none;
+}
+.lex-today-lookup .lex-lookup-editions {
+  background: none;
+  color: var(--ink-2);
+  padding: 0;
+  max-width: 100%;
+  font-size: calc(15px * var(--font-scale, 1));
+  font-weight: 400;
+}
+.lex-today-lookup .lex-lookup-field {
+  min-height: 48px;
+  color: var(--ink);
+  background: var(--chassis-key);
+  border: 1px solid var(--grid-hairline);
+  border-radius: var(--r-ctl);
+  box-shadow: none;
+}
+.lex-lookup-field input::placeholder { color: var(--ink-3); }
+.lex-lookup-field svg, .lex-lookup-shortcut { color: var(--ink-2); }
+.lex-lookup-shortcut { border-color: var(--grid-hairline); }
+.lex-lookup-clear { color: var(--ink); background: var(--fill-strong); }
+.lex-today-lookup .lex-lookup-field:focus-within {
+  outline: 0;
+  border-color: var(--signal-ink);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.lex-today-hero.surface, .lx-dict-results .lx-dict-meaning {
+  background: var(--paper-card);
+  border-color: var(--grid-hairline);
+  border-radius: var(--r-card);
+  box-shadow: none;
+}
+.lex-today-hero #lex-today-word {
+  background: none;
+  border: 0;
+  color: var(--ink-2);
+  font-weight: 500;
+  letter-spacing: 0;
+  padding: 0;
+  transform: none;
+  box-shadow: none;
+}
+.lex-today-hero #lex-today-word::before { display: none; }
+.lex-today-hero .lex-today-language,
+.lex-today-hero .lex-today-language:nth-child(2) { border-radius: var(--r-ctl); background: var(--chassis-key); }
+.lex-today-hero .lex-today-capture button { border-radius: var(--r-ctl); }
+.lex-today-hero .lex-today-audio { background: var(--chassis-well) !important; color: var(--ink); }
+.lex-today-console.surface, .lex-bookmark-shelf { border-radius: var(--r-card); box-shadow: none; }
+.lex-bookmark-glyph { color: var(--ink); background: var(--chassis-well); border: 1px solid var(--grid-hairline); box-shadow: none; }
+.lex-bookmark-grid li { border-radius: var(--r-ctl); }
+.lx-dict-card.surface, .lx-dict-card.surface[data-language='es'] {
+  background: var(--chassis-key);
+  border-radius: var(--r-card);
+  box-shadow: none;
+}
+.lx-dict-meaning > p:first-child, .lx-dict-card .lx-dict-language {
+  background: var(--chassis-well);
+  color: var(--ink-2);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.lx-dict-example { border-inline-start-color: var(--grid-hairline); }
+
+.key-accent,
+.lx-dict-save.key:not([data-state='saved']),
+.lex-play-body button.key-accent,
+.lex-practice-prompt button.key-accent,
+.lex-practice-content button.key-accent,
+.lex-expedition-play {
+  color: var(--on-accent);
+  background: var(--signal);
+  border: 1px solid var(--signal);
+  box-shadow: none;
+  font-weight: 600;
+}
+.key-accent:active:not(:disabled),
+.lx-dict-save.key:not([data-state='saved']):active,
+.lex-play-body button.key-accent:active,
+.lex-expedition-play:active {
+  background: var(--signal-press);
+  border-color: var(--signal-press);
+  color: #fff;
+}
+.key-accent:disabled { background: var(--chassis-well); color: var(--ink-3); border-color: var(--grid-hairline); opacity: 1; }
+.lx-dict-choice.key[aria-pressed='true'], .lex-expedition-selector button[aria-pressed='true'] {
+  color: var(--ink);
+  background: var(--fill-strong);
+  border-color: var(--grid-hairline);
+  box-shadow: none;
+}
+.streak-chip.is-lit, .quest-check.is-done { color: var(--on-accent); }
+.lex-language-pills button[aria-checked='true'] { color: var(--ink); }
+.lex-language-pills button .lens { background: var(--chassis-key); border-color: var(--grid-hairline); }
+
+button[id^='lex-practice-'].surface, .lex-practice-question .lex-practice-prompt.surface,
+.lex-insight-stats > .surface, .lex-game-tile.surface {
+  background: var(--chassis-well);
+  border-color: var(--grid-hairline);
+  border-radius: var(--r-card);
+  box-shadow: none;
+}
+.lex-play-shell { background: var(--chassis); }
+.lex-play-top,
+.lex-expedition-poster:is([data-route], :not([data-route])),
+.lex-mission-dialog .lex-atlas-mission {
+  --play-caption: var(--night-text);
+  --route-ink: #322821;
+  --route-paper: var(--night);
+  --route-land: #302923;
+  --route-sun: var(--coral);
+  --route-stroke: #d3b39c7d;
+  background: var(--night);
+  color: var(--paper);
+  box-shadow: none;
+}
+.lex-play-top button.glass, .lex-mission-close {
+  color: var(--paper);
+  border-color: var(--night-rule);
+  background: var(--night-raised);
+  box-shadow: none;
+}
+.lex-play-body .connections-tile.key[aria-pressed='true'], .lex-crossword-grid .lex-crossword-active {
+  color: var(--on-accent);
+  background: var(--signal);
+  border-color: var(--signal-ink);
+}
+.lex-play-body .connections-tile.key[aria-pressed='true']::before { color: var(--signal); }
+.lex-practice-progress progress::-webkit-progress-value { background: var(--signal); }
+.lex-practice-progress progress::-moz-progress-bar { background: var(--signal); }
+.lex-expedition-poster, .lex-expedition-next, .lex-relay-standalone, dialog.lex-mission-dialog { border-radius: var(--r-card); }
+.lex-expedition-play span, .lex-expedition-selector button[aria-pressed='true'] svg { color: inherit; }
+.lex-atlas-clue { background: var(--night-raised); }
+dialog.lex-mission-dialog { background: var(--night); border-color: var(--night-rule); box-shadow: 0 16px 70px #0006; }
+dialog.lex-mission-dialog::backdrop { background: #14141385; }
+.lex-mission-dialog .lex-atlas-clue { border-inline-color: var(--coral); }
+.lex-mission-dialog .lex-relay-options button { background: var(--paper); color: #141413; border-color: var(--paper-rule); box-shadow: none; }
+
+.sheet[data-panel='settings'] {
+  background: var(--chassis-key);
+  border-radius: var(--r-card);
+  box-shadow: 0 20px 70px #14141340;
+}
+.sheet[data-panel='settings'] .lex-sheet-title {
+  color: var(--ink);
+  background: var(--chassis-key);
+  border-radius: 0;
+  border-bottom: 1px solid var(--grid-hairline);
+}
+.sheet[data-panel='settings'] .lex-sheet-title button.glass {
+  color: var(--ink);
+  background: var(--chassis-well);
+  border-color: var(--grid-hairline);
+  box-shadow: none;
+}
+.lex-settings-body .surface { border-radius: var(--r-card); }
+.lex-settings-body :is(.well, .lens, .key) { border-radius: var(--r-ctl); }
+
+@media (min-width: 768px) {
+  .lex-today-layout { gap: 28px; }
+  .lex-today-modules { gap: 22px; }
+}
+@media (max-width: 420px) {
+  .lex-today-lookup .lex-lookup-title { font-size: calc(36px * var(--font-scale, 1)); }
+}
+
+.lex-today-layout .masthead-kicker { display: none; }
+.lex-today-layout .masthead-title {
+  font: 400 calc(clamp(26px, 4vw, 36px) * var(--font-scale, 1))/1.12 var(--editorial);
+  letter-spacing: -.02em;
+}
+.lex-today-layout .masthead-streak { background: var(--chassis-well); }
+.lex-today-hero .lex-today-language .lex-today-eyebrow { color: var(--ink-2); }
+.lex-today-hero .lex-today-capture .lex-today-link {
+  color: var(--on-accent);
+  background: var(--signal);
+  border-color: var(--signal);
+}
+.lex-today-hero .lex-today-capture .lex-today-link:active {
+  color: #fff;
+  background: var(--signal-press);
+}
+.lex-daily-games.surface {
+  color-scheme: dark;
+  --chassis-key: var(--night-raised);
+  --chassis-well: var(--night-soft);
+  --grid-hairline: var(--night-rule);
+  --ink: var(--paper);
+  --ink-2: var(--night-text);
+  --ink-3: #bfb3a8;
+  --fill-strong: var(--night-rule);
+  --cobalt: #a7c7e9;
+  --ok: #87c99a;
+  --danger: #f3978b;
+  --key-press: #332f2a;
+  color: var(--ink);
+  background: var(--night);
+  box-shadow: none;
+}

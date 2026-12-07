@@ -52229,7 +52229,7 @@ function N4() {
       (e) => e && e.status !== `playing`,
     ).length;
   return (0, F.jsxs)(`div`, {
-    className: `surface flex h-full flex-col rounded-[var(--r-card)] p-5 sm:p-6`,
+    className: `surface lex-daily-games flex h-full flex-col rounded-[var(--r-card)] p-5 sm:p-6`,
     children: [
       (0, F.jsxs)(`div`, {
         className: `flex items-baseline justify-between gap-3`,
@@ -52513,7 +52513,7 @@ function I4() {
           }),
         ],
       }),
-      (0, F.jsx)(`h1`, {
+      (0, F.jsx)(`h2`, {
         className: `masthead-title serif`,
         children: `Today`,
       }),
@@ -53466,7 +53466,7 @@ function J4() {
               value: e.accent,
               onChange: o(`accent`),
               options: [
-                { value: `orange`, label: `Signal orange`, swatch: `#FF4D00` },
+                { value: `orange`, label: `Warm coral`, swatch: `#CC785C` },
                 { value: `cobalt`, label: `Cobalt`, swatch: `#1244E3` },
                 { value: `vermilion`, label: `Vermilion`, swatch: `#D62828` },
                 { value: `emerald`, label: `Emerald`, swatch: `#15803D` },
