@@ -15,7 +15,9 @@
       } catch (e) {}
       // Appearance studio (paper, accent, fonts, density...), also before first paint.
       try {
-        var a = JSON.parse(localStorage.getItem('lexicon_appearance_v1') || '{}').state
+        var appearance = JSON.parse(localStorage.getItem('lexicon_appearance_v1') || '{}')
+        var a = appearance.state
+        if (a && appearance.version < 2 && a.accent === 'cobalt') a.accent = 'orange'
         if (a) {
           var d = document.documentElement.dataset
           if (a.paper === 'obsidian' || a.paper === 'oled') d.theme = 'dark'

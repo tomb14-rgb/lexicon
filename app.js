@@ -22617,7 +22617,7 @@ var yf = `lexicon_appearance_v1`,
     leading: `standard`,
     paper: `warm`,
     personality: `balanced`,
-    accent: `cobalt`,
+    accent: `orange`,
     gender: `badge`,
     density: `comfortable`,
     console: `expanded`,
@@ -22651,7 +22651,10 @@ var Cf = uf()(
       }),
       {
         name: yf,
-        version: 1,
+        version: 2,
+        // Existing Wayfinder profiles used cobalt by default. Keep other colour choices.
+        migrate: (state, version) =>
+          version < 2 && state?.accent === `cobalt` ? { ...state, accent: `orange` } : state,
         partialize: ({ setAppearance: e, resetAppearance: t, ...n }) => n,
       },
     ),

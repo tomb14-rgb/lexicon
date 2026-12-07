@@ -391,3 +391,12 @@ dialog.lex-mission-dialog::backdrop { background: #14141385; }
   background: var(--night);
   box-shadow: none;
 }
+
+@media (max-width: 430px) {
+  .lex-settings-body .appearance-preview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .lex-settings-body .appearance-preview > :last-child { text-align: left; }
+}
