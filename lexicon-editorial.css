@@ -35,7 +35,7 @@ html {
   --fill-strong: var(--paper-selected);
   --key-press: var(--chassis-well);
   --wall-base: var(--chassis);
-  --wall: linear-gradient(var(--chassis), var(--chassis));
+  --wall: none;
   --card-shadow: none;
   --key-drop: 0 1px 2px #29221d12;
   --key-drop-press: none;
@@ -125,6 +125,9 @@ html[data-theme='dark'][data-paper='oled'] {
   --glass-fill: var(--chassis);
   --wf-paper: var(--chassis-key);
 }
+/* The older compiled shell paints on a fixed pseudo-element, not body itself.
+   Paint the same canvas explicitly here in every theme and paper finish. */
+body::before { background: var(--chassis); }
 body::after { display: none; }
 body { font-family: var(--sans); }
 .text-accent { color: var(--signal-ink); }

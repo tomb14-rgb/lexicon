@@ -25,7 +25,7 @@ html {
   --card-shadow:0 1px 0 #fff inset,0 8px 22px -15px #172e735c;
   --r-card:23px; --r-ctl:15px; --r-chip:100px;
   --glass-fill:#fffdf6f2; --sheet-fill:var(--wf-paper); --panel-fill:var(--wf-paper);
-  --wall:radial-gradient(ellipse at 83% 12%,#ecf8e9 0,transparent 58%),radial-gradient(ellipse at 8% 52%,#edf6ff 0,transparent 53%);
+  --wall:none;
   --lex-book-page:var(--wf-paper);--lex-book-page-2:var(--wf-soft);--lex-book-rule:var(--grid-hairline);
   --lex-book-ink:var(--ink);--lex-book-muted:var(--ink-2);--lex-book-accent:var(--wf-focus);
   --lex-bank-page:var(--wf-paper);--lex-bank-muted:var(--ink-2);--lex-bank-ink:var(--ink);
@@ -54,7 +54,7 @@ html[data-theme=dark] {
   --key-press:#20325b;--key-drop:0 3px 0 #080f257d,0 5px 10px -8px #000;
   --card-shadow:0 1px 0 #b3c9f213 inset,0 10px 24px -16px #000;
   --glass-fill:#182943f5;--sheet-fill:var(--wf-paper);--panel-fill:var(--wf-paper);
-  --wall:radial-gradient(ellipse at 80% 6%,#182c56 0,transparent 65%);
+  --wall:none;
   --accent-2:#f8a5cc;--acid:#88e7f2;
   --lex-bank-flash:#bbd1ff;--lex-bank-flash-pale:#20366a;
   --lex-bank-cloze:#e2c7ff;--lex-bank-cloze-pale:#302652;
