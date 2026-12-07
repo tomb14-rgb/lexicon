@@ -1,17 +1,27 @@
-/* Lexicon's editorial theme. Layout and interaction rules live with the existing screens. */
+/* Editorial palette: quiet ivory and ink, backed by related clay and ochre.
+   Sage is the counterpoint for language labels, progress and positive feedback.
+   The user's accent changes interactive details, not the reading surfaces. */
 html {
-  --paper: #faf9f5;
-  --paper-soft: #f5f0e8;
-  --paper-card: #efe9de;
-  --paper-selected: #e8e0d2;
-  --paper-rule: #e6dfd8;
-  --night: #181715;
-  --night-raised: #252320;
-  --night-soft: #1f1e1b;
-  --night-rule: #413a32;
-  --night-text: #e5ddd1;
-  --coral: #cc785c;
-  --coral-active: #a9583e;
+  --paper: #faf7f0;
+  --paper-soft: #f3ede2;
+  --paper-card: #f0e7d8;
+  --paper-selected: #e9ddca;
+  --paper-rule: #ded4c5;
+  --night: #211c18;
+  --night-raised: #302722;
+  --night-soft: #28211c;
+  --night-rule: #55443a;
+  --night-text: #e6d9cd;
+  --coral: #a44833;
+  --editorial-hero: #4a2d24;
+  --editorial-hero-light: #634234;
+  --gold-accent: #d6a86a;
+  --sage: #365747;
+  --sage-wash: #e4ebdf;
+  --clay-wash: #f0dfd4;
+  --muted-on-dark: #f1dfd0;
+  --focus-on-dark: #ffce91;
+  --coral-active: #8c3928;
   --editorial: Copernicus, 'Tiempos Headline', Charter, 'Bitstream Charter', 'Iowan Old Style', Georgia, serif;
   --sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --chassis: var(--paper);
@@ -19,19 +29,19 @@ html {
   --chassis-well: var(--paper-soft);
   --grid-hairline: var(--paper-rule);
   --bevel-color: var(--paper-rule);
-  --ink: #141413;
-  --ink-2: #3d3d3a;
-  --ink-3: #6c6a64;
+  --ink: #29221d;
+  --ink-2: #4e4238;
+  --ink-3: #675c51;
   --fill-strong: var(--paper-selected);
   --key-press: var(--chassis-well);
   --wall-base: var(--chassis);
   --wall: linear-gradient(var(--chassis), var(--chassis));
   --card-shadow: none;
-  --key-drop: 0 1px 2px #14141312;
+  --key-drop: 0 1px 2px #29221d12;
   --key-drop-press: none;
   --bevel: 0 0 transparent;
   --recess: none;
-  --on-accent: #21140f;
+  --on-accent: #fff;
   --accent-ink: var(--on-accent);
   --accent-soft: color-mix(in srgb, var(--signal) 14%, transparent);
   --glass-fill: var(--chassis);
@@ -43,9 +53,9 @@ html {
   --wf-focus: var(--signal-ink);
   --wf-blue: var(--signal-ink);
   --wf-blue-deep: var(--ink);
-  --wf-glow: 0 1px 3px #14141314;
-  --wf-sail: linear-gradient(var(--night), var(--night));
-  --wf-cyan: #e8a55a;
+  --wf-glow: 0 1px 3px #29221d14;
+  --wf-sail: linear-gradient(var(--editorial-hero), var(--editorial-hero));
+  --wf-cyan: #e6bb86;
   --wf-pattern: none;
   --wf-sticker: none;
   --wf-puck: var(--chassis-key);
@@ -62,7 +72,7 @@ html {
 html:not([data-accent]), html[data-accent='orange'] {
   --signal: var(--coral);
   --signal-press: var(--coral-active);
-  --signal-ink: #944b34;
+  --signal-ink: #963e2b;
 }
 html[data-accent]:not([data-accent='orange']) { --on-accent: #fff; }
 html[data-theme='light']:is([data-paper='warm'], [data-paper='auto']) {
@@ -71,7 +81,7 @@ html[data-theme='light']:is([data-paper='warm'], [data-paper='auto']) {
   --chassis-well: var(--paper-soft);
   --grid-hairline: var(--paper-rule);
   --bevel-color: var(--paper-rule);
-  --ink: #141413;
+  --ink: #29221d;
 }
 html[data-theme='light'][data-paper='white'] { --paper-card: #f4f3ef; }
 html:not([data-personality='hardware']) { --r-card: 12px; --r-ctl: 8px; --r-chip: 9999px; }
@@ -83,11 +93,16 @@ html[data-theme='dark'] {
   --grid-hairline: var(--night-rule);
   --bevel-color: #11100e;
   --paper-card: var(--night-raised);
-  --ink: #faf9f5;
+  --ink: #faf7f0;
   --ink-2: var(--night-text);
-  --ink-3: #a09d96;
+  --ink-3: #b2a194;
   --fill-strong: #3c352e;
-  --key-press: #35302a;
+  --key-press: #44352d;
+  --editorial-hero: #36251f;
+  --editorial-hero-light: #51372d;
+  --sage: #b8d5be;
+  --sage-wash: #293d32;
+  --clay-wash: #44302a;
   --glass-fill: var(--chassis);
   --wf-paper: var(--chassis-key);
   --wf-soft: var(--chassis-well);
@@ -102,7 +117,7 @@ html[data-theme='dark'] {
   --lex-bank-choice-pale: var(--chassis-well);
   --lex-bank-sound-pale: var(--chassis-well);
 }
-html[data-theme='dark']:not([data-accent]), html[data-theme='dark'][data-accent='orange'] { --signal-ink: #e69b81; }
+html[data-theme='dark']:not([data-accent]), html[data-theme='dark'][data-accent='orange'] { --signal-ink: #f3ae94; }
 html[data-theme='dark'][data-paper='oled'] {
   --chassis: #000;
   --chassis-key: #151412;
@@ -140,7 +155,7 @@ body { font-family: var(--sans); }
   height: 66px;
   background: var(--chassis);
   border-color: var(--grid-hairline);
-  box-shadow: 0 2px 12px #14141319;
+  box-shadow: 0 2px 12px #29221d19;
   backdrop-filter: none;
 }
 .lex-mobile-nav.glass button { border-radius: var(--r-ctl); }
@@ -188,8 +203,8 @@ body { font-family: var(--sans); }
 .lex-today-lookup .lex-lookup-title {
   max-width: 100%;
   font-size: calc(clamp(38px, 6vw, 64px) * var(--font-scale, 1));
-  white-space: normal;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow-wrap: normal;
   text-shadow: none;
 }
 .lex-today-lookup .lex-lookup-editions {
@@ -296,22 +311,16 @@ button[id^='lex-practice-'].surface, .lex-practice-question .lex-practice-prompt
 }
 .lex-play-shell { background: var(--chassis); }
 .lex-play-top,
-.lex-expedition-poster:is([data-route], :not([data-route])),
 .lex-mission-dialog .lex-atlas-mission {
   --play-caption: var(--night-text);
-  --route-ink: #322821;
-  --route-paper: var(--night);
-  --route-land: #302923;
-  --route-sun: var(--coral);
-  --route-stroke: #d3b39c7d;
-  background: var(--night);
+  background: var(--editorial-hero);
   color: var(--paper);
   box-shadow: none;
 }
 .lex-play-top button.glass, .lex-mission-close {
   color: var(--paper);
   border-color: var(--night-rule);
-  background: var(--night-raised);
+  background: var(--editorial-hero-light);
   box-shadow: none;
 }
 .lex-play-body .connections-tile.key[aria-pressed='true'], .lex-crossword-grid .lex-crossword-active {
@@ -326,14 +335,14 @@ button[id^='lex-practice-'].surface, .lex-practice-question .lex-practice-prompt
 .lex-expedition-play span, .lex-expedition-selector button[aria-pressed='true'] svg { color: inherit; }
 .lex-atlas-clue { background: var(--night-raised); }
 dialog.lex-mission-dialog { background: var(--night); border-color: var(--night-rule); box-shadow: 0 16px 70px #0006; }
-dialog.lex-mission-dialog::backdrop { background: #14141385; }
+dialog.lex-mission-dialog::backdrop { background: #29221d85; }
 .lex-mission-dialog .lex-atlas-clue { border-inline-color: var(--coral); }
-.lex-mission-dialog .lex-relay-options button { background: var(--paper); color: #141413; border-color: var(--paper-rule); box-shadow: none; }
+.lex-mission-dialog .lex-relay-options button { background: var(--paper); color: #29221d; border-color: var(--paper-rule); box-shadow: none; }
 
 .sheet[data-panel='settings'] {
   background: var(--chassis-key);
   border-radius: var(--r-card);
-  box-shadow: 0 20px 70px #14141340;
+  box-shadow: 0 20px 70px #29221d40;
 }
 .sheet[data-panel='settings'] .lex-sheet-title {
   color: var(--ink);
@@ -355,7 +364,7 @@ dialog.lex-mission-dialog::backdrop { background: #14141385; }
   .lex-today-modules { gap: 22px; }
 }
 @media (max-width: 420px) {
-  .lex-today-lookup .lex-lookup-title { font-size: calc(36px * var(--font-scale, 1)); }
+  .lex-today-lookup .lex-lookup-title { font-size: min(calc(36px * var(--font-scale, 1)), 14.8cqi); }
 }
 
 .lex-today-layout .masthead-kicker { display: none; }
@@ -383,7 +392,7 @@ dialog.lex-mission-dialog::backdrop { background: #14141385; }
   --ink-2: var(--night-text);
   --ink-3: #bfb3a8;
   --fill-strong: var(--night-rule);
-  --cobalt: #a7c7e9;
+  --cobalt: #e9c3aa;
   --ok: #87c99a;
   --danger: #f3978b;
   --key-press: #332f2a;
@@ -400,3 +409,96 @@ dialog.lex-mission-dialog::backdrop { background: #14141385; }
   }
   .lex-settings-body .appearance-preview > :last-child { text-align: left; }
 }
+
+/* Warm accents belong to a small number of landmarks, not every panel. */
+.lex-header-actions button.key { background: var(--chassis-key); }
+.lex-today-lookup .lex-lookup-editions { max-width: 100%; }
+.lex-today-console.surface { background: var(--chassis-key); }
+.lex-today-hero .lex-today-language:nth-child(2) { background: var(--sage-wash); }
+.lex-today-hero .lex-today-language:nth-child(2) .lex-today-eyebrow { color: var(--sage); }
+.lex-today-hero .lex-today-audio { border-color: var(--grid-hairline); }
+.lex-main .lang-badge.lang-fr, .lex-play-body .lang-badge.lang-fr {
+  background: var(--clay-wash);
+  border-color: var(--grid-hairline);
+  color: var(--signal-ink);
+}
+.lex-main .lang-badge.lang-es, .lex-play-body .lang-badge.lang-es {
+  background: var(--sage-wash);
+  border-color: var(--grid-hairline);
+  color: var(--sage);
+}
+.lx-dict-audio.key { background: var(--chassis-well); border-color: var(--grid-hairline); }
+.lx-dict-card details summary { color: var(--signal-ink); }
+
+.lex-play-top { --play-caption: var(--muted-on-dark); }
+.lex-play-top button:focus-visible, .lex-mission-close:focus-visible { outline-color: var(--focus-on-dark); }
+.lex-sheet-title button:focus-visible,
+.lex-desktop-tab[aria-current='page']:focus-visible,
+.lex-mobile-nav button[aria-current='page']:focus-visible { outline-color: var(--signal-ink); }
+.lex-play-trail span:first-child, .lex-round-count {
+  background: var(--clay-wash);
+  border-color: var(--grid-hairline);
+  color: var(--ink);
+}
+.lex-play-dot { background: var(--signal-ink); border-color: transparent; }
+.lex-play-shell[data-language='es'] .lex-play-dot { background: var(--sage); border-color: transparent; }
+.lex-play-shell[data-language='es'] .lex-play-top { --play-caption: var(--muted-on-dark); }
+.lex-language-pills button .lens { border-color: var(--grid-hairline); }
+.lex-practice-feedback { --feedback-fill: var(--chassis-well); --feedback-text: var(--ink); }
+.lex-letter-keyboard button:focus-visible, .lex-crossword-grid button:focus-visible { outline-color: var(--signal-ink); }
+.lex-play-body .connections-tile.key[aria-pressed='true']:is(:hover, :active) {
+  background: var(--signal-press);
+  color: var(--on-accent);
+  border-color: var(--signal-ink);
+}
+.lex-connections-play .connections-selection { color: var(--signal-ink); }
+.lex-daily-games.surface {
+  background: var(--editorial-hero);
+  --signal-ink: var(--gold-accent);
+  --cobalt: var(--gold-accent);
+  --wf-focus: var(--focus-on-dark);
+}
+.lex-daily-games.surface .surface:focus-visible { outline-color: var(--focus-on-dark); }
+
+/* Atlas route posters share the same light value and dusty pigments, so they
+   remain distinct by route name, terrain, and icon as well as by colour. */
+.lex-expedition-poster[data-route='jade'] {
+  --route-ink: #263d32; --route-land: #304b3d; --route-paper: #3b5747;
+  --route-sun: #e8c38b; --route-stroke: #d1d9a69c;
+}
+.lex-expedition-poster[data-route='ochre'] {
+  --route-ink: #402d1e; --route-land: #56402d; --route-paper: #62503a;
+  --route-sun: #f0cf99; --route-stroke: #ecd2aa9c;
+}
+.lex-expedition-poster[data-route='coral'] {
+  --route-ink: #4e2822; --route-land: #663b32; --route-paper: #75463a;
+  --route-sun: #f4bc9d; --route-stroke: #edbca99c;
+}
+.lex-expedition-poster[data-route='violet'] {
+  --route-ink: #3f2a38; --route-land: #533d48; --route-paper: #604753;
+  --route-sun: #ebc1ac; --route-stroke: #dcbca99c;
+}
+.lex-expedition-poster { color: var(--paper); box-shadow: none; border: 1px solid var(--route-ink); }
+.lex-expedition-selector button[aria-pressed='true'] { background: var(--clay-wash); border-color: var(--signal-ink); }
+.lex-passport-grid li[data-next='true'] .lex-passport-stamp {
+  background: var(--clay-wash);
+  border-color: var(--signal-ink);
+  color: var(--signal-ink);
+  box-shadow: none;
+}
+.lex-passport-grid li[data-earned='true'] .lex-passport-stamp {
+  background: var(--sage-wash);
+  border-color: var(--sage);
+  color: var(--sage);
+}
+.lex-expedition-training progress::-webkit-progress-value { background: var(--signal); }
+.lex-expedition-training progress::-moz-progress-bar { background: var(--signal); }
+.lex-mission-dialog .lex-atlas-mission { --atlas-dim: var(--muted-on-dark); --atlas-brass: var(--gold-accent); }
+.lex-mission-dialog .lex-atlas-clue-rail li[data-phase='current'] {
+  border-color: var(--focus-on-dark);
+  box-shadow: 0 0 0 2px var(--gold-accent);
+}
+.lex-mission-dialog .lex-relay-options button[data-answer='correct'] { background: #e4ebdf; color: #234032; border-color: #8ca48a; }
+.lex-mission-dialog .lex-relay-options button[data-answer='wrong'] { background: #f4ddd7; color: #6d2f29; border-color: #ce9187; }
+
+.lex-settings-body .lex-settings-ticket { background: var(--clay-wash); color: var(--signal-ink); }
