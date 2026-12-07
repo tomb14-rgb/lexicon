@@ -1,0 +1,319 @@
+/* Lexicon · Folio
+   A common page system for the dictionary, exercises, field atlas and journal.
+   Canvas stays quiet; grain, binding and page edges are used on reading surfaces. */
+html {
+  --folio-page: var(--chassis-key);
+  --folio-note: var(--chassis-well);
+  --folio-cover: var(--paper-card);
+  --folio-ink: var(--ink);
+  --folio-muted: var(--ink-2);
+  --folio-rule: var(--grid-hairline);
+  --folio-stitch: color-mix(in srgb, var(--ink) 20%, var(--folio-rule));
+  --folio-ridge: color-mix(in srgb, var(--book-edge) 75%, var(--folio-cover));
+  --folio-space: clamp(14px, 3.2vw, 29px);
+  --folio-sheet-edge: 0 2px 0 -1px var(--folio-ridge), 0 5px 0 -3px var(--folio-ridge), 0 10px 19px -14px var(--book-shadow);
+  --folio-heading: 400 clamp(24px, 4vw, 34px)/1.12 var(--editorial);
+  --lex-book-muted: var(--folio-muted);
+  --lex-bank-page: var(--folio-page);
+  --lex-bank-ink: var(--folio-ink);
+  --lex-bank-muted: var(--folio-muted);
+  --lex-bank-border: var(--folio-rule);
+  --lex-bank-focus: var(--signal-ink);
+}
+html[data-theme='dark'] {
+  --lex-bank-page: var(--folio-page);
+  --lex-bank-ink: var(--folio-ink);
+  --lex-bank-muted: var(--folio-muted);
+  --lex-bank-border: var(--folio-rule);
+  --lex-bank-focus: var(--signal-ink);
+}
+.lex-section-arrive { padding-block-start: clamp(3px, 1vw, 12px); }
+.lex-main .lex-page-title,
+.lex-expedition .lex-expedition-heading {
+  position: relative;
+  padding: clamp(12px, 2.4vw, 28px) 2px clamp(15px, 2.6vw, 24px);
+  border-bottom: 3px double var(--folio-stitch);
+}
+.lex-main .lex-page-title .large-title,
+.lex-expedition .lex-expedition-heading h1 {
+  font: 400 calc(clamp(34px, 6vw, 58px) * var(--font-scale, 1))/1.06 var(--editorial);
+  letter-spacing: -.042em;
+  overflow-wrap: normal;
+}
+.lex-main .lex-page-title p { max-width: 46ch; margin-top: 9px; }
+.lex-today-layout .masthead { border-color: var(--folio-stitch); }
+.lex-chapter-heading h2,
+:is(#lex-practice-heading, #lex-saved-heading),
+.lex-expedition .lex-expedition-next h2 {
+  font: var(--folio-heading);
+  letter-spacing: -.026em;
+}
+.lex-main [data-folio] .lex-chapter-heading {
+  align-items: baseline;
+  padding-block-end: 8px;
+  border-bottom: 1px solid var(--folio-rule);
+}
+.lex-main [data-folio] .lex-chapter-heading h2 { min-width: 0; overflow-wrap: anywhere; }
+.lex-today-lookup .lex-lookup-field,
+.lex-practice-filters select.well,
+input[aria-label='Search saved words'].well {
+  background: var(--folio-page);
+  border: 1px solid var(--folio-stitch);
+  border-radius: 9px;
+  box-shadow: inset 0 2px 3px -2px var(--book-shadow);
+}
+.lex-main :is(button, input, select, summary, a):focus-visible,
+.lex-play-shell :is(button, input, select, summary, a):focus-visible,
+.sheet :is(button, input, select, summary, a):focus-visible,
+.lex-mission-dialog :is(button, summary, a):focus-visible {
+  outline: 2px solid var(--signal-ink);
+  outline-offset: 3px;
+}
+.lex-play-top button:focus-visible,
+.lex-mission-dialog .lex-mission-close:focus-visible { outline-color: var(--focus-on-dark); }
+
+/* Dictionary entries become a two-column spread on desktop, loose leaves on phones. */
+.lx-dict-results {
+  gap: var(--folio-space);
+  padding-block: 4px 8px;
+}
+.lx-dict-results .lx-dict-meaning {
+  position: relative;
+  padding: var(--folio-space);
+  border: 1px solid var(--folio-rule);
+  border-inline-start: 4px solid var(--folio-ridge);
+  background: var(--paper-fibre), var(--folio-cover);
+  box-shadow: var(--folio-sheet-edge);
+}
+.lx-dict-results .lx-dict-meaning > p:first-child {
+  justify-self: start;
+  background: transparent;
+  padding: 0;
+  color: var(--folio-muted);
+  font-size: .73rem;
+  font-weight: 650;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.lx-dict-results .lx-dict-meaning h2 {
+  font: var(--folio-heading);
+  overflow-wrap: anywhere;
+}
+.lx-dict-results .lx-dict-meaning > p:not(:first-child) { max-width: 56ch; }
+.lx-dict-results .lx-dict-cards { gap: max(12px, calc(var(--folio-space) * .75)); }
+.lx-dict-results .lx-dict-card.surface {
+  padding: var(--folio-space);
+  min-width: 0;
+  border-color: var(--folio-rule);
+  border-inline-start: 2px solid var(--folio-ridge);
+  background: var(--paper-fibre), var(--folio-page);
+  box-shadow: var(--folio-sheet-edge);
+}
+.lx-dict-results .lx-dict-card .lx-dict-example {
+  width: 100%;
+  padding: 9px 11px;
+  border-inline-start: 2px solid var(--folio-stitch);
+  background: var(--folio-note);
+}
+.lx-dict-card .lx-dict-headword,
+.lex-word-index .serif {
+  font-family: var(--editorial);
+  font-weight: 400;
+  letter-spacing: -.018em;
+}
+
+/* Index cards, loose worksheets and notebook entries use the same material. */
+[data-folio='revise'] section[aria-labelledby] > div:first-child {
+  padding-block-end: 8px;
+  border-bottom: 1px solid var(--folio-rule);
+}
+[data-folio='revise'] :is(.lex-word-index, section[aria-labelledby] > .surface, button[id^='lex-practice-']),
+[data-folio='games'] :is(.lex-game-tile.surface, section .surface:not(.lex-daily-games)),
+[data-folio='insights'] :is(.lex-insight-stats > .surface, section > .surface),
+.lex-expedition-next,
+.lex-expedition .lex-expedition-passport.lex-atlas-passport,
+.lex-settings-body > .surface {
+  color: var(--folio-ink);
+  background: var(--paper-fibre), var(--folio-page);
+  border: 1px solid var(--folio-rule);
+  border-radius: var(--r-card);
+  box-shadow: var(--folio-sheet-edge);
+}
+.lex-word-index {
+  --sep-inset: 20px;
+  border-inline-start: 3px solid var(--folio-ridge) !important;
+}
+.lex-word-index button { min-width: 0; }
+[data-folio='revise'] button[id^='lex-practice-'] {
+  min-height: 84px;
+  padding: 14px;
+}
+[data-folio='revise'] button[id^='lex-practice-'] > span:first-child,
+.lex-insight-stats > .surface svg {
+  background: var(--folio-note) !important;
+  color: var(--folio-muted);
+  border: 1px solid var(--folio-rule);
+  box-shadow: none;
+}
+[data-folio='revise'] button[id^='lex-practice-'] strong {
+  font: 400 1.18rem/1.2 var(--editorial);
+  color: var(--folio-ink);
+}
+
+/* Arcade index: labels and actual artwork still do the identifying. */
+[data-folio='games'] .lex-games-filter {
+  align-items: center;
+  margin-bottom: 13px;
+  padding: 7px 10px;
+  border: 1px solid var(--folio-rule);
+  border-radius: 10px;
+  background: var(--folio-note);
+}
+[data-folio='games'] .lex-game-tile.surface {
+  --tile-miss: var(--folio-stitch);
+  min-width: 0;
+  padding: 15px;
+  border-inline-start: 3px solid var(--folio-ridge);
+}
+.lex-game-tile > div:first-child { align-items: center; }
+.lex-game-tile > div:first-child > span:last-child {
+  background: var(--folio-note);
+  color: var(--folio-muted);
+  border: 1px solid var(--folio-rule);
+}
+.lex-game-tile .serif {
+  color: var(--folio-ink);
+  font: 400 calc(clamp(21px, 3.4vw, 29px) * var(--font-scale, 1))/1.12 var(--editorial);
+  letter-spacing: -.028em;
+}
+@media (hover: hover) {
+  [data-folio='games'] .lex-game-tile.surface:hover,
+  [data-folio='revise'] button[id^='lex-practice-']:not(:disabled):hover {
+    background-color: var(--folio-cover);
+    border-color: var(--folio-stitch);
+  }
+}
+@media (max-width: 639px) {
+  [data-folio='games'] .lex-game-tile.surface {
+    display: grid;
+    gap: 5px;
+  }
+  .lex-game-tile > div:first-child { height: 32px; }
+  .lex-game-tile > div:nth-child(n+2) { margin-top: 0; }
+}
+
+/* Rounds are worksheets, not detached blue screens. The running header reads like a book cover. */
+.lex-play-top { border-bottom: 3px double var(--night-rule); }
+.lex-play-top .lex-play-name { font: 400 calc(1.3rem * var(--font-scale, 1))/1.1 var(--editorial); }
+.lex-play-body { background: var(--chassis); }
+.lex-play-body .lex-play-trail,
+.lex-play-body .lex-practice-progress,
+.lex-play-body .lex-practice-question .lex-practice-prompt.surface,
+.lex-play-body .lex-crossword-grid.surface {
+  border: 1px solid var(--folio-rule);
+  background: var(--paper-fibre), var(--folio-page);
+  box-shadow: var(--folio-sheet-edge);
+}
+.lex-play-body .lex-practice-question .lex-practice-prompt.surface {
+  border-inline-start: 3px solid var(--folio-ridge);
+}
+.lex-play-body .connections-tile.key[aria-pressed='false'] {
+  background: var(--folio-page);
+  border-color: var(--folio-stitch);
+  color: var(--folio-ink);
+}
+.lex-play-body :is(.lex-wordle-play,.lex-crossword-play,.lex-connections-play) > :first-child { min-width: 0; }
+.lex-play-body .lex-letter-keyboard button { box-shadow: 0 2px 0 -1px var(--folio-stitch); }
+
+/* The Atlas separates inked plates from tools used to play. */
+.lex-expedition .lex-expedition-poster {
+  border: 1px solid var(--night-rule);
+  background: var(--paper-fibre), var(--night);
+  box-shadow: 0 2px 0 -1px var(--night-rule), 0 13px 22px -17px var(--book-shadow);
+}
+.lex-expedition .lex-expedition-poster h2 {
+  font: 400 clamp(25px, 6.2vw, 45px)/1.05 var(--editorial);
+  letter-spacing: -.035em;
+}
+.lex-expedition .lex-expedition-tally {
+  color: var(--folio-ink);
+  background: var(--folio-note);
+  border: 1px solid var(--folio-rule);
+}
+.lex-expedition .lex-expedition-selector button {
+  background: var(--folio-note);
+  color: var(--folio-muted);
+  border: 1px solid var(--folio-rule);
+  box-shadow: none;
+}
+.lex-expedition .lex-expedition-selector button[aria-pressed='true'] {
+  color: var(--folio-ink);
+  background: var(--folio-cover);
+  border-color: var(--signal-ink);
+  box-shadow: inset 0 -2px 0 var(--signal-ink);
+}
+.lex-expedition .lex-expedition-selector button svg { color: currentColor; }
+.lex-expedition .lex-expedition-next { padding: clamp(14px, 3vw, 21px); }
+.lex-expedition .lex-expedition-mission-mark {
+  color: var(--folio-muted);
+  background: var(--folio-note);
+  border: 1px solid var(--folio-rule);
+}
+.lex-expedition .lex-expedition-play span { color: inherit; }
+.lex-expedition .lex-expedition-passport.lex-atlas-passport {
+  padding-inline: var(--folio-space);
+  border-style: solid dashed solid solid;
+}
+.lex-expedition .lex-expedition-passport summary { min-height: 52px; }
+.lex-expedition .lex-expedition-passport summary strong {
+  font: 400 1.16rem/1.2 var(--editorial);
+}
+.lex-expedition .lex-passport-stamp { box-shadow: none; }
+.lex-mission-dialog .lex-atlas-mission { background: var(--paper-fibre), var(--night); }
+
+/* Ledger numerals and full sheets use the book grid, including modal pages. */
+.lex-insight-stats > .surface > div:nth-child(2) {
+  font: 400 clamp(33px, 5vw, 47px)/1.05 var(--editorial);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+[data-folio='insights'] .lex-insight-stats > .surface { border-top: 2px solid var(--folio-stitch); }
+[data-folio='insights'] .balance-week { border-radius: 4px; }
+.sheet[role='dialog'] {
+  --sheet-fill: var(--folio-page);
+  background: var(--paper-fibre), var(--folio-page);
+  border: 1px solid var(--folio-rule);
+  box-shadow: 0 18px 48px -16px #0007;
+}
+.sheet[role='dialog'] .lex-sheet-title {
+  color: var(--folio-ink);
+  border-bottom: 3px double var(--folio-rule);
+  background: var(--folio-page);
+  margin-bottom: 9px;
+}
+.sheet[role='dialog'] .lex-sheet-title > div:first-of-type {
+  font: 400 1.36rem/1.13 var(--editorial);
+}
+.lex-settings-body .lex-settings-ticket {
+  margin-bottom: 14px;
+  border: 1px solid var(--folio-rule);
+  border-inline-start: 4px solid var(--folio-ridge);
+  background: var(--paper-fibre), var(--folio-note);
+  color: var(--folio-ink);
+}
+.lex-settings-body .lex-settings-ticket { border-radius: var(--r-card); }
+.lex-settings-body .lex-settings-ticket p {
+  font: 400 clamp(22px, 4vw, 29px)/1.12 var(--editorial);
+}
+.lex-settings-body .surface .grouped { box-shadow: none; }
+.lex-settings-body .appearance-preview {
+  background: var(--paper-fibre), var(--folio-note);
+  border-color: var(--folio-rule);
+}
+@media (max-width: 360px) {
+  .lex-expedition .lex-expedition-heading h1 { font-size: calc(27px * var(--font-scale, 1)); }
+  .lex-expedition .lex-expedition-tally { padding-inline: 8px; }
+  .lex-expedition .lex-expedition-selector button { padding-inline: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lex-game-tile, .lex-expedition-topo { transition: none; animation: none; }
+}

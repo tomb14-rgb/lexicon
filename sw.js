@@ -1,10 +1,10 @@
 // Lexicon home-screen app worker.
 // Own files: cache first, refreshed in the background, so the app opens offline and instantly.
 // Everything else (Wiktionary, translation lookups): straight to the network, never cached.
-const SHELL = 'lexicon-shell-v36';
+const SHELL = 'lexicon-shell-v37';
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(SHELL).then(c => c.addAll(['./', './app.js', './lexicon-progress.mjs', './lexicon-atlas.mjs', './lexicon-overhaul.css', './lexicon-book.css', './lexicon-wayfinder.css', './lexicon-editorial.css', './lexicon-route-pattern.svg', './lexicon-sticker.svg', './lexicon-dictionary.js', './dictionary.css', ...'abcdefghijklmnopqrstuvwxyz_'.split('').map(l=>'./dictionary/'+l+'.dict'), './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.svg'].map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(SHELL).then(c => c.addAll(['./', './app.js', './lexicon-progress.mjs', './lexicon-atlas.mjs', './lexicon-overhaul.css', './lexicon-book.css', './lexicon-wayfinder.css', './lexicon-editorial.css', './lexicon-folio.css', './lexicon-route-pattern.svg', './lexicon-sticker.svg', './lexicon-dictionary.js', './dictionary.css', ...'abcdefghijklmnopqrstuvwxyz_'.split('').map(l=>'./dictionary/'+l+'.dict'), './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.svg'].map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => e.waitUntil((async () => {

@@ -37618,7 +37618,7 @@ function O_() {
 }
 function k_({ children: e, right: t }) {
   return (0, F.jsxs)(`div`, {
-    className: `mb-2.5 flex items-end justify-between gap-3 px-1`,
+    className: `lex-chapter-heading mb-2.5 flex items-end justify-between gap-3 px-1`,
     children: [
       (0, F.jsx)(`h2`, {
         className: `serif text-[23px] leading-7 font-bold`,
@@ -53071,7 +53071,7 @@ function z4(){
       !!scope.length&&F.jsx('input',{type:'search',value:query,onChange:e=>{setQuery(e.currentTarget.value);setLimit(48);},
         className:'well mb-3 min-h-11 w-full rounded-xl px-4',placeholder:'Search saved words','aria-label':'Search saved words'}),
       match&&!shown.length&&!!scope.length&&F.jsx('p',{role:'status',className:'text-ink-2',children:'No saved words match your search.'}),
-      !!shown.length&&F.jsx(j_,{inset:62,children:shown.slice(0,limit).map(entry=>practiceText(entry.word)?
+      !!shown.length&&F.jsx(j_,{className:'lex-word-index',inset:62,children:shown.slice(0,limit).map(entry=>practiceText(entry.word)?
         F.jsx(i1,{entry,card:entry.srs?entry:undefined,saved:true},entry.id):
         F.jsx('button',{type:'button',onClick:()=>ui.showDetail({...entry,word:''}),className:'min-h-11 w-full px-4 text-left',children:'Missing headword. Open this entry to edit it.'},entry.id))}),
       shown.length>limit&&F.jsx(J,{className:'mt-3',onClick:()=>setLimit(x=>x+48),children:`Show more (${shown.length-limit} remaining)`})]})]});
@@ -66415,7 +66415,7 @@ function V7() {
       }
     },
     u = (0, F.jsxs)(`div`, {
-      className:'lex-section-arrive',
+      className:'lex-section-arrive', 'data-folio':t,
       children: [
             t !== `today` && t !== `atlas` &&
               (0, F.jsxs)(`div`, {

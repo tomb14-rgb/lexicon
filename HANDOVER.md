@@ -58,3 +58,14 @@ Dark mode uses espresso surfaces with a lighter warm focus ring. The Accent
 setting still changes controls, not route artwork or the app canvas. Dictionary
 keeps its one-line, container-sized title. No vocabulary, game rules, saved
 words or Atlas progression records are altered.
+
+## v37 bound folio
+
+`lexicon-folio.css` applies the original cream-and-ink brief to dictionary
+results and entry sheets, Word Bank index cards, arcade cards and rounds,
+the Atlas and its mission, the Insights ledger, and Settings. It uses shared
+paper, binding, typography and rule tokens over the neutral v36 canvas.
+The page renderer exposes its existing tab via a `data-folio` styling hook;
+the dictionary, review and game logic and storage are unchanged. Keep the
+folio stylesheet after the editorial palette in the HTML and in the offline
+shell's precache list.
