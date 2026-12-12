@@ -307,7 +307,9 @@ html .sheet .lex-settings-body button[role='switch'] { min-height:0; }
   .lex-play-body .lex-wordle-play .lex-letter-keyboard button { height:44px; }
 }
 .lex-main .lex-review-index :is(.lookup-head button,button.self-start),
-html .sheet .lex-settings-body select.well { min-width:44px; min-height:44px; height:auto; }
+html .sheet .lex-settings-body select.well { min-width:44px; min-height:44px; height:44px; }
 @media (max-width:355px) {
   .lex-play-body .lex-wordle-play .lex-letter-keyboard button[aria-label='Enter'] { font-size:15px; }
 }
+html .sheet .lex-settings-body button[role='switch']::before { content:''; position:absolute; inset:-7px 0; }
+html .sheet .lex-settings-body input[type='time'],.lex-main .lex-bank-content .lex-word-index + button { min-height:44px; height:44px; }
