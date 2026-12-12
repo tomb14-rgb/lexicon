@@ -176,11 +176,11 @@ body { font-family: var(--sans); }
 
 .lex-main .lex-page-title .large-title,
 .lex-today-lookup .lex-lookup-title,
-.lex-today-hero :is(.lex-today-sense, .lex-today-language h3),
-.lx-dict-meaning h2, .lx-dict-headword,
-.lex-game-tile .serif, .lex-play-name,
+.lx-dict-meaning h2,
+.lx-dict-headword,
+.lex-game-tile .serif,
+.lex-play-name,
 :is(#lex-practice-heading, #lex-saved-heading),
-.lex-expedition :is(h1, h2), .lex-passport-heading h3,
 .sheet[data-panel='settings'] .lex-sheet-title > div {
   font-family: var(--editorial);
   font-weight: 400;
@@ -236,30 +236,13 @@ body { font-family: var(--sans); }
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-.lex-today-hero.surface, .lx-dict-results .lx-dict-meaning {
+.lx-dict-results .lx-dict-meaning {
   background: var(--paper-card);
   border-color: var(--grid-hairline);
   border-radius: var(--r-card);
   box-shadow: none;
 }
-.lex-today-hero #lex-today-word {
-  background: none;
-  border: 0;
-  color: var(--ink-2);
-  font-weight: 500;
-  letter-spacing: 0;
-  padding: 0;
-  transform: none;
-  box-shadow: none;
-}
-.lex-today-hero #lex-today-word::before { display: none; }
-.lex-today-hero .lex-today-language,
-.lex-today-hero .lex-today-language:nth-child(2) { border-radius: var(--r-ctl); background: var(--chassis-key); }
-.lex-today-hero .lex-today-capture button { border-radius: var(--r-ctl); }
-.lex-today-hero .lex-today-audio { background: var(--chassis-well) !important; color: var(--ink); }
-.lex-today-console.surface, .lex-bookmark-shelf { border-radius: var(--r-card); box-shadow: none; }
-.lex-bookmark-glyph { color: var(--ink); background: var(--chassis-well); border: 1px solid var(--grid-hairline); box-shadow: none; }
-.lex-bookmark-grid li { border-radius: var(--r-ctl); }
+.lex-today-console.surface { border-radius: var(--r-card); box-shadow: none; }
 .lx-dict-card.surface, .lx-dict-card.surface[data-language='es'] {
   background: var(--chassis-key);
   border-radius: var(--r-card);
@@ -278,8 +261,7 @@ body { font-family: var(--sans); }
 .lx-dict-save.key:not([data-state='saved']),
 .lex-play-body button.key-accent,
 .lex-practice-prompt button.key-accent,
-.lex-practice-content button.key-accent,
-.lex-expedition-play {
+.lex-practice-content button.key-accent {
   color: var(--on-accent);
   background: var(--signal);
   border: 1px solid var(--signal);
@@ -288,14 +270,13 @@ body { font-family: var(--sans); }
 }
 .key-accent:active:not(:disabled),
 .lx-dict-save.key:not([data-state='saved']):active,
-.lex-play-body button.key-accent:active,
-.lex-expedition-play:active {
+.lex-play-body button.key-accent:active {
   background: var(--signal-press);
   border-color: var(--signal-press);
   color: #fff;
 }
 .key-accent:disabled { background: var(--chassis-well); color: var(--ink-3); border-color: var(--grid-hairline); opacity: 1; }
-.lx-dict-choice.key[aria-pressed='true'], .lex-expedition-selector button[aria-pressed='true'] {
+.lx-dict-choice.key[aria-pressed='true'] {
   color: var(--ink);
   background: var(--fill-strong);
   border-color: var(--grid-hairline);
@@ -313,14 +294,13 @@ button[id^='lex-practice-'].surface, .lex-practice-question .lex-practice-prompt
   box-shadow: none;
 }
 .lex-play-shell { background: var(--chassis); }
-.lex-play-top,
-.lex-mission-dialog .lex-atlas-mission {
+.lex-play-top {
   --play-caption: var(--night-text);
   background: var(--editorial-hero);
   color: var(--paper);
   box-shadow: none;
 }
-.lex-play-top button.glass, .lex-mission-close {
+.lex-play-top button.glass {
   color: var(--paper);
   border-color: var(--night-rule);
   background: var(--editorial-hero-light);
@@ -334,13 +314,7 @@ button[id^='lex-practice-'].surface, .lex-practice-question .lex-practice-prompt
 .lex-play-body .connections-tile.key[aria-pressed='true']::before { color: var(--signal); }
 .lex-practice-progress progress::-webkit-progress-value { background: var(--signal); }
 .lex-practice-progress progress::-moz-progress-bar { background: var(--signal); }
-.lex-expedition-poster, .lex-expedition-next, .lex-relay-standalone, dialog.lex-mission-dialog { border-radius: var(--r-card); }
-.lex-expedition-play span, .lex-expedition-selector button[aria-pressed='true'] svg { color: inherit; }
-.lex-atlas-clue { background: var(--night-raised); }
-dialog.lex-mission-dialog { background: var(--night); border-color: var(--night-rule); box-shadow: 0 16px 70px #0006; }
-dialog.lex-mission-dialog::backdrop { background: #14141385; }
-.lex-mission-dialog .lex-atlas-clue { border-inline-color: var(--coral); }
-.lex-mission-dialog .lex-relay-options button { background: var(--paper); color: #141413; border-color: var(--paper-rule); box-shadow: none; }
+.lex-relay-standalone { border-radius: var(--r-card); }
 
 .sheet[data-panel='settings'] {
   background: var(--chassis-key);
@@ -370,40 +344,6 @@ dialog.lex-mission-dialog::backdrop { background: #14141385; }
   .lex-today-lookup .lex-lookup-title { font-size: min(calc(36px * var(--font-scale, 1)), 14.8cqi); }
 }
 
-.lex-today-layout .masthead-kicker { display: none; }
-.lex-today-layout .masthead-title {
-  font: 400 calc(clamp(26px, 4vw, 36px) * var(--font-scale, 1))/1.12 var(--editorial);
-  letter-spacing: -.02em;
-}
-.lex-today-layout .masthead-streak { background: var(--chassis-well); }
-.lex-today-hero .lex-today-language .lex-today-eyebrow { color: var(--ink-2); }
-.lex-today-hero .lex-today-capture .lex-today-link {
-  color: var(--on-accent);
-  background: var(--signal);
-  border-color: var(--signal);
-}
-.lex-today-hero .lex-today-capture .lex-today-link:active {
-  color: #fff;
-  background: var(--signal-press);
-}
-.lex-daily-games.surface {
-  color-scheme: dark;
-  --chassis-key: var(--night-raised);
-  --chassis-well: var(--night-soft);
-  --grid-hairline: var(--night-rule);
-  --ink: var(--paper);
-  --ink-2: var(--night-text);
-  --ink-3: #bfb3a8;
-  --fill-strong: var(--night-rule);
-  --cobalt: #e9c3aa;
-  --ok: #87c99a;
-  --danger: #f3978b;
-  --key-press: #332f2a;
-  color: var(--ink);
-  background: var(--night);
-  box-shadow: none;
-}
-
 @media (max-width: 430px) {
   .lex-settings-body .appearance-preview {
     display: grid;
@@ -417,9 +357,6 @@ dialog.lex-mission-dialog::backdrop { background: #14141385; }
 .lex-header-actions button.key { background: var(--chassis-key); }
 .lex-today-lookup .lex-lookup-editions { max-width: 100%; }
 .lex-today-console.surface { background: var(--chassis-key); }
-.lex-today-hero .lex-today-language:nth-child(2) { background: var(--chassis-key); }
-.lex-today-hero .lex-today-language:nth-child(2) .lex-today-eyebrow { color: var(--ink-2); }
-.lex-today-hero .lex-today-audio { border-color: var(--grid-hairline); }
 .lex-main .lang-badge.lang-fr, .lex-play-body .lang-badge.lang-fr {
   background: var(--chassis-well);
   border-color: var(--grid-hairline);
@@ -434,7 +371,7 @@ dialog.lex-mission-dialog::backdrop { background: #14141385; }
 .lx-dict-card details summary { color: var(--signal-ink); }
 
 .lex-play-top { --play-caption: var(--muted-on-dark); }
-.lex-play-top button:focus-visible, .lex-mission-close:focus-visible { outline-color: var(--focus-on-dark); }
+.lex-play-top button:focus-visible { outline-color: var(--focus-on-dark); }
 .lex-sheet-title button:focus-visible,
 .lex-desktop-tab[aria-current='page']:focus-visible,
 .lex-mobile-nav button[aria-current='page']:focus-visible { outline-color: var(--signal-ink); }
@@ -455,90 +392,3 @@ dialog.lex-mission-dialog::backdrop { background: #14141385; }
   border-color: var(--signal-ink);
 }
 .lex-connections-play .connections-selection { color: var(--signal-ink); }
-.lex-daily-games.surface {
-  background: var(--editorial-hero);
-  --signal-ink: var(--gold-accent);
-  --cobalt: var(--gold-accent);
-  --wf-focus: var(--focus-on-dark);
-}
-.lex-daily-games.surface .surface:focus-visible { outline-color: var(--focus-on-dark); }
-
-/* Route identity stays in the map marks. All posters use the brief's dark surface. */
-.lex-expedition-poster[data-route='jade'] {
-  --route-ink: var(--night); --route-land: var(--night-raised); --route-paper: var(--night);
-  --route-sun: #e8c38b; --route-stroke: #d1d9a69c;
-}
-.lex-expedition-poster[data-route='ochre'] {
-  --route-ink: var(--night); --route-land: var(--night-raised); --route-paper: var(--night);
-  --route-sun: #f0cf99; --route-stroke: #ecd2aa9c;
-}
-.lex-expedition-poster[data-route='coral'] {
-  --route-ink: var(--night); --route-land: var(--night-raised); --route-paper: var(--night);
-  --route-sun: #f4bc9d; --route-stroke: #edbca99c;
-}
-.lex-expedition-poster[data-route='violet'] {
-  --route-ink: var(--night); --route-land: var(--night-raised); --route-paper: var(--night);
-  --route-sun: #ebc1ac; --route-stroke: #dcbca99c;
-}
-.lex-expedition-poster { color: var(--paper); box-shadow: none; border: 1px solid var(--route-ink); }
-.lex-expedition-selector button[aria-pressed='true'] { background: var(--clay-wash); border-color: var(--signal-ink); }
-.lex-passport-grid li[data-next='true'] .lex-passport-stamp {
-  background: var(--clay-wash);
-  border-color: var(--signal-ink);
-  color: var(--signal-ink);
-  box-shadow: none;
-}
-.lex-passport-grid li[data-earned='true'] .lex-passport-stamp {
-  background: var(--sage-wash);
-  border-color: var(--sage);
-  color: var(--sage);
-}
-.lex-expedition-training progress::-webkit-progress-value { background: var(--signal); }
-.lex-expedition-training progress::-moz-progress-bar { background: var(--signal); }
-.lex-mission-dialog .lex-atlas-mission { --atlas-dim: var(--muted-on-dark); --atlas-brass: var(--gold-accent); }
-.lex-mission-dialog .lex-atlas-clue-rail li[data-phase='current'] {
-  border-color: var(--focus-on-dark);
-  box-shadow: 0 0 0 2px var(--gold-accent);
-}
-.lex-mission-dialog .lex-relay-options button[data-answer='correct'] { background: #e4ece8; color: #234032; border-color: #8ca48a; }
-.lex-mission-dialog .lex-relay-options button[data-answer='wrong'] { background: #f4ddd7; color: #6d2f29; border-color: #ce9187; }
-
-.lex-settings-body .lex-settings-ticket { background: var(--chassis-well); color: var(--ink-2); }
-
-/* A little book construction: cream paper, a narrow cloth spine and the
-   shallow shadow of a few pages. Keep the full-screen canvas flat. */
-html {
-  --paper-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' opacity='.065'/%3E%3C/svg%3E");
-  --book-edge: #d7cebe;
-  --cloth-edge: #a69b89;
-  --cloth-light: #c2b9a9;
-  --book-shadow: #24201621;
-}
-html[data-theme='dark'] {
-  --book-edge: #4a4640;
-  --cloth-edge: #45413c;
-  --cloth-light: #5a554d;
-  --book-shadow: #0007;
-}
-.lex-today-hero.surface,
-.lx-dict-results .lx-dict-card.surface {
-  background-image: var(--paper-fibre);
-  box-shadow: inset 0 1px 0 #fff1, 0 2px 0 -1px var(--book-edge),
-    0 5px 0 -3px var(--book-edge), 0 10px 16px -12px var(--book-shadow);
-}
-.lex-today-hero.surface {
-  padding-inline-start: clamp(24px, 5vw, 45px);
-}
-.lex-today-hero.surface::before {
-  display: block;
-  inset: -1px auto -1px -1px;
-  width: clamp(8px, 2vw, 14px);
-  border-radius: calc(var(--r-card) - 1px) 0 0 calc(var(--r-card) - 1px);
-  background: var(--paper-fibre), linear-gradient(90deg, var(--cloth-edge), var(--cloth-light));
-  box-shadow: inset -1px 0 var(--book-edge);
-}
-.lex-today-hero .lex-today-language,
-.lex-today-hero .lex-today-language:nth-child(2) {
-  background-color: var(--chassis-key);
-  background-image: var(--paper-fibre);
-}

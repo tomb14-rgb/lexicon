@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="296" height="232" viewBox="0 0 296 232" fill="none">
-  <!-- Abstract path fragments, not a geographic map. The actual Atlas stops are rendered as text and nodes. -->
-  <path d="M-19 76 41 36l59 11 55-39 49 14 26 40 77 17M-9 174l78-23 45 14 54-45 65 1 77 44M9 233l29-48 54-31 16-46 60-48 6-71m-20 240 22-33 10-42 45-36 18-51 49-36M-7 11 32 69l-4 38 25 36 10 54 46 36" stroke="#8292BC" stroke-opacity=".33"/>
-  <path d="M-1 116c48 12 74 16 103 2 43-21 62-48 101-42 53 8 73 43 102 49M77-3c11 48 30 88 71 117 52 38 64 79 73 125" stroke="#6DA9DE" stroke-opacity=".3" stroke-width="2"/>
-  <g fill="#4B6DC6" fill-opacity=".26"><circle cx="101" cy="118" r="3"/><circle cx="168" cy="120" r="3"/><circle cx="231" cy="120" r="3"/><circle cx="42" cy="36" r="3"/><circle cx="176" cy="199" r="3"/></g>
-</svg>

@@ -1,15 +1,15 @@
-# Lexicon v19
+# Lexicon v38 · Modern Dictionary
 
-This is the static GitHub Pages app. No build step is required. Serve this folder over HTTP locally, e.g. `python3 -m http.server 8765`. The PWA requires an initial online install before offline use.
+This is the static GitHub Pages app. The runtime file `reader.min.js` is checked in. Edit `app.js` and rebuild it with `node build.cjs` (esbuild 0.28.2; CLI alternative in that script). Bump the shell version in `sw.js` when shipping changes. Serve this folder over HTTP locally, e.g. `python3 -m http.server 8765`. The PWA requires an initial online install before offline use.
 
-- Today, Word Bank, Games and Insights share a stable header and language switcher. Legacy Library links resolve to Word Bank.
+- Dictionary, Word Bank and Games are the main sections. Insights (including daily progress) and Settings live in the header. Legacy Library links resolve to Word Bank.
 - Existing cards stay in IndexedDB. Its v3 migration conservatively consolidates matching senses or identical legacy glosses, preserving the more advanced review schedule, review references and other records’ annotations. Source records are retained as soft-deleted snapshots. Dictionary cache storage is separate.
 - Dictionary lookup primarily uses the bundled, indexed Princeton/OMW corpus, with reviewed common entries and optional Wiktionary fallback. See [coverage, attribution and rebuild details](dictionary/SOURCES.md).
-- Today surfaces the bilingual daily word, real review pool and six daily games. Connections selections are marked and survive reload.
+- Dictionary starts with search and the bilingual daily word. Weekly review and category practice are in Word Bank. Games contains the puzzles, workouts and Word Relay. Retired campaign records survive backup and sync; there are no campaign controls or routes. Connections selections are marked and survive reload.
 - Category-scoped practice uses saved vocabulary. Cloze needs no IPA, audio or network. Extra practice logs its answers without resetting scheduled reviews. Pronunciation depends on device voices.
 - Regression checks covered Chromium desktop/touch emulation, saved-record upgrade, concurrent capture, offline reload and core lookup, provider failure/cache, both Connections modes, and four practice modes (speech mocked). Physical iPhone/desktop Safari and device audio were not tested.
 
-Static checks: `node --check app.js && node --check sw.js && node dictionary.test.cjs`.
+Static checks: `node --check app.js && node --check reader.min.js && node --check sw.js && node dictionary.test.cjs && node lexicon-progress.test.mjs`.
 
 ## v20 interface refinement
 

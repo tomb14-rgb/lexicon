@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { BOOKMARKS, RELAY_UNLOCK, bookmarkStatus, practiceCredit, mergePracticeIds, mergeRelay, relayQuestions } from './lexicon-progress.mjs';
+import { mergeLegacyRecords, BOOKMARKS, RELAY_UNLOCK, bookmarkStatus, practiceCredit, mergePracticeIds, mergeRelay, relayQuestions } from './lexicon-progress.mjs';
 assert.equal(bookmarkStatus(undefined).xp,0);
 assert.deepEqual(bookmarkStatus(119.99).unlocked.map(x=>x.id),['margins']);
 assert.equal(bookmarkStatus(RELAY_UNLOCK).relay,true);
@@ -17,3 +17,5 @@ for(const lang of ['fr','es']){
  for(const q of questions){assert.equal(new Set(q.options).size,3);assert.ok(q.options.includes(q.answer));}
 }
 console.log('Bookmark milestones, practice limits, sync merge and both relay pools pass.');
+
+assert.deepEqual(mergeLegacyRecords({'0:0':'2026-12-03','2:0':'2026-11-31'},{'0:0':'2026-12-05','12:0':'2026-12-10'}),{'0:0':'2026-12-03','12:0':'2026-12-10'});

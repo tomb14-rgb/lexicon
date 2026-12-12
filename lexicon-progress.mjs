@@ -59,3 +59,19 @@ export function relayQuestions(lang,rng=Math.random) {
     word,answer, options:shuffle([answer,...shuffle(bank.filter(([,a])=>a!==answer),rng).slice(0,2).map(([,a])=>a)],rng)
   }));
 }
+
+// Keep previously earned milestones intact through sync and backup imports.
+// The retired feature had 12 pairs of dates and a final completion date.
+function validDay(s) {
+  return typeof s==='string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && Number.isFinite(Date.parse(s)) && new Date(s).toISOString().slice(0,10)===s;
+}
+export function mergeLegacyRecords(...sources) {
+  const clean={};
+  for(let i=0;i<=12;i++) {
+    for(let leg=0;leg<(i===12?1:2);leg++) {
+      const key=`${i}:${leg}`, candidates=sources.map(s=>s?.[key]).filter(validDay).sort();
+      if(candidates.length)clean[key]=candidates[0];
+    }
+  }
+  return clean;
+}

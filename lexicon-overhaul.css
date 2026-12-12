@@ -5,12 +5,12 @@ html { scrollbar-gutter:stable; }
 .lex-brand {grid-column:1;display:flex;justify-self:start;align-items:center;gap:7px;border-radius:10px;padding:2px 6px;min-height:44px}
 .lex-brand-word {font-size:20px;font-weight:650;letter-spacing:-.03em}
 .lex-header-actions {grid-column:3;display:flex;align-items:center;gap:7px;justify-content:end;white-space:nowrap}
-.lex-header-nav {grid-column:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:462px;max-width:100%;padding:3px;border-radius:999px}
+.lex-header-nav {grid-column:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:414px;max-width:100%;padding:3px;border-radius:999px}
 .lex-desktop-tab {position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border-radius:999px;white-space:nowrap;font-size:13px;font-weight:650}
 .lex-desktop-tab:hover {color:var(--ink)}
 .lex-tab-lens {position:absolute;inset:0;z-index:-1;border-radius:inherit}
 .lex-tab-due {width:5px;height:5px;border-radius:50%;background:var(--ribbon);position:absolute;right:7px;top:8px}
-.lex-header button:focus-visible,.lex-lookup-clear:focus-visible,.lex-today-link:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.lex-header button:focus-visible,.lex-lookup-clear:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
 .lex-main-desktop {padding:20px 24px 60px}
 .lex-today-layout,.lex-today-modules {display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 #lexicon-lookup-results {min-width:0}

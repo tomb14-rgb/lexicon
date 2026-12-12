@@ -1,6 +1,3 @@
-/* Lexicon · Folio
-   A common page system for the dictionary, exercises, field atlas and journal.
-   Canvas stays quiet; grain, binding and page edges are used on reading surfaces. */
 html {
   --folio-page: var(--chassis-key);
   --folio-note: var(--chassis-well);
@@ -9,9 +6,9 @@ html {
   --folio-muted: var(--ink-2);
   --folio-rule: var(--grid-hairline);
   --folio-stitch: color-mix(in srgb, var(--ink) 20%, var(--folio-rule));
-  --folio-ridge: color-mix(in srgb, var(--book-edge) 75%, var(--folio-cover));
+  --folio-ridge: var(--grid-hairline);
   --folio-space: clamp(14px, 3.2vw, 29px);
-  --folio-sheet-edge: 0 2px 0 -1px var(--folio-ridge), 0 5px 0 -3px var(--folio-ridge), 0 10px 19px -14px var(--book-shadow);
+
   --folio-heading: 400 clamp(24px, 4vw, 34px)/1.12 var(--editorial);
   --lex-book-muted: var(--folio-muted);
   --lex-bank-page: var(--folio-page);
@@ -28,23 +25,19 @@ html[data-theme='dark'] {
   --lex-bank-focus: var(--signal-ink);
 }
 .lex-section-arrive { padding-block-start: clamp(3px, 1vw, 12px); }
-.lex-main .lex-page-title,
-.lex-expedition .lex-expedition-heading {
+.lex-main .lex-page-title {
   position: relative;
   padding: clamp(12px, 2.4vw, 28px) 2px clamp(15px, 2.6vw, 24px);
-  border-bottom: 3px double var(--folio-stitch);
+  border-bottom: 1px solid var(--folio-stitch);
 }
-.lex-main .lex-page-title .large-title,
-.lex-expedition .lex-expedition-heading h1 {
+.lex-main .lex-page-title .large-title {
   font: 400 calc(clamp(34px, 6vw, 58px) * var(--font-scale, 1))/1.06 var(--editorial);
   letter-spacing: -.042em;
   overflow-wrap: normal;
 }
 .lex-main .lex-page-title p { max-width: 46ch; margin-top: 9px; }
-.lex-today-layout .masthead { border-color: var(--folio-stitch); }
 .lex-chapter-heading h2,
-:is(#lex-practice-heading, #lex-saved-heading),
-.lex-expedition .lex-expedition-next h2 {
+:is(#lex-practice-heading, #lex-saved-heading) {
   font: var(--folio-heading);
   letter-spacing: -.026em;
 }
@@ -60,17 +53,13 @@ input[aria-label='Search saved words'].well {
   background: var(--folio-page);
   border: 1px solid var(--folio-stitch);
   border-radius: 9px;
-  box-shadow: inset 0 2px 3px -2px var(--book-shadow);
+  box-shadow: none;
 }
-.lex-main :is(button, input, select, summary, a):focus-visible,
-.lex-play-shell :is(button, input, select, summary, a):focus-visible,
-.sheet :is(button, input, select, summary, a):focus-visible,
-.lex-mission-dialog :is(button, summary, a):focus-visible {
+.lex-main :is(button, input, select, summary, a):focus-visible, .lex-play-shell :is(button, input, select, summary, a):focus-visible, .sheet :is(button, input, select, summary, a):focus-visible {
   outline: 2px solid var(--signal-ink);
   outline-offset: 3px;
 }
-.lex-play-top button:focus-visible,
-.lex-mission-dialog .lex-mission-close:focus-visible { outline-color: var(--focus-on-dark); }
+.lex-play-top button:focus-visible { outline-color: var(--focus-on-dark); }
 
 /* Dictionary entries become a two-column spread on desktop, loose leaves on phones. */
 .lx-dict-results {
@@ -81,9 +70,9 @@ input[aria-label='Search saved words'].well {
   position: relative;
   padding: var(--folio-space);
   border: 1px solid var(--folio-rule);
-  border-inline-start: 4px solid var(--folio-ridge);
-  background: var(--paper-fibre), var(--folio-cover);
-  box-shadow: var(--folio-sheet-edge);
+
+  background: var(--folio-cover);
+  box-shadow: none;
 }
 .lx-dict-results .lx-dict-meaning > p:first-child {
   justify-self: start;
@@ -105,9 +94,9 @@ input[aria-label='Search saved words'].well {
   padding: var(--folio-space);
   min-width: 0;
   border-color: var(--folio-rule);
-  border-inline-start: 2px solid var(--folio-ridge);
-  background: var(--paper-fibre), var(--folio-page);
-  box-shadow: var(--folio-sheet-edge);
+
+  background: var(--folio-page);
+  box-shadow: none;
 }
 .lx-dict-results .lx-dict-card .lx-dict-example {
   width: 100%;
@@ -127,21 +116,16 @@ input[aria-label='Search saved words'].well {
   padding-block-end: 8px;
   border-bottom: 1px solid var(--folio-rule);
 }
-[data-folio='revise'] :is(.lex-word-index, section[aria-labelledby] > .surface, button[id^='lex-practice-']),
-[data-folio='games'] :is(.lex-game-tile.surface, section .surface:not(.lex-daily-games)),
-[data-folio='insights'] :is(.lex-insight-stats > .surface, section > .surface),
-.lex-expedition-next,
-.lex-expedition .lex-expedition-passport.lex-atlas-passport,
-.lex-settings-body > .surface {
+[data-folio='revise'] :is(.lex-word-index, section[aria-labelledby] > .surface, button[id^='lex-practice-']), [data-folio='insights'] :is(.lex-insight-stats > .surface, section > .surface), .lex-settings-body > .surface {
   color: var(--folio-ink);
-  background: var(--paper-fibre), var(--folio-page);
+  background: var(--folio-page);
   border: 1px solid var(--folio-rule);
   border-radius: var(--r-card);
-  box-shadow: var(--folio-sheet-edge);
+  box-shadow: none;
 }
 .lex-word-index {
   --sep-inset: 20px;
-  border-inline-start: 3px solid var(--folio-ridge) !important;
+
 }
 .lex-word-index button { min-width: 0; }
 [data-folio='revise'] button[id^='lex-practice-'] {
@@ -173,7 +157,7 @@ input[aria-label='Search saved words'].well {
   --tile-miss: var(--folio-stitch);
   min-width: 0;
   padding: 15px;
-  border-inline-start: 3px solid var(--folio-ridge);
+
 }
 .lex-game-tile > div:first-child { align-items: center; }
 .lex-game-tile > div:first-child > span:last-child {
@@ -203,7 +187,7 @@ input[aria-label='Search saved words'].well {
 }
 
 /* Rounds are worksheets, not detached blue screens. The running header reads like a book cover. */
-.lex-play-top { border-bottom: 3px double var(--night-rule); }
+.lex-play-top { border-bottom: 1px solid var(--night-rule); }
 .lex-play-top .lex-play-name { font: 400 calc(1.3rem * var(--font-scale, 1))/1.1 var(--editorial); }
 .lex-play-body { background: var(--chassis); }
 .lex-play-body .lex-play-trail,
@@ -211,11 +195,11 @@ input[aria-label='Search saved words'].well {
 .lex-play-body .lex-practice-question .lex-practice-prompt.surface,
 .lex-play-body .lex-crossword-grid.surface {
   border: 1px solid var(--folio-rule);
-  background: var(--paper-fibre), var(--folio-page);
-  box-shadow: var(--folio-sheet-edge);
+  background: var(--folio-page);
+  box-shadow: none;
 }
 .lex-play-body .lex-practice-question .lex-practice-prompt.surface {
-  border-inline-start: 3px solid var(--folio-ridge);
+
 }
 .lex-play-body .connections-tile.key[aria-pressed='false'] {
   background: var(--folio-page);
@@ -224,52 +208,6 @@ input[aria-label='Search saved words'].well {
 }
 .lex-play-body :is(.lex-wordle-play,.lex-crossword-play,.lex-connections-play) > :first-child { min-width: 0; }
 .lex-play-body .lex-letter-keyboard button { box-shadow: 0 2px 0 -1px var(--folio-stitch); }
-
-/* The Atlas separates inked plates from tools used to play. */
-.lex-expedition .lex-expedition-poster {
-  border: 1px solid var(--night-rule);
-  background: var(--paper-fibre), var(--night);
-  box-shadow: 0 2px 0 -1px var(--night-rule), 0 13px 22px -17px var(--book-shadow);
-}
-.lex-expedition .lex-expedition-poster h2 {
-  font: 400 clamp(25px, 6.2vw, 45px)/1.05 var(--editorial);
-  letter-spacing: -.035em;
-}
-.lex-expedition .lex-expedition-tally {
-  color: var(--folio-ink);
-  background: var(--folio-note);
-  border: 1px solid var(--folio-rule);
-}
-.lex-expedition .lex-expedition-selector button {
-  background: var(--folio-note);
-  color: var(--folio-muted);
-  border: 1px solid var(--folio-rule);
-  box-shadow: none;
-}
-.lex-expedition .lex-expedition-selector button[aria-pressed='true'] {
-  color: var(--folio-ink);
-  background: var(--folio-cover);
-  border-color: var(--signal-ink);
-  box-shadow: inset 0 -2px 0 var(--signal-ink);
-}
-.lex-expedition .lex-expedition-selector button svg { color: currentColor; }
-.lex-expedition .lex-expedition-next { padding: clamp(14px, 3vw, 21px); }
-.lex-expedition .lex-expedition-mission-mark {
-  color: var(--folio-muted);
-  background: var(--folio-note);
-  border: 1px solid var(--folio-rule);
-}
-.lex-expedition .lex-expedition-play span { color: inherit; }
-.lex-expedition .lex-expedition-passport.lex-atlas-passport {
-  padding-inline: var(--folio-space);
-  border-style: solid dashed solid solid;
-}
-.lex-expedition .lex-expedition-passport summary { min-height: 52px; }
-.lex-expedition .lex-expedition-passport summary strong {
-  font: 400 1.16rem/1.2 var(--editorial);
-}
-.lex-expedition .lex-passport-stamp { box-shadow: none; }
-.lex-mission-dialog .lex-atlas-mission { background: var(--paper-fibre), var(--night); }
 
 /* Ledger numerals and full sheets use the book grid, including modal pages. */
 .lex-insight-stats > .surface > div:nth-child(2) {
@@ -280,40 +218,221 @@ input[aria-label='Search saved words'].well {
 [data-folio='insights'] .balance-week { border-radius: 4px; }
 .sheet[role='dialog'] {
   --sheet-fill: var(--folio-page);
-  background: var(--paper-fibre), var(--folio-page);
+  background: var(--folio-page);
   border: 1px solid var(--folio-rule);
   box-shadow: 0 18px 48px -16px #0007;
 }
 .sheet[role='dialog'] .lex-sheet-title {
   color: var(--folio-ink);
-  border-bottom: 3px double var(--folio-rule);
+  border-bottom: 1px solid var(--folio-rule);
   background: var(--folio-page);
   margin-bottom: 9px;
 }
 .sheet[role='dialog'] .lex-sheet-title > div:first-of-type {
   font: 400 1.36rem/1.13 var(--editorial);
 }
-.lex-settings-body .lex-settings-ticket {
-  margin-bottom: 14px;
-  border: 1px solid var(--folio-rule);
-  border-inline-start: 4px solid var(--folio-ridge);
-  background: var(--paper-fibre), var(--folio-note);
-  color: var(--folio-ink);
-}
-.lex-settings-body .lex-settings-ticket { border-radius: var(--r-card); }
-.lex-settings-body .lex-settings-ticket p {
-  font: 400 clamp(22px, 4vw, 29px)/1.12 var(--editorial);
-}
 .lex-settings-body .surface .grouped { box-shadow: none; }
 .lex-settings-body .appearance-preview {
-  background: var(--paper-fibre), var(--folio-note);
+  background: var(--folio-note);
   border-color: var(--folio-rule);
 }
-@media (max-width: 360px) {
-  .lex-expedition .lex-expedition-heading h1 { font-size: calc(27px * var(--font-scale, 1)); }
-  .lex-expedition .lex-expedition-tally { padding-inline: 8px; }
-  .lex-expedition .lex-expedition-selector button { padding-inline: 2px; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .lex-game-tile, .lex-expedition-topo { transition: none; animation: none; }
+  .lex-game-tile { transition: none; animation: none; }
+}
+
+/* Modern Dictionary: a single page, with typography and rules instead of nested cards. */
+html {
+  --type-size: var(--font-scale, 1);
+  --entry-rule: color-mix(in srgb, var(--ink) 15%, var(--chassis));
+  --entry-quiet: color-mix(in srgb, var(--ink) 69%, var(--chassis));
+}
+.lex-header-grid.glass { padding-inline: 0; min-height: 56px; }
+.lex-header-actions { gap: 1px; }
+.lex-header-actions button.key { background: transparent; border: 0; box-shadow: none; width: 44px; height: 44px; }
+.lex-header-actions button.key[aria-pressed='true'] { background: var(--chassis-well); }
+.lex-header-actions button svg { width: 20px; height: 20px; }
+.lex-header-nav .lex-desktop-tab .lex-tab-lens,
+.lex-mobile-nav.glass button .lens { background: var(--chassis-well); border: none; box-shadow: none; }
+.lex-mobile-nav.glass { height: 62px; border-radius: 17px; box-shadow: 0 2px 10px #1414130d; }
+.lex-mobile-nav.glass button { font-size: 11px; font-weight: 500; border-radius: 12px; }
+.lex-mobile-nav.glass button[aria-current='page'] { font-weight: 620; }
+.lex-mobile-nav.glass .lex-dock-puck svg { width: 21px; height: 21px; }
+.lex-main .lex-page-title, .lex-today-layout .lex-today-lookup {
+  padding: clamp(13px, 2.4vw, 24px) 0 4px;
+  border: none;
+  box-shadow: none;
+}
+.lex-main .lex-page-title .large-title, .lex-today-lookup .lex-lookup-title {
+  color: var(--ink);
+  font: 400 min(calc(clamp(37px,5vw,57px) * var(--type-size)),15vw)/1.08 var(--editorial);
+  letter-spacing: -.038em;
+}
+.lex-today-layout { max-width: 860px; margin-inline: auto; gap: clamp(16px,3vw,32px); }
+.lex-today-layout .lex-today-lookup { gap: 18px; }
+.lex-today-lookup .lex-lookup-heading { align-items: baseline; gap: 5px 16px; }
+.lex-today-lookup .lex-lookup-editions { font-size: calc(14px * var(--type-size)); color: var(--entry-quiet); }
+.lex-today-lookup .lex-lookup-field, .lex-main input[aria-label='Search saved words'] {
+  min-height: 51px;
+  border: 1px solid var(--folio-stitch);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--chassis-key) 54%, var(--chassis-well));
+}
+.lex-today-lookup .lex-lookup-field input { font: 400 max(16px,calc(17px * var(--type-size)))/1.35 var(--sans); }
+.lex-today-lookup .lex-lookup-field input::placeholder { color: var(--entry-quiet); }
+
+.entry-day, .entry-pair article { min-width: 0; color: var(--ink); }
+.entry-day header, .entry-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.entry-day header { padding-bottom: 12px; border-bottom: 1px solid var(--folio-stitch); }
+.entry-day h2, .entry-lang, .lx-dict-card .lx-dict-language {
+  font: 650 calc(11px * var(--type-size))/1.3 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .105em;
+  color: var(--entry-quiet);
+}
+.entry-day time { color: var(--entry-quiet); font-size: calc(13px * var(--type-size)); font-variant-numeric: lining-nums; }
+.entry-term, .lex-main .lx-dict-results .lx-dict-meaning h2 {
+  font: 400 calc(clamp(35px, 5vw, 51px) * var(--type-size))/1.13 var(--editorial);
+  letter-spacing: -.035em;
+  margin: .36em 0 .11em;
+  overflow-wrap: anywhere;
+}
+.entry-definition { font: 400 calc(17px * var(--type-size))/1.46 var(--sans); max-width: 54ch; }
+.entry-pair, .lex-main .lx-dict-results .lx-dict-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: clamp(20px,4vw,40px);
+}
+.entry-pair { padding-top: clamp(20px,3vw,30px); }
+.entry-pair article, .lex-main .lx-dict-results .lx-dict-card.surface {
+  border: 0;
+  border-top: 1px solid var(--entry-rule);
+  border-radius: 0;
+  padding: clamp(16px,2.4vw,23px) 0 0;
+  background: none;
+  box-shadow: none;
+}
+.entry-row h3, .lex-main .lx-dict-results .lx-dict-headword {
+  font: 400 calc(clamp(28px,3.8vw,36px) * var(--type-size))/1.12 var(--editorial);
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.entry-row h3 button { color: inherit; font: inherit; text-align: left; letter-spacing: inherit; min-height: 44px; }
+.entry-row h3 button::after { content: ' ↗'; font: 400 16px/1 var(--sans); color: var(--entry-quiet); vertical-align: 12%; }
+.entry-audio {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  background: var(--chassis-well);
+  color: var(--ink);
+  border-radius: 100%;
+}
+.entry-ipa, .entry-translation { color: var(--entry-quiet); font: 400 calc(14px * var(--type-size))/1.4 var(--sans); }
+.entry-example { font: italic 400 calc(19px * var(--type-size))/1.38 var(--editorial); margin: .55em 0 .06em; }
+.lex-main .lx-dict-results .lx-dict-meaning { padding: 0; border: 0; background: none; box-shadow: none; }
+.lex-main .lx-dict-results .lx-dict-meaning h2 { margin-top: 2px; }
+.lex-main .lx-dict-results .lx-dict-example { border: none; padding: 0; background: none; }
+.lex-main .lx-dict-results .lx-dict-language { background: none; padding: 0; }
+.lx-dict-results .lx-dict-save.key, .lx-dict-results .lx-dict-audio.key { box-shadow: none; }
+.lx-dict-results .lx-dict-save.key[data-state='saved'] { color: var(--ink-2); background: var(--chassis-well); border-color: var(--entry-rule); }
+.lx-dict-results .lx-dict-audio.key { color: var(--ink); }
+@media (min-width: 700px) {
+  .lex-today-lookup .lex-lookup-heading { display: flex; }
+}
+@media (max-width: 640px) {
+  .entry-pair, .lex-main .lx-dict-results .lx-dict-cards { grid-template-columns: minmax(0,1fr); }
+}
+@media (hover: hover) {
+  .entry-row h3 button:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+}
+
+/* The bank opens onto its contents; extra sessions expand only when needed. */
+.lex-bank-content { display: grid; grid-template-columns: minmax(0,1fr); }
+.lex-bank-content details > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 9px;
+  cursor: pointer;
+  min-height: 48px;
+  list-style: none;
+  font: 500 calc(16px * var(--type-size))/1.3 var(--sans);
+  color: var(--ink);
+}
+.lex-bank-content summary::-webkit-details-marker { display: none; }
+.lex-bank-content summary::after { content:'+'; color: var(--entry-quiet); font: 400 22px/1 var(--sans); }
+.lex-bank-content details[open] > summary::after { content:'−'; }
+.lex-bank-content details[open] > *:not(summary) { margin-bottom: 18px; height: auto; }
+.lex-bank-content > details { border-top: 1px solid var(--entry-rule); }
+.lex-bank-filters { display: flex; flex-direction: column; }
+.lex-bank-filters > div:first-child { margin: 18px 0; order: 2; }
+.lex-bank-content details { border-bottom: 1px solid var(--entry-rule); }
+.lex-bank-filters .lex-practice-filters { display:grid; grid-template-columns:auto minmax(0,1fr); gap: 12px; width: 100%; }
+.lex-practice-filters select.well { width: 100%; min-width: 0; min-height: 44px; padding: 8px; color: var(--ink); }
+.lex-main [data-folio='revise'] .lex-word-index { background: none; border: 0; overflow: hidden; border-radius: 0; }
+.lex-main [data-folio='revise'] .lex-word-index .serif { font: 400 calc(18px * var(--type-size))/1.25 var(--editorial); }
+.lex-main [data-folio='revise'] .lex-word-index .lang-badge { display: none; }
+.lex-main [data-folio='revise'] .lex-word-index button { padding-inline: 2px; }
+.lex-main .lex-bank-content #lex-saved-heading { font-size: calc(23px * var(--type-size)); }
+.lex-bank-content .lex-word-index { --sep-inset: 0; }
+.lex-main [data-folio='revise'] section[aria-labelledby] > div:first-child { padding-bottom: 0; border: 0; }
+.lex-main .lex-language-pills { min-height: 44px; background: var(--chassis-well); border: 1px solid var(--entry-rule); box-shadow: none; }
+
+/* Games, Insights and Settings retain the same reading rhythm. */
+.lex-main [data-folio='games'] .lex-games-filter {
+  justify-content: space-between;
+  padding: 0;
+  background: none;
+  border: none;
+  margin-bottom: 22px;
+}
+.lex-main [data-folio='games'] .lex-game-tile.surface,
+.lex-main [data-folio='revise'] [id^='lex-practice-'].surface {
+  color: var(--ink);
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-bottom: 1px solid var(--entry-rule);
+  border-radius: 0;
+  padding: 12px 0 18px;
+}
+.lex-main [data-folio='games'] .lex-game-tile.surface > div:first-child > span:last-child {
+  border: none; color: var(--signal-ink); background: none; padding: 0;
+}
+.lex-main [data-folio='games'] .lex-relay-standalone { border: none; box-shadow: none; padding: 0; background: transparent; }
+.lex-main [data-folio='games'] .lex-relay-toggle { background: none; border-radius: 0; border-width: 1px 0; box-shadow: none; }
+.lex-main [data-folio='insights'] .lex-today-console,
+.lex-main [data-folio='insights'] .lex-insight-stats > .surface,
+.lex-settings-body > .surface { border: 1px solid var(--entry-rule); background: var(--chassis); box-shadow: none; border-radius: 12px; }
+.lex-play-shell .lex-play-top { background: var(--chassis); color: var(--ink); border-color: var(--entry-rule); --play-caption: var(--entry-quiet); }
+.lex-play-shell .lex-play-top button.glass { border-color: var(--entry-rule); background: var(--chassis-well); color: var(--ink); }
+.lex-play-shell .lex-play-name { color: var(--ink); }
+.lex-play-shell .lex-play-top button:focus-visible { outline-color: var(--signal-ink); }
+.lex-main .lex-practice-filters select.well {
+  -webkit-appearance: none; appearance: none; font-size: 16px; height: 44px;
+  padding-inline: 12px 32px;
+  background: linear-gradient(45deg, transparent 50%, var(--entry-quiet) 50%) right 17px center / 5px 5px no-repeat,
+              linear-gradient(135deg, var(--entry-quiet) 50%, transparent 50%) right 12px center / 5px 5px no-repeat,
+              var(--chassis);
+}
+.lex-main .lex-word-index .g-badge { background: var(--chassis-well); border: 1px solid var(--entry-rule); box-shadow: none; color: var(--ink-2); }
+.lex-main .lex-word-index .headword :is(.art-m,.art-f) { color: var(--ink); opacity: 1; }
+.lex-main .lex-word-index button > div:nth-child(2) { padding-inline-start: 0; }
+.lex-main .lex-word-index .px-4 { padding-inline: 0; }
+.lex-main .lex-today-console .freeze-pill { background: none; border: 0; padding: 0; box-shadow: none; overflow: visible; height: auto; white-space: normal; }
+.lex-main .lex-today-console .freeze-pill > span:first-child { display: none; }
+.lex-main .lex-today-console .freeze-pill > span { white-space: normal; line-height: 1.4; }
+.lex-mobile-nav.glass button > .lex-dock-puck svg { color: var(--entry-quiet); }
+.lex-mobile-nav.glass button[aria-current='page'] > .lex-dock-puck svg { color: var(--ink); }
+.sheet[role='dialog'] .lex-sheet-title button.glass { color: var(--ink); background: var(--chassis-well); border: 1px solid var(--entry-rule); box-shadow: none; }
+.lex-main .lex-review-index .surface, .lex-play-shell .lex-practice-prompt.surface { background: var(--chassis-key); border: 1px solid var(--entry-rule); box-shadow: none; }
+.lex-play-shell .lex-practice-prompt :is(h2,h3), .lex-play-shell .lex-practice-prompt .serif { font-family: var(--editorial); }
+.lex-play-body .lex-letter-keyboard div.overflow-x-auto { justify-content: flex-start; justify-content: safe center; }
+.lex-play-body .lex-letter-keyboard button { min-width: 0; }
+.lex-play-body .lex-letter-keyboard button.keycap { flex: 1 0 25px; padding-inline: 1px; }
+@media (max-height: 740px) {
+  .lex-play-body .lex-wordle-play > div.py-4 { padding-block: 8px; }
+  .lex-play-body .lex-wordle-play .lex-letter-board { max-width: min(81vw, 37dvh); }
+  .lex-play-body .lex-wordle-play .lex-letter-keyboard button { height: 41px; }
 }

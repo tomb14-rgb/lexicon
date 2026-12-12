@@ -1,5 +1,3 @@
-/* Lexicon · Wayfinder. Cream route paper, cobalt enamel and cyan waypoint marks.
-   Controls keep their existing HTML, settings and behaviour. */
 html {
   --wf-warm:#f9f4e7;
   --wf-paper:#fffcf5;
@@ -15,7 +13,7 @@ html {
   --wf-focus:#1754e9;
   --wf-glow:0 6px 18px -8px #183da25c;
   --wf-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;
-  --wf-pattern:url("./lexicon-route-pattern.svg");
+  --wf-pattern:none;
   --ink:#151f38; --ink-2:#45536d; --ink-3:#525f78;
   --tile-miss:#66748f;
   --accent-2:#a0275e; --accent-2-soft:#a0275e1c;
@@ -139,35 +137,7 @@ body::after {
 .lex-lookup-shortcut{border-color:#c7d7fd;color:#304158}
 .lex-lookup-clear{background:#e8efff;color:#1745cc}
 .lex-lookup-field .lex-lookup-clear:focus-visible{outline-color:#1745cc;outline-offset:1px}
-.lex-today-hero.surface{
-  padding:clamp(18px,3.8vw,33px);border-radius:25px;background:var(--wf-paper);color:var(--ink);
-  box-shadow:var(--wf-glow);border-color:var(--grid-hairline);
-}
-.lex-today-hero.surface::before,.lex-today-hero.surface::after{display:none}
-.lex-today-hero #lex-today-word{
-  display:inline-flex;position:relative;align-items:center;padding:6px 11px;border:1px solid #9faeff;
-  border-radius:999px;color:#23288b;background:#e6eaff;letter-spacing:.08em;
-  transform:rotate(-2.5deg);box-shadow:0 2px 0 #7789d630;
-}
-.lex-today-hero #lex-today-word::before{content:"";width:7px;height:7px;border-radius:50%;background:#2356db;box-shadow:0 0 0 3px #2356db24}
-.lex-today-hero .lex-today-sense{margin:.22em 0 .11em}
-.lex-today-hero .lex-today-pair{gap:9px}
-.lex-today-hero .lex-today-language{
-  background:var(--wf-soft);border:1px solid var(--grid-hairline);border-radius:17px;padding:12px;
-}
-.lex-today-hero .lex-today-language+ .lex-today-language::before{display:none}
-.lex-today-hero .lex-today-language:nth-child(2){background:color-mix(in srgb,var(--wf-cyan) 11%,var(--wf-paper))}
-.lex-today-hero .lex-today-capture button{background:var(--wf-paper);border-color:var(--grid-hairline);border-radius:999px}
-.lex-today-hero .lex-today-save::before{display:none}
-.lex-today-hero .lex-today-audio{color:var(--wf-focus);background:var(--wf-ice)!important}
 .lex-today-console.surface{background:var(--wf-paper);border-radius:24px}
-.lex-bookmark-shelf{border-radius:22px;box-shadow:var(--wf-glow)}
-.lex-bookmark-head{border-radius:21px}
-.lex-bookmark-glyph{
-  color:#fff;background:var(--wf-sail);border-radius:50%;border:1px solid #8cafee;
-  box-shadow:inset 0 1px 0 #fff8,0 3px 6px #1a56d13a;
-}
-.lex-bookmark-grid li{border-radius:16px;background:var(--wf-paper)}
 .lex-relay-card,.lex-relay-game{border-radius:15px}
 .lex-relay-options button,.lex-relay-actions button{border-radius:13px}
 :is(#lex-practice-heading,#lex-saved-heading){font-family:var(--wf-display);font-weight:820;color:var(--ink);letter-spacing:-.04em}
@@ -196,69 +166,7 @@ button[id^="lex-practice-"].surface > :first-child{
 }
 .lex-insight-stats > .surface:nth-child(2n){--wf-ice:color-mix(in srgb,var(--wf-cyan) 25%,var(--wf-paper))}
 .lex-insight-stats > .surface svg{box-sizing:content-box;padding:5px;border-radius:50%;background:var(--wf-paper)}
-.lex-atlas{
-  --atlas-night:var(--wf-paper);--atlas-plum:var(--wf-soft);--atlas-ink:var(--ink);
-  --atlas-dim:var(--ink-2);--atlas-line:#667fab;--atlas-brass:var(--wf-focus);--atlas-clear:#2a7767;
-  --atlas-serif:var(--wf-display);
-  border-radius:25px;color:var(--ink);background:var(--wf-paper);box-shadow:var(--wf-glow);
-}
-[data-theme=dark] .lex-atlas{--atlas-line:#9cb7dc;--atlas-clear:#a8f4dc}
-.lex-atlas-head,.lex-atlas-next{
-  --atlas-ink:#fff;--atlas-dim:#e0ebff;--atlas-brass:var(--wf-cyan);--atlas-clear:#b4fae7;
-  position:relative;isolation:isolate;color:#fff;background:var(--wf-sail);
-}
-.lex-atlas-head::after,.lex-atlas-next::after{
-  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:var(--wf-pattern) right center/308px auto repeat;opacity:.62;
-  mask-image:linear-gradient(105deg,transparent 16%,black);
-}
-.lex-atlas-head .lex-atlas-brand strong{font-weight:830;letter-spacing:-.04em}
-.lex-atlas-tally strong{font-weight:830;letter-spacing:-.04em}
-.lex-atlas-compass,.lex-atlas-waypoint{
-  color:var(--wf-focus);background:var(--wf-ice);border-color:var(--grid-hairline);box-shadow:inset 0 1px 0 #fff9,var(--wf-glow);
-}
-.lex-atlas-head .lex-atlas-compass,.lex-atlas-next .lex-atlas-waypoint{
-  color:#fff;background:#2c6af7;border-color:#94c9ff;outline-color:#a6e4ffb3;box-shadow:inset 0 1px 0 #fff8,0 4px 10px #08287480;
-}
-.lex-atlas-next{border-color:#6f92f7;border-radius:20px;padding:clamp(12px,2vw,20px)}
-.lex-atlas-next h3{font-weight:800;letter-spacing:-.024em}
-.lex-atlas-next>button{
-  border-radius:999px;color:var(--wf-blue-deep);background:#fff;border-color:#b9dafc;
-  box-shadow:0 3px 0 #0b267b5e;
-}
-.lex-atlas-next>button.lex-atlas-back{border-color:#cfe8ff;color:#fff;box-shadow:none}
-.lex-atlas .lex-atlas-chart{
-  background:var(--wf-soft);border-color:var(--grid-hairline);border-radius:17px;overflow:hidden;
-}
-.lex-atlas-routes{gap:5px;padding:7px}
-.lex-atlas-routes button{border-radius:14px}
-.lex-atlas-routes button:hover{background:var(--wf-ice)}
-.lex-atlas-routes button[aria-pressed=true]{border-color:var(--wf-focus);background:var(--wf-ice)}
-.lex-atlas-routes button[aria-pressed=true] .lex-atlas-waypoint{
-  color:#fff;background:var(--wf-sail);border-color:#80aaf3;
-}
-.lex-atlas-routes button[data-complete=true] .lex-atlas-waypoint{box-shadow:inset 0 0 0 2px var(--atlas-clear)}
-.lex-atlas-route-detail{
-  border-top:1px solid var(--grid-hairline);background:var(--wf-pattern) right center/270px auto repeat,var(--wf-paper);
-}
-.lex-atlas-route-detail>span{
-  width:fit-content;padding:6px 10px;border:1px solid var(--grid-hairline);border-radius:13px;background:var(--wf-paper);
-}
-.lex-atlas-map li .lex-map-stop{
-  padding:3px 5px;border-radius:7px;background:var(--wf-paper);
-}
-.lex-atlas-map li[data-node=current] .lex-map-node{
-  background:var(--wf-blue);border-color:#8abcff;color:#fff;outline-color:var(--wf-focus);
-  box-shadow:0 0 0 5px #639df134;
-}
 .lex-map-state{background:var(--wf-paper);padding:2px 4px;border-radius:4px}
-.lex-atlas-clue{background:#102e91;border-radius:13px;font-family:var(--serif);font-weight:600}
-.lex-atlas-mission .lex-relay-options button{background:#1937a5;border-color:#a9c7ff}
-.lex-atlas-mission .lex-relay-options button[data-answer=correct]{background:#194b4f;color:#fff}
-.lex-atlas-mission .lex-relay-options button[data-answer=wrong]{background:#61265c;color:#fff}
-.lex-atlas .lex-atlas-next :is(button,h3):focus-visible{outline-color:#c7fcff}
-.lex-atlas-head:focus-visible{outline-color:#c7fcff!important;outline-offset:-4px!important}
-.lex-atlas .lex-atlas-clue-rail li[data-phase=current]{box-shadow:0 0 0 3px #73e5ff55}
 .connections-tile.key[aria-pressed=true],.connections-tile.key[aria-pressed=true]:hover,.connections-tile.key[aria-pressed=true]:active{
   border-color:var(--wf-focus);
 }
@@ -271,43 +179,19 @@ button[id^="lex-practice-"].surface > :first-child{
   .lex-mobile-nav button{font-size:10px}
   .lex-mobile-nav button>span.relative{width:32px;height:32px}
   .lex-today-lookup{border-radius:23px}
-  .lex-today-hero.surface{border-radius:22px}
-  .lex-atlas-route-detail{padding-inline:9px}
 }
 @media (prefers-reduced-motion:reduce){
-  .lex-game-tile,.lex-atlas *, .lex-mobile-nav *, .lex-header-nav *{animation:none!important;transition:none!important}
+  .lex-game-tile,.lex-mobile-nav *,.lex-header-nav *{animation:none!important;transition:none!important}
   .lex-game-tile:hover,.lex-game-tile:active{transform:none}
 }
 @media (prefers-contrast:more){
-  body::after,.lex-atlas-head::after,.lex-atlas-next::after,.lex-today-lookup::before,.lex-game-tile::after{display:none}
-  .lex-atlas-route-detail{background:var(--wf-paper)}
+  body::after,.lex-today-lookup::before,.lex-game-tile::after{display:none}
 }
 /* Replace the old newspaper rules with the same soft wayfinding language. */
 .lex-header-actions button.key{
   min-width:44px;min-height:44px;border-radius:50%;
   color:var(--wf-focus);background:var(--wf-paper);
 }
-.lex-today-layout .masthead{
-  display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 12px;
-  padding:0 2px 3px;border:0;
-}
-.lex-today-layout .masthead-row{grid-column:1/-1;border:0;padding:0 0 3px}
-.lex-today-layout .masthead-kicker{font-size:10px;letter-spacing:.13em}
-.lex-today-layout .masthead-streak{
-  font-size:12px;padding:3px 8px;border-radius:999px;background:var(--wf-ice);gap:4px;
-}
-.lex-today-layout .masthead-title{
-  margin:0;font:830 clamp(28px,4vw,47px)/.98 var(--wf-display);letter-spacing:-.06em;
-}
-.lex-today-layout .masthead-date{
-  margin:0;font-size:clamp(12px,1.65vw,15px);line-height:1.2;text-align:right;
-}
-[data-theme=dark] .lex-today-hero :is(.lex-today-definition,.lex-today-translation,.lex-today-ipa){color:var(--ink-2)}
-@media(max-width:365px){
-  .lex-today-layout .masthead-row{gap:4px}
-  .lex-today-layout .masthead-streak{font-size:11px}
-}
-/* Keep focused controls and Atlas headings clear of the sticky chrome. */
 html{scroll-padding-top:calc(max(9px,env(safe-area-inset-top)) + 68px)}
 @media(max-width:899px){
   html{scroll-padding-top:calc(max(9px,env(safe-area-inset-top)) + 61px);scroll-padding-bottom:calc(79px + env(safe-area-inset-bottom))}
@@ -315,7 +199,7 @@ html{scroll-padding-top:calc(max(9px,env(safe-area-inset-top)) + 68px)}
 
 /* Wayfinder v2: the playful language of the home screen continues into each task. */
 html{
-  --wf-sticker:url("./lexicon-sticker.svg");
+  --wf-sticker:none;
   --wf-puck:linear-gradient(160deg,#fff 28%,#ecf4ff 100%);
   --wf-puck-rim:#d5e0f0;
   --wf-puck-shadow:0 1px 0 #fff inset,0 3px 1px #98afd440,0 6px 12px -5px #2548a470;
@@ -403,9 +287,6 @@ html[data-theme=dark]{
 }
 .lx-dict-example{border-inline-start-color:#65a8ee}
 .lx-dict-card details summary{min-height:44px;padding-block:10px;color:var(--wf-focus);font-weight:650}
-@keyframes lex-sticker-tap {0%,100%{transform:none}40%{transform:scale(1.1) rotate(-5deg)}}
-
-/* Branded headers, session rhythm and answer stickers inside the playable views. */
 .lex-play-shell{
   background:var(--wf-pattern) right top/330px auto repeat,var(--wf-canvas);
   --play-caption:#d9ecff;
@@ -483,88 +364,6 @@ html[data-theme=dark]{
 .lex-practice-feedback p:first-of-type{display:inline;color:inherit;font-weight:750}
 .lex-feedback-mark{display:inline-grid;place-items:center;vertical-align:middle;border:1px solid currentColor;border-radius:50%;width:22px;height:22px;margin-right:6px;font-weight:900}
 
-/* Passport and elevated mission sheets: a separate blue layer above the map. */
-.lex-atlas-head{min-height:84px}
-.lex-atlas-route-detail{
-  min-height:162px;
-  background:var(--wf-pattern) right center/252px auto repeat,
-    linear-gradient(138deg,color-mix(in srgb,#9bdad7 20%,var(--wf-paper)),var(--wf-paper) 63%);
-}
-.lex-atlas-map-panel{width:100%;padding:4px 3px 1px}
-.lex-atlas .lex-atlas-map li[data-node=current] .lex-map-node{
-  background:radial-gradient(circle at 42% 23%,#548fff,#1644e5 62%,#2520bc);
-  box-shadow:0 0 0 5px #589afe44,0 5px 13px #143c8861,inset 0 1px 0 #fff8;
-}
-.lex-atlas-passport{
-  margin-top:10px;padding:12px;border:1px solid var(--grid-hairline);
-  border-radius:17px;background:var(--wf-paper);
-}
-.lex-passport-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
-.lex-passport-heading h3{font:830 clamp(1.13rem,2.1vw,1.42rem)/1.08 var(--wf-display);letter-spacing:-.03em}
-.lex-passport-heading strong{color:var(--wf-focus);font-size:12px;text-align:right}
-.lex-passport-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
-.lex-passport-grid li{
-  display:grid;place-items:center;align-content:center;gap:4px;text-align:center;padding:5px 2px;
-  border:1px dashed var(--grid-hairline);border-radius:11px;min-width:0;
-  color:var(--ink-2);background:var(--wf-soft);font:650 11px/1.2 var(--wf-display);
-  overflow-wrap:anywhere;
-}
-.lex-passport-grid li[data-next=true]{border-style:solid;border-color:var(--wf-focus);background:var(--wf-ice);color:var(--ink)}
-.lex-passport-stamp{
-  display:grid;place-items:center;border:1px solid var(--wf-puck-rim);width:29px;height:29px;
-  border-radius:50%;background:var(--wf-puck);font-variant-numeric:tabular-nums;
-}
-.lex-passport-grid li[data-next=true] .lex-passport-stamp{
-  background:var(--wf-sail);border-color:#84b6ff;color:#fff;box-shadow:0 3px 0 #183a9d2b;
-}
-.lex-passport-grid li[data-earned=true]{border-style:solid;border-color:#94ccb7;color:var(--ink)}
-.lex-passport-grid li[data-earned=true] .lex-passport-stamp{
-  background:#dcf7ed;color:#145944;border-color:#82c3ad;
-}
-.lex-atlas-notice:not(:empty){
-  margin-bottom:9px;border:1px solid #78c4a6;background:#dcf7ed;color:#145944;
-  border-radius:17px;padding:10px 12px;font-weight:720;
-}
-dialog.lex-mission-dialog{
-  --atlas-ink:#fff;
-  position:fixed;inset:0;width:min(560px,calc(100% - 24px));
-  min-width:0;max-width:none;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
-  margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;
-  border:1px solid #98c7ff;border-radius:27px;
-  background:#173fc3;color:#fff;box-shadow:0 10px 70px #080f468d;
-}
-dialog.lex-mission-dialog[open]{animation:lex-mission-land .25s cubic-bezier(.16,.76,.25,1.08) both}
-dialog.lex-mission-dialog::backdrop{
-  background:#101842ad;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
-}
-.lex-mission-dialog .lex-atlas-mission{
-  border:none;border-radius:inherit;margin:0;
-  padding:clamp(16px,4vw,27px);
-  background:radial-gradient(ellipse at 91% 4%,#0475e8,transparent 58%),var(--wf-sail);
-}
-.lex-mission-dialog .lex-atlas-briefing-top{padding-right:44px}
-.lex-mission-dialog .lex-atlas-briefing-top h3{font-size:clamp(1.25rem,4vw,1.85rem)}
-.lex-mission-dialog .lex-atlas-clue{border-inline:2px solid #82caff;padding:.8rem;margin-block:12px}
-.lex-mission-dialog .lex-relay-options{gap:7px}
-.lex-mission-dialog .lex-relay-options button{
-  min-height:48px;color:#152e66;background:#fcfcff;border:1px solid #cfe0ff;
-  border-radius:15px;box-shadow:0 3px 0 #0c27729c;overflow-wrap:anywhere;
-}
-.lex-mission-dialog .lex-relay-options button[data-answer=correct]{background:#d6faeb;color:#174e3c;border-color:#9cdbc4}
-.lex-mission-dialog .lex-relay-options button[data-answer=wrong]{background:#ffe5e8;color:#75233a;border-color:#ffb5c4}
-.lex-mission-dialog .lex-atlas-feedback[data-correct=true]{background:#d9f9ee;color:#164e3e;font-weight:680}
-.lex-mission-dialog .lex-atlas-feedback{background:#ffe8eb;color:#6b2636;border-radius:13px;font-weight:670}
-.lex-mission-dialog .lex-atlas-mission[data-result=pass] .lex-atlas-briefing-top h3{color:#c3ffe9}
-.lex-mission-dialog .lex-atlas-back{box-shadow:none}
-.lex-mission-close{
-  position:absolute;z-index:2;inset:12px 12px auto auto;
-  width:44px;height:44px;display:grid;place-items:center;border-radius:50%;
-  color:#112fa7;background:linear-gradient(145deg,#fff,#dfecff);
-  border:1px solid #98bdf5;box-shadow:0 3px 0 #0f227f77;
-}
-.lex-mission-close:focus-visible{outline:2px solid #bdffff;outline-offset:3px}
-@keyframes lex-mission-land{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
-
 /* Appearance and preference controls match the rest of the app, not an unstyled settings list. */
 .sheet[data-panel=settings]{
   background:var(--wf-paper);border-color:var(--wf-puck-rim);border-radius:28px;box-shadow:var(--wf-puck-shadow),0 25px 80px #0e1e6c6b;
@@ -574,10 +373,6 @@ dialog.lex-mission-dialog::backdrop{
   background:var(--wf-pattern) right 18%/180px no-repeat,var(--wf-sail);color:#fff;
 }
 .sheet[data-panel=settings] .lex-sheet-title>div{font:830 1.4rem/1.1 var(--wf-display);letter-spacing:-.04em}
-.lex-settings-body .lex-settings-ticket{
-  color:var(--wf-focus);font:780 14px/1.25 var(--wf-display);
-  padding:8px 12px;border:1px solid var(--grid-hairline);border-radius:999px;background:var(--wf-ice);
-}
 .lex-settings-body .surface{border-radius:17px}
 .lex-settings-body :is(.well,.lens,.key){border-radius:999px}
 .lex-settings-body button:focus-visible{outline:2px solid var(--wf-focus);outline-offset:2px}
@@ -585,22 +380,19 @@ dialog.lex-mission-dialog::backdrop{
   .lex-today-lookup .lex-lookup-heading::after{inset:-37% -9% -31% auto;width:min(38%,200px)}
   .lex-today-lookup .lex-lookup-title{font-size:min(calc(38px * var(--font-scale,1)),14.8cqi)}
   .lex-today-lookup .lex-lookup-editions{max-width:68%}
-  .lex-passport-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media (max-width:365px){
   .lex-today-lookup .lex-lookup-heading::after{opacity:.82}
   .lex-mobile-nav.glass{height:71px}
   .lex-mobile-nav.glass button>span.lex-dock-puck{width:36px;height:36px}
-  .lex-mission-dialog .lex-atlas-mission{padding:13px}
-  .lex-mission-dialog .lex-atlas-clue{font-size:1.07rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .lex-mobile-nav.glass button>span.lex-dock-puck,.lx-dict-save.key,.lex-practice-feedback,dialog.lex-mission-dialog[open]{
+  .lex-mobile-nav.glass button>span.lex-dock-puck,.lx-dict-save.key,.lex-practice-feedback{
     transition:none!important;animation:none!important;
   }
 }
 @media (prefers-reduced-transparency:reduce){
-  .lex-mobile-nav.glass,dialog.lex-mission-dialog::backdrop{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .lex-mobile-nav.glass{-webkit-backdrop-filter:none;backdrop-filter:none}
   .lex-mobile-nav.glass{background:var(--wf-paper)}
 }
 @media (prefers-contrast:more){
@@ -636,99 +428,17 @@ dialog.lex-mission-dialog::backdrop{
 .lex-section-arrive{animation:lex-section-in .16s ease-out both}
 @keyframes lex-section-in{from{opacity:.76}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.lex-section-arrive{animation:none}}
-
-/* Language Atlas: one route poster, one next move, everything else folded away. */
-.lex-header-nav{grid-template-columns:repeat(5,minmax(0,1fr));width:548px}
+.lex-header-nav{grid-template-columns:repeat(3,minmax(0,1fr));width:414px}
 .lex-mobile-nav.glass button{min-width:0}
-.lex-expedition{
-  max-width:650px;margin:0 auto;display:grid;gap:12px;
-}
-.lex-expedition :is(h1,h2,p,ol){margin:0}
-.lex-expedition-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 1px}
-.lex-expedition-heading h1{font:800 clamp(29px,6vw,46px)/.99 var(--wf-display);letter-spacing:-.055em}
-.lex-expedition-tally{background:var(--wf-paper);border:1px solid var(--grid-hairline);color:var(--wf-focus);border-radius:100px;padding:7px 10px;display:inline-flex;align-items:center;gap:5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.lex-expedition-poster{
-  --route-ink:#123b73;--route-paper:#1559ad;--route-land:#204b95;--route-sun:#a8f4e3;--route-stroke:#81cdea80;
-  position:relative;isolation:isolate;overflow:hidden;color:#fff;background:var(--route-paper);border-radius:26px;
-  min-height:clamp(170px,33vw,220px);padding:17px 18px 12px;display:grid;align-content:space-between;gap:33px;
-  box-shadow:inset 0 1px 0 #ffffff66,0 11px 25px -18px var(--route-ink);
-}
-.lex-expedition-poster[data-route=ochre]{--route-ink:#173f55;--route-paper:#146177;--route-land:#175971;--route-sun:#fbe2a0;--route-stroke:#abe5d86b}
-.lex-expedition-poster[data-route=coral]{--route-ink:#5f2e4d;--route-paper:#9d3f61;--route-land:#782d59;--route-sun:#ffdc94;--route-stroke:#ffcdb17d}
-.lex-expedition-poster[data-route=violet]{--route-ink:#322567;--route-paper:#504091;--route-land:#383178;--route-sun:#ffd0dd;--route-stroke:#e2d5ff78}
-.lex-expedition-topo{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.lex-expedition-poster-copy small,.lex-expedition-next small{
-  display:block;font-size:10px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;
-}
-.lex-expedition-poster h2{max-width:76%;font:800 clamp(25px,6.6vw,44px)/1 var(--wf-display);letter-spacing:-.042em;margin:.2rem 0 0;text-wrap:balance}
-.lex-expedition-poster-copy small{color:#fff}
-.lex-expedition-stops{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0}
-.lex-expedition-stops::before{content:'';position:absolute;top:15px;left:16.67%;right:16.67%;border-top:1px dashed #fff8}
-.lex-expedition-stops li{position:relative;display:grid;justify-items:center;gap:3px;text-align:center;min-width:0}
-.lex-expedition-stops li>span:first-child{width:31px;height:31px;border-radius:50%;background:var(--route-ink);color:#fff;border:1px solid #fff9;display:grid;place-items:center;font-size:12px;font-weight:750}
-.lex-expedition-stops li[data-phase=current]>span:first-child{background:var(--route-sun);color:var(--route-ink);border-color:#fff;box-shadow:0 0 0 3px #ffffff38}
-.lex-expedition-stops li[data-phase=sealed]>span:first-child{background:white;color:var(--route-ink)}
-.lex-expedition-stops li strong{font-size:11px;letter-spacing:.01em;line-height:1.5;text-wrap:balance;text-shadow:0 1px 4px #2228}
-.lex-expedition-selector,.lex-expedition-training{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.lex-expedition-selector button,.lex-expedition-training button,.lex-relay-toggle{
+.lex-relay-toggle{
   min-width:0;padding:7px 4px;border:1px solid var(--grid-hairline);border-radius:15px;background:var(--wf-paper);color:var(--ink);
   box-shadow:var(--card-shadow);font-weight:750;transition:background .16s ease, transform .16s ease;
 }
-.lex-expedition-selector button{display:grid;justify-items:center;gap:1px;font-size:11px;min-height:51px;line-height:1.1}
-.lex-expedition-selector button svg{color:var(--wf-focus)}
-.lex-expedition-selector button[aria-pressed=true]{background:var(--wf-sail);border-color:transparent;color:#fff;box-shadow:inset 0 1px 0 #fff6,var(--wf-glow)}
-.lex-expedition-selector button[aria-pressed=true] svg{color:var(--wf-cyan)}
-.lex-expedition-selector button[data-complete=true] span::after{content:' ✓'}
-.lex-expedition :is(button,summary):active{transform:translateY(1px)}
-.lex-expedition-next,.lex-relay-standalone{padding:12px;border:1px solid var(--grid-hairline);background:var(--wf-paper);border-radius:20px;box-shadow:var(--card-shadow)}
-.lex-expedition-next-row{display:flex;align-items:center;gap:10px;padding-bottom:2px}
-.lex-expedition-next-row>div{min-width:0}
-.lex-expedition-next small{color:var(--ink-2)}
-.lex-expedition-next h2{color:var(--ink);font:800 clamp(20px,4vw,27px)/1.12 var(--wf-display);letter-spacing:-.03em;hyphens:auto}
-.lex-expedition-mission-mark{height:44px;width:44px;flex:0 0 44px;border-radius:15px;background:var(--wf-ice);color:var(--wf-focus);display:grid;place-items:center}
-.lex-expedition-time,.lex-expedition-announcement{display:block;color:var(--ink-2);font-size:12px;padding:6px 0 0 54px}
-.lex-expedition-announcement:empty{display:none}
-.lex-expedition-play{
-  margin-top:9px;min-height:45px;width:100%;border-radius:13px;font-size:14px;font-weight:800;color:#fff;background:var(--wf-sail);
-  box-shadow:inset 0 1px 0 #fff5,var(--wf-glow);display:flex;justify-content:center;align-items:center;gap:8px;
-}
-.lex-expedition-play span{color:var(--wf-cyan);font-size:19px}
-.lex-expedition-training{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
-.lex-expedition-training button{
-  display:grid;grid-template-columns:19px minmax(0,1fr);align-items:center;gap:2px 6px;padding:8px 7px;text-align:left;background:var(--wf-soft);
-  font-size:11px;line-height:1.18
-}
-.lex-expedition-training button svg{color:var(--wf-focus);grid-row:span 2}
-.lex-expedition-training button span{font-variant-numeric:tabular-nums;color:var(--ink-2)}
-.lex-expedition-training button[data-covered=true] span{color:var(--wf-focus)}
-.lex-expedition-training progress{grid-column:1/-1;width:100%;height:5px;margin-top:3px;accent-color:var(--wf-focus)}
-.lex-expedition-passport.lex-atlas-passport{margin:0;padding:0 11px;background:transparent;border:0;border-bottom:1px solid var(--grid-hairline);border-radius:0;box-shadow:none}
-.lex-expedition-passport summary{display:flex;align-items:center;gap:7px;min-height:44px;color:var(--ink);cursor:pointer;list-style:none}
-.lex-expedition-passport summary::-webkit-details-marker{display:none}
-.lex-expedition-passport summary strong{font-size:13px}
-.lex-expedition-passport summary span{margin-inline-start:auto;color:var(--ink-2);font-size:12px}
-.lex-expedition-passport summary::after{content:'+';color:var(--wf-focus);font-size:18px;font-weight:800}
-.lex-expedition-passport[open] summary::after{content:'−'}
-.lex-expedition-passport p{max-width:44ch;color:var(--ink-2);font-size:12px;margin:8px 0 12px}
+.lex-relay-standalone{padding:12px;border:1px solid var(--grid-hairline);background:var(--wf-paper);border-radius:20px;box-shadow:var(--card-shadow)}
 .lex-relay-toggle{width:100%;min-height:43px;display:flex;align-items:center;gap:8px;box-shadow:none;border:0;text-align:left;padding:4px}
 .lex-relay-toggle svg,.lex-relay-toggle span{color:var(--wf-focus)}
 .lex-relay-toggle small{margin-left:auto;color:var(--ink-2)}
 .lex-relay-standalone>p{margin:5px;color:var(--ink-2);font-size:13px}
-@media(min-width:650px){
-  .lex-expedition{gap:15px}
-  .lex-expedition-poster{padding:22px 24px 16px}
-  .lex-expedition-selector button{font-size:12px;min-height:57px}
-  .lex-expedition-stops li strong{font-size:13px}
-  .lex-expedition-next{padding:16px}
-  .lex-expedition-training button{padding:10px;font-size:13px}
-}
 @media(prefers-reduced-motion:reduce){
-  .lex-expedition *, .lex-relay-standalone *{transition:none!important;animation:none!important}
+  .lex-relay-standalone *{transition:none!important;animation:none!important}
 }
-.lex-expedition-topo{animation:lex-atlas-route-in .28s ease both}
-.lex-expedition-training button{min-height:44px}
-@keyframes lex-atlas-route-in{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-.lex-expedition-training progress{appearance:none;-webkit-appearance:none;border:0;border-radius:20px;overflow:hidden;background:var(--grid-hairline)}
-.lex-expedition-training progress::-webkit-progress-bar{background:var(--grid-hairline)}
-.lex-expedition-training progress::-webkit-progress-value{background:var(--wf-sail);border-radius:20px}
-.lex-expedition-training progress::-moz-progress-bar{background:var(--wf-focus);border-radius:20px}
