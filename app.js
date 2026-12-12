@@ -1,3 +1,4 @@
+import { TranslateScreen } from './lexicon-translate.mjs';
 import { mergeLegacyRecords, RELAY_UNLOCK, RELAY_XP, LANGS, languageName, bookmarkStatus, practiceCredit, mergePracticeIds, mergeRelay, relayQuestions } from './lexicon-progress.mjs';
 var e = Object.create,
   t = Object.defineProperty,
@@ -37111,6 +37112,7 @@ function __(e, t, n, r = 10) {
   return [...o, ...s].slice(0, r);
 }
 var v_ = {
+  translate: `M2 5h12m-6-3v3m4 0c-.5 5.2-4.1 9.5-9 12m2-9c.9 2.8 3.2 5.1 6 6.5M12 21l5-12 5 12m-8.3-4H20`,
   book: `M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5m0-15v15m0 0A1.5 1.5 0 0 0 6.5 21H19v-3`,
   cards: `M7 7V5.5A1.5 1.5 0 0 1 8.5 4h10A1.5 1.5 0 0 1 20 5.5v10a1.5 1.5 0 0 1-1.5 1.5H17M5.5 7h10A1.5 1.5 0 0 1 17 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 4 18.5v-10A1.5 1.5 0 0 1 5.5 7Z`,
   grid: `M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z`,
@@ -40107,6 +40109,7 @@ async function g0(e, t) {
 }
 var _0 = [
     { id: `today`, label: `Dictionary`, icon: `search` },
+    { id: `translate`, label: `Translate`, icon: `translate` },
     { id: `revise`, label: `Word Bank`, icon: `cards` },
     { id: `games`, label: `Games`, icon: `grid` },
   ],
@@ -52199,7 +52202,10 @@ function L4() {
         ]}),
         (0,F.jsx)(j0,{})
       ]}),
-      (0,F.jsx)('div',{id:'lexicon-lookup-results',hidden:!query,children:query?(0,F.jsx)(zv,{query}):null}),
+      (0,F.jsx)('div',{id:'lexicon-lookup-results',hidden:!query,children:query?(
+        globalThis.LexiconDictionary ? F.jsx(zv,{query}) :
+        F.jsx('p',{role:'status',className:'lx-dict-muted',children:'Dictionary could not load. Reopen Lexicon online.'})
+      ):null}),
       !raw.trim()&&!query&&(0,F.jsxs)('div',{className:'lex-today-modules',children:[
         (0,F.jsx)(O4,{pair,cards}),
       ]})
@@ -65834,7 +65840,7 @@ function V7() {
     u = (0, F.jsxs)(`div`, {
       className:'lex-section-arrive', 'data-folio':t,
       children: [
-            t !== `today` &&
+            t !== `today` && t !== `translate` &&
               (0, F.jsxs)(`div`, {
                 className: `lex-page-title mb-5 px-1`,
                 children: [
@@ -65847,6 +65853,7 @@ function V7() {
                 ],
               }),
             t === `today` && (0, F.jsx)(L4, {}),
+            t === 'translate' && F.jsx(TranslateScreen,{react:y,render:F}),
             t === `revise` && (0, F.jsx)(z4, {}),
             t === `games` && (0, F.jsx)(w4, {}),
             t === `insights` && (0, F.jsx)(T7, {}),
@@ -65855,32 +65862,13 @@ function V7() {
   return (0, F.jsxs)(`div`, {
     className: `min-h-dvh`,
     children: [
-      e
-        ? (0, F.jsxs)(F.Fragment, {
-            children: [
-              (0, F.jsx)(M0, { tab: t, go: l }),
-              (0, F.jsx)(`main`, {
-                className: 'lex-main-desktop lex-main',
-                children: (0, F.jsx)(`div`, {
-                  className: `mx-auto max-w-[1100px]`,
-                  children: u,
-                }),
-              }),
-            ],
-          })
-        : (0, F.jsxs)(F.Fragment, {
-            children: [
-              (0, F.jsx)(M0, { tab: t, go: l, compact: true }),
-              (0, F.jsx)(`main`, {
-                className: `lex-main px-4 pt-1`,
-                style: {
-                  paddingBottom: `calc(env(safe-area-inset-bottom) + 104px)`,
-                },
-                children: u,
-              }),
-              (0, F.jsx)(N0, { tab: t, go: l }),
-            ],
-          }),
+      F.jsx(M0,{tab:t,go:l,compact:!e}),
+      F.jsx('main',{
+        className:e?'lex-main-desktop lex-main':'lex-main px-4 pt-1',
+        style:e?undefined:{paddingBottom:'calc(env(safe-area-inset-bottom) + 104px)'},
+        children:F.jsx('div',{className:'mx-auto max-w-[1100px]',children:u})
+      }),
+      !e&&F.jsx(N0,{tab:t,go:l}),
       (0, F.jsxs)(Uu, {
         children: [
           r?.kind === `collection` &&

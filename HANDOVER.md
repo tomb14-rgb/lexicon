@@ -1,15 +1,23 @@
-# Lexicon v38 · Modern Dictionary
+# Lexicon v39 · Bindery & Translate
 
 This is the static GitHub Pages app. The runtime file `reader.min.js` is checked in. Edit `app.js` and rebuild it with `node build.cjs` (esbuild 0.28.2; CLI alternative in that script). Bump the shell version in `sw.js` when shipping changes. Serve this folder over HTTP locally, e.g. `python3 -m http.server 8765`. The PWA requires an initial online install before offline use.
 
-- Dictionary, Word Bank and Games are the main sections. Insights (including daily progress) and Settings live in the header. Legacy Library links resolve to Word Bank.
+- Dictionary, Translate, Word Bank and Games are the main sections. Insights (including daily progress) and Settings live in the header. Legacy Library links resolve to Word Bank.
 - Existing cards stay in IndexedDB. Its v3 migration conservatively consolidates matching senses or identical legacy glosses, preserving the more advanced review schedule, review references and other records’ annotations. Source records are retained as soft-deleted snapshots. Dictionary cache storage is separate.
 - Dictionary lookup primarily uses the bundled, indexed Princeton/OMW corpus, with reviewed common entries and optional Wiktionary fallback. See [coverage, attribution and rebuild details](dictionary/SOURCES.md).
 - Dictionary starts with search and the bilingual daily word. Weekly review and category practice are in Word Bank. Games contains the puzzles, workouts and Word Relay. Retired campaign records survive backup and sync; there are no campaign controls or routes. Connections selections are marked and survive reload.
 - Category-scoped practice uses saved vocabulary. Cloze needs no IPA, audio or network. Extra practice logs its answers without resetting scheduled reviews. Pronunciation depends on device voices.
 - Regression checks covered Chromium desktop/touch emulation, saved-record upgrade, concurrent capture, offline reload and core lookup, provider failure/cache, both Connections modes, and four practice modes (speech mocked). Physical iPhone/desktop Safari and device audio were not tested.
 
-Static checks: `node --check app.js && node --check reader.min.js && node --check sw.js && node dictionary.test.cjs && node lexicon-progress.test.mjs`.
+## v39 · Bindery & Translate
+
+- `lexicon-material.css` styles the book, ruled translation pad, practice cards, puzzles, settings and ledger in both colour schemes. The PWA supports portrait and landscape, retaining the current screen on rotation. The iPad uses spreads for bilingual entries, translation results and the saved-word index.
+- `lexicon-translate.mjs` asks the browser for local [Translator](https://developer.chrome.com/docs/ai/translator-api) support. Otherwise a user click starts an isolated worker for one direction. No language models or ML runtime are in the initial load or service worker installation. Retain the opt-in notice before a fallback download: packs are **114–131 MB each direction**, plus up to **23 MB** of runtime files. Browser storage may evict them. Each passage is limited to 500 characters, with shorter limits for unusually complex text in the model path.
+- Attribution: [Transformers.js](https://github.com/huggingface/transformers.js) v3.8.1 via jsDelivr; [ONNX Runtime](https://github.com/microsoft/onnxruntime) Web/WASM; Helsinki-NLP OPUS-MT, Xenova quantised Apache-2.0 conversions [en-fr](https://huggingface.co/Xenova/opus-mt-en-fr), [fr-en](https://huggingface.co/Xenova/opus-mt-fr-en), [es-en](https://huggingface.co/Xenova/opus-mt-es-en), [en-es](https://huggingface.co/Xenova/opus-mt-en-es), [fr-es](https://huggingface.co/Xenova/opus-mt-fr-es), [es-fr](https://huggingface.co/Xenova/opus-mt-es-fr). Revisions are pinned in `packs`; rerun conversion tests and remeasure downloads before updating. The runtime starts after consent, receives the text only once the model has loaded and disables fetch during inference.
+- Mac-only Open in Glossa is a separate, user-triggered `glossa://translate` handoff with confirmation in Glossa. No Glossa history import, automatic sync or result handback. Translate does not save passages to the dictionary, Word Bank, accounts or history.
+- Tested: six real translation directions with synthetic phrases using WebKit, plus simulated browser-native success/failure, copying, swapping and opt-in handling; cancel on Chromium and WebKit. Main navigation, feedback, narrow XL, rotation and offline dictionary tested on WebKit at 320, 390, 834 and 1194px. These are emulated viewports, not physical iOS devices.
+
+Static checks: `node --check app.js && node --check reader.min.js && node --check sw.js && node --check lexicon-translate-worker.mjs && node dictionary.test.cjs && node lexicon-progress.test.mjs && node lexicon-translate.test.mjs`.
 
 ## v20 interface refinement
 
