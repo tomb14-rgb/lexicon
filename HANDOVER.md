@@ -1,4 +1,4 @@
-# Lexicon v39 · Bindery & Translate
+# Lexicon v40 · Dictionary search and language inks
 
 This is the static GitHub Pages app. The runtime file `reader.min.js` is checked in. Edit `app.js` and rebuild it with `node build.cjs` (esbuild 0.28.2; CLI alternative in that script). Bump the shell version in `sw.js` when shipping changes. Serve this folder over HTTP locally, e.g. `python3 -m http.server 8765`. The PWA requires an initial online install before offline use.
 
@@ -8,6 +8,12 @@ This is the static GitHub Pages app. The runtime file `reader.min.js` is checked
 - Dictionary starts with search and the bilingual daily word. Weekly review and category practice are in Word Bank. Games contains the puzzles, workouts and Word Relay. Retired campaign records survive backup and sync; there are no campaign controls or routes. Connections selections are marked and survive reload.
 - Category-scoped practice uses saved vocabulary. Cloze needs no IPA, audio or network. Extra practice logs its answers without resetting scheduled reviews. Pronunciation depends on device voices.
 - Regression checks covered Chromium desktop/touch emulation, saved-record upgrade, concurrent capture, offline reload and core lookup, provider failure/cache, both Connections modes, and four practice modes (speech mocked). Physical iPhone/desktop Safari and device audio were not tested.
+
+## v40 · Dictionary search and language inks
+
+- Direct learner senses, complete ordered phrases, the local corpus and saved references remain distinct from inflected matches and spelling suggestions. A result says “Base form”, “Possible base form” (a suffix proposal, still checked for a real entry) or “Spelling” where applicable. Suggestions require an explicit tap. A missing entry can be opened in Translate without copying or starting a download.
+- [French and Spanish form annotations, licences and rebuild instructions](dictionary/SOURCES.md#inflections). The separate 137 kB index is in the offline shell. Exact reviewed entries do not wait for a shard or a provider. The online fallback uses only Wiktionary for definition and title requests, not a translation engine; spelling and coverage remain incomplete.
+- English, French and Spanish share visible labels with ink blue, violet and teal accents. The full language names or codes remain visible independently of colour. Main buttons retain the coral accent; word types use neutral paper labels.
 
 ## v39 · Bindery & Translate
 

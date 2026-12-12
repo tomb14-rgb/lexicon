@@ -40149,6 +40149,7 @@ function S0({ className: e, label = 'Practice language' }) {
         {
           type: `button`,
           role: `radio`,
+          "data-language":e,
           "aria-checked": t === e,
           title: e === `fr` ? `French` : `Spanish`,
           onClick: () => a(e),
@@ -43442,7 +43443,7 @@ function DictionaryWordCard({sense,locale,savedWords}) {
  const saved=Boolean(persisted||receipt);
  (0,y.useEffect)(()=>{if(persisted&&receipt)setReceipt(null);},[persisted,receipt]);
  if(!entry) return (0,F.jsxs)("section",{className:"surface lx-dict-card","data-language":locale,children:[
-  (0,F.jsx)("h3",{className:"lx-dict-language",children:name}),
+  (0,F.jsx)("h3",{className:"lx-dict-language","data-language":locale,children:name}),
   (0,F.jsx)("p",{className:"lx-dict-muted",children:"No verified equivalent for this sense."})
  ]});
  const save=async()=>{
@@ -43470,9 +43471,9 @@ function DictionaryWordCard({sense,locale,savedWords}) {
  };
  const article=entry.article?(entry.article.endsWith("’")||entry.article.endsWith("'")?entry.article:entry.article+" "):"";
  const action=saved?`In Word Bank: ${name} ${entry.word}`:busy?`Saving: ${name} ${entry.word}`:`Add to Word Bank: ${name} ${entry.word}`;
- return (0,F.jsxs)("section",{className:"surface lx-dict-card",children:[
+ return (0,F.jsxs)("section",{className:"surface lx-dict-card","data-language":locale,children:[
   (0,F.jsxs)("div",{className:"lx-dict-card-top",children:[
-   (0,F.jsx)("h3",{className:"lx-dict-language",children:name}),
+   (0,F.jsx)("h3",{className:"lx-dict-language","data-language":locale,children:name}),
    (0,F.jsx)("button",{type:"button",className:"key lx-dict-save","aria-label":action,title:action,"aria-disabled":saved||busy,
     "data-state":saved?"saved":busy?"saving":failed?"error":"idle",onClick:save,
     children:saved?(0,F.jsxs)("svg",{"aria-hidden":true,width:26,height:26,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.9,strokeLinecap:"round",strokeLinejoin:"round",children:[
@@ -43485,7 +43486,7 @@ function DictionaryWordCard({sense,locale,savedWords}) {
    (0,F.jsx)("button",{type:"button",className:"key lx-dict-audio","aria-label":`Hear ${entry.word} in ${name}`,onClick:speak,
     children:(0,F.jsx)(K,{name:"speaker",size:18})})
   ]}),
-  (0,F.jsx)("p",{className:"lx-dict-muted",children:[sense.pos,entry.gender&&({m:"masculine",f:"feminine",mf:"masculine or feminine"}[entry.gender]),entry.register,entry.region].filter(Boolean).join(" · ")}),
+  (0,F.jsx)("p",{className:"lx-dict-muted lx-dict-note",children:[F.jsx("span",{className:"lx-dict-pos",children:sense.pos}),entry.gender&&({m:"masculine",f:"feminine",mf:"masculine or feminine"}[entry.gender]),entry.register,entry.region].filter(Boolean).map((text,index)=>F.jsx("span",{children:text},index))}),
   entry.ipa&&(0,F.jsx)("p",{className:"lx-dict-muted",children:entry.ipa}),
   entry.synonyms?.length>0&&(0,F.jsxs)("p",{className:"lx-dict-muted",children:["Other equivalents: ",(0,F.jsx)("span",{lang:locale,children:entry.synonyms.join(", ")})]}),
   entry.examples?.length>0&&(0,F.jsx)("div",{className:"lx-dict-example",children:entry.examples.map((e,i)=>(0,F.jsxs)("div",{children:[
@@ -43523,12 +43524,13 @@ function LexiconReferenceExact(query){
    if(!score)continue;
    seen.add(entry.id);
    results.push({id:"local-"+entry.id,en:entry.en,definition:entry.definition||"",pos:entry.pos||"word",
-    [entry.lang]:entry,source:"Lexicon reference",langs:[entry.lang],score});
+    [entry.lang]:entry,source:"Lexicon reference",langs:[entry.lang],score,...(score===80?{match:{type:"accent",word:entry.word,lang:entry.lang}}:{})});
    if(results.length>=8)break;
   }
  }
  for(const v of bv(query).filter(item=>item.score>=9).slice(0,4)){
-  const e=v.x;
+  const e=v.x, alternatives=[e.en,...(e.also||[]),...e.fr,...e.es].map(w=>d.cleanQuery(hv(w)));
+  if(!alternatives.includes(q)&&!alternatives.includes(str))continue;
   results.unshift({id:"expression-"+e.id,en:e.en,definition:e.note||"",pos:e.kind==="idiom"?"idiom":"expression",
    fr:xv(e,"fr"),es:xv(e,"es"),source:"Lexicon reference",langs:[v.lang],score:100});
  }
@@ -43631,14 +43633,15 @@ function DictionaryMeaningChoices({choices,sense,onChange}) {
  })});
 }
 
-function zv({query}){
+function zv({query,onTranslate}){
  const d=LexiconDictionary, pref=L(s=>s.gameLang)==="es"?"es":"fr", setQuery=R(s=>s.setQuery), savedWords=Vh();
  const [chosen,setChosen]=(0,y.useState)(null), [attempt,setAttempt]=(0,y.useState)(0);
  const [state,setState]=(0,y.useState)({key:"",phase:"loading",matches:[],suggestions:[]});
- const key=d.normal(query);
+ const key=d.cleanQuery(query);
  (0,y.useEffect)(()=>setChosen(null),[key]);
  (0,y.useEffect)(()=>{
   let live=true,timer;
+  const controller=new AbortController();
   if(!key)return;
   const show=(phase,matches,suggestions)=>{if(live)setState({key,phase,matches,suggestions});};
   (async()=>{
@@ -43646,50 +43649,68 @@ function zv({query}){
    if(!live)return;
    const same=(source,ref)=>source.pos===ref.pos&&d.normal(source.en)===d.normal(ref.en)&&["fr","es"].every(l=>!ref[l]||d.normal(fm(ref[l].word).word)===d.normal(source[l]?.word));
    const ref=LexiconReferenceExact(key).filter(x=>!localHits.matches.some(y=>same(y,x))).slice(0,5);
-   const local=[...ref.filter(x=>x.id.startsWith("expression-")),...localHits.matches,...ref.filter(x=>!x.id.startsWith("expression-"))];
+   // A full, ordered expression outranks a partial result. Do not rank
+   // token overlap, suffix proposals or an old provider cache as exact.
+   const exactExpressions=ref.filter(x=>x.id.startsWith('expression-')&&x.score===100);
+   const main=localHits.matches, articles=ref.filter(x=>!exactExpressions.includes(x));
+   const local=main[0]?.source==='reviewed'&&main[0].score>=97 ? [...main,...ref] :
+     [...exactExpressions,...main,...articles];
    const used=new Set(local.map(r=>r.id)),matches=[...local,...cache.filter(r=>!used.has(r.id))],suggestions=localHits.suggestions;
    if(matches.length){
     show("results",matches,suggestions);
-    if(cache.length||(matches[0].fr&&matches[0].es)||!navigator.onLine)return;
+    if(cache.length||(matches[0].fr&&matches[0].es)||!navigator.onLine||!d.canLookup(key))return;
    } else {
     if(!navigator.onLine){show("offline",[],suggestions);return;}
+    if(!d.canLookup(key)){show("no-match",[],suggestions);return;}
     show("loading",[],suggestions);
    }
-   await new Promise(ok=>{timer=setTimeout(ok,240);});
+   await new Promise(ok=>{timer=setTimeout(ok,450);});
    if(!live)return;
    try{
-    const records=await d.online(query);
+    const records=await d.online(key);
+    if(!live)return;
+    if(!records.length&&!matches.length&&!suggestions.length){
+      const nearby=await d.nearby(key,controller.signal);
+      show(localHits.available?"no-match":"error",[],nearby);return;
+    }
     if(matches.length){if(records.length)show("results",[...matches,...records.filter(r=>!used.has(r.id))],suggestions);}
     else show(records.length?"results":localHits.available?"no-match":"error",records,suggestions);
    }catch{if(!matches.length)show(navigator.onLine?"error":"offline",[],suggestions);}
   })().catch(()=>show("error",[],[]));
   const retry=()=>setAttempt(x=>x+1);window.addEventListener("online",retry);
   const recent=setTimeout(()=>Dv(query),1500);
-  return ()=>{live=false;clearTimeout(timer);clearTimeout(recent);window.removeEventListener("online",retry);};
+  return ()=>{live=false;controller.abort();clearTimeout(timer);clearTimeout(recent);window.removeEventListener("online",retry);};
  },[key,pref,attempt]);
- if(!key)return null;
+ if(!key)return F.jsx("p",{role:"status",children:"Enter a word or phrase."});
  const view=state.key===key?state:{phase:"loading",matches:[],suggestions:[]};
  const {sense,choices}=lexiconMeaningChoices(key,view.matches,chosen);
  return (0,F.jsxs)("section",{className:"lx-dict-results","aria-label":"Dictionary results",children:[
   !sense&&(0,F.jsx)("p",{role:"status",className:"lx-dict-muted",children:{
-   loading:"Looking up the word…",offline:"No offline result for this word",error:"The dictionary couldn’t complete the lookup.","no-match":"No dictionary match"
+   loading:"Looking up the word…",offline:"No offline entry",error:"Online dictionary unavailable.","no-match":"No exact match"
   }[view.phase]}),
   view.phase==="error"&&(0,F.jsx)("button",{type:"button",className:"key lx-dict-add",onClick:()=>setAttempt(x=>x+1),children:"Try again"}),
   sense&&(0,F.jsxs)(F.Fragment,{children:[
+   sense.match&&F.jsxs('p',{className:'lx-dict-match',role:'status','data-match':sense.match.type,children:[
+    sense.match.type==='accent'?'Spelling: ':sense.match.type==='possible'?'Possible base form: ':'Base form: ',
+    F.jsx('strong',{lang:sense.match.lang,children:sense.match.word}),
+    sense.match.lang&&F.jsx('span',{'data-language':sense.match.lang,className:'lx-lang-code',children:sense.match.lang.toUpperCase()}),
+    sense.match.source==='UD'&&F.jsx('a',{href:'./dictionary/SOURCES.md#inflections',target:'_blank',rel:'noreferrer',children:'Universal Dependencies'})
+   ]}),
    (0,F.jsxs)("div",{className:"lx-dict-meaning",children:[
-    (0,F.jsx)("p",{className:"lx-dict-language",children:"English"}),
+    (0,F.jsx)("p",{className:"lx-dict-language","data-language":"en",children:"English"}),
     (0,F.jsx)("h2",{className:"serif",children:sense.en}),
     sense.definition&&(0,F.jsx)("p",{children:sense.definition}),
-    (0,F.jsx)("p",{className:"lx-dict-muted",children:sense.pos}),
+    (0,F.jsx)("p",{className:"lx-dict-pos",children:sense.pos}),
     !["reviewed","Lexicon reference"].includes(sense.source)&&(0,F.jsx)("a",{className:"lx-dict-source",href:sense.source==="Wiktionary"?d.sourceURL(sense.pageTitle):"./dictionary/SOURCES.md",target:"_blank",rel:"noreferrer",children:sense.source==="Wiktionary"?"Wiktionary · CC BY-SA":sense.source})
    ]}),
    choices.length>1&&(0,F.jsx)(DictionaryMeaningChoices,{choices,sense,onChange:setChosen}),
    (0,F.jsx)("div",{className:"lx-dict-cards",children:(pref==="es"?["es","fr"]:["fr","es"]).map(locale=>(0,F.jsx)(DictionaryWordCard,{sense,locale,savedWords},sense.id+":"+locale))})
   ]}),
   view.suggestions.length>0&&(!sense||sense.score<93)&&(0,F.jsxs)("div",{className:"lx-dict-suggestions",children:[
-   (0,F.jsx)("p",{className:"lx-dict-language",children:"Suggested spellings"}),
+   (0,F.jsx)("p",{className:"lx-dict-language",children:"Did you mean…"}),
    ...view.suggestions.map(word=>(0,F.jsx)("button",{type:"button",className:"key lx-dict-add",onClick:()=>setQuery(word),children:word},word))
-  ]})
+  ]}),
+  !sense&&view.phase!=='loading'&&query.length<=500&&F.jsx('button',{type:'button',className:'lx-use-translate',onClick:()=>onTranslate(query,pref),children:'Open in Translate →'})
  ]});
 }
 
@@ -52038,7 +52059,7 @@ function O4({pair,cards}) {
  const jsx=F.jsx, jsxs=F.jsxs;
  return jsxs('section',{className:'entry-day','aria-labelledby':'lex-today-word',children:[
   jsxs('header',{children:[
-    jsx('h2',{id:'lex-today-word',children:'Word of the day'}),
+    jsxs('h2',{id:'lex-today-word',children:[jsx('span',{'data-language':'en',className:'lx-lang-code',children:'EN'}),'Word of the day']}),
     jsx('time',{children:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long'})})
   ]}),
   jsx('p',{className:'entry-term',children:pair.en}),
@@ -52046,7 +52067,7 @@ function O4({pair,cards}) {
   jsx('div',{className:'entry-pair',children:pair.entries.map(entry=>{
     const card=typeof lexiconSavedCard==='function'?lexiconSavedCard(cards,entry):cards.find(c=>c.lang===entry.lang&&(c.id===entry.id||U(n1(c).word)===U(entry.word)));
     return jsxs('article',{'aria-label':E4[entry.lang],children:[
-      jsx('p',{className:'entry-lang',children:E4[entry.lang]}),
+      jsx('p',{className:'entry-lang','data-language':entry.lang,children:E4[entry.lang]}),
       jsxs('div',{className:'entry-row',children:[
         jsx('h3',{lang:entry.lang,children:jsx('button',{type:'button','aria-label':'Look up '+entry.word+' in the dictionary',title:card?'Already in Word Bank':'View entry',children:entry.article+' '+entry.word,
           onClick:()=>{R.getState().setQuery(entry.word);focusLexiconSearch();}})}),
@@ -52189,7 +52210,7 @@ function LexiconRelayCard(){
       F.jsx('p',{children:'Match three words to their meanings. Unlocks at 120 XP.'}))
   ]});
 }
-function L4() {
+function L4({onTranslate}) {
   const cards = Vh(), pair = D4();
   const raw=R(e=>e.query), query=y.useDeferredValue(raw).trim();
   return (0,F.jsxs)('div',{
@@ -52198,12 +52219,12 @@ function L4() {
       (0,F.jsxs)('section',{role:'search','aria-label':'Lexicon dictionary',className:'lex-today-lookup',children:[
         (0,F.jsxs)('div',{className:'lex-lookup-heading',children:[
           (0,F.jsx)('h1',{className:'serif lex-lookup-title',children:'Dictionary'}),
-          (0,F.jsx)('p',{className:'lex-lookup-editions',children:'English · Français · Español'})
+          (0,F.jsx)('p',{className:'lex-lookup-editions',children:[F.jsx('span',{'data-language':'en',children:'English'}),' · ',F.jsx('span',{'data-language':'fr',children:'Français'}),' · ',F.jsx('span',{'data-language':'es',children:'Español'})]})
         ]}),
         (0,F.jsx)(j0,{})
       ]}),
       (0,F.jsx)('div',{id:'lexicon-lookup-results',hidden:!query,children:query?(
-        globalThis.LexiconDictionary ? F.jsx(zv,{query}) :
+        globalThis.LexiconDictionary ? F.jsx(zv,{query,onTranslate}) :
         F.jsx('p',{role:'status',className:'lx-dict-muted',children:'Dictionary could not load. Reopen Lexicon online.'})
       ):null}),
       !raw.trim()&&!query&&(0,F.jsxs)('div',{className:'lex-today-modules',children:[
@@ -65789,6 +65810,9 @@ function B7(e) {
   return null;
 }
 function V7() {
+  const draft=y.useRef(null);
+  const openTranslate=(text,pref)=>{draft.current={text,pair:'en-'+pref};R.getState().setTab('translate');window.scrollTo({top:0});};
+
   (zh(), u1(), (0, y.useEffect)(() => bp(), []), H7());
   let e = Rh(),
     t = R((e) => e.tab),
@@ -65796,6 +65820,7 @@ function V7() {
     r = R((e) => e.overlay),
     s = B7(t),
     c = t==='insights' ? 'Insights' : _0.find(e=>e.id===t)?.label ?? 'Dictionary';
+  y.useEffect(()=>{if(t!=='translate')draft.current=null;},[t]);
   ((0, y.useEffect)(
     () => (
       L7(),
@@ -65852,8 +65877,8 @@ function V7() {
                     }),
                 ],
               }),
-            t === `today` && (0, F.jsx)(L4, {}),
-            t === 'translate' && F.jsx(TranslateScreen,{react:y,render:F}),
+            t === `today` && (0, F.jsx)(L4, {onTranslate:openTranslate}),
+            t === 'translate' && F.jsx(TranslateScreen,{react:y,render:F,initial:draft.current}),
             t === `revise` && (0, F.jsx)(z4, {}),
             t === `games` && (0, F.jsx)(w4, {}),
             t === `insights` && (0, F.jsx)(T7, {}),

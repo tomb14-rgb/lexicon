@@ -313,3 +313,43 @@ html .sheet .lex-settings-body select.well { min-width:44px; min-height:44px; he
 }
 html .sheet .lex-settings-body button[role='switch']::before { content:''; position:absolute; inset:-7px 0; }
 html .sheet .lex-settings-body input[type='time'],.lex-main .lex-bank-content .lex-word-index + button { min-height:44px; height:44px; }
+
+/* Ink register. Visible language names/codes carry the meaning without colour.
+   No coloured page fills. POS and gender remain secondary annotations. */
+html { --lx-en:#284f79; --lx-fr:#66458a; --lx-es:#08675e; }
+html[data-theme='dark'] { --lx-en:#a9cff7; --lx-fr:#d3b9fa; --lx-es:#84daca; }
+html :is([data-language='en'],.lang-en) { --lx-language:var(--lx-en); }
+html :is([data-language='fr'],.lang-fr) { --lx-language:var(--lx-fr); }
+html :is([data-language='es'],.lang-es) { --lx-language:var(--lx-es); }
+html .lex-main :is(.lex-lookup-editions,.lx-dict-match,.translator,.lx-dict-card,.entry-day,.lx-dict-meaning) :is(span,h2,h3,p)[data-language],
+html .lex-main .lex-language-pills button[role=radio][data-language],
+html :is(.lex-play-body,.lex-main) .lang-badge:is(.lang-fr,.lang-es) {
+  color:var(--lx-language); opacity:1;
+}
+html .lex-main .lex-lookup-editions span[data-language] { font-weight:550; }
+html .lex-main :is(.lx-dict-language,.entry-lang)[data-language] { letter-spacing:.075em; font-weight:700; }
+html :is(.lex-play-body,.lex-main) .lang-badge:is(.lang-fr,.lang-es),
+html .lex-main .lx-lang-code {
+  display:inline-grid; place-items:center; background:none; border:1px solid color-mix(in srgb,var(--lx-language) 36%,transparent);
+  color:var(--lx-language); border-radius:4px; padding:2px 4px; margin-right:6px; height:auto;
+  font:700 calc(11px * var(--type-size))/1.18 var(--sans); letter-spacing:.055em;
+}
+html .lex-main .lx-dict-match {
+  display:flex; align-items:center; gap:4px 8px; flex-wrap:wrap; color:var(--ink-2);
+  border-block-end:1px solid var(--rule); padding-bottom:11px; overflow-wrap:anywhere;
+  font:400 calc(15px * var(--type-size))/1.4 var(--sans);
+}
+html .lex-main .lx-dict-match strong { color:var(--ink); }
+html .lex-main .lx-dict-match a { color:var(--entry-quiet); font-size:13px; text-decoration:underline; }
+html .lex-main .lx-dict-note { display:flex; flex-wrap:wrap; gap:5px 8px; align-items:center; }
+html .lex-main .lx-dict-pos {
+  display:inline-block; width:fit-content; color:var(--entry-quiet); background:var(--verso); border:1px solid var(--rule);
+  border-radius:5px; padding:2px 6px; margin-block:2px; font:500 calc(13px * var(--type-size))/1.35 var(--sans);
+}
+.lex-main .lx-dict-results .lx-dict-suggestions { display:flex; flex-wrap:wrap; gap:8px; }
+.lex-main .lx-dict-results .lx-dict-suggestions p { flex-basis:100%; }
+.lex-main .lx-dict-results .lx-dict-suggestions .key { max-width:100%; overflow-wrap:anywhere; white-space:normal; }
+.lex-main .lx-dict-results .lx-use-translate {
+  color:var(--signal-ink); min-height:44px; text-align:left; font-weight:600; padding-top:4px; border-top:1px solid var(--rule);
+}
+.lex-main .lx-dict-meaning h2,.lex-main .lx-dict-meaning p { overflow-wrap:anywhere; }

@@ -55,11 +55,11 @@ const engines = {
   translate: 'I couldn’t translate that passage. Try a shorter sentence.',
   timeout: 'This is taking too long. Check your connection and try again.'
 };
-export function TranslateScreen({react:R, render:F}) {
+export function TranslateScreen({react:R, render:F, initial}) {
   const {jsx:h,jsxs:hs}=F;
-  const [pair,setPair] = R.useState('en-fr');
+  const [pair,setPair] = R.useState(initial?.pair||'en-fr');
   const [source,target] = pair.split('-');
-  const [text,setText] = R.useState('');
+  const [text,setText] = R.useState(initial?.text||'');
   const [out,setOut] = R.useState('');
   const [error,setError] = R.useState('');
   const [progress,setProgress] = R.useState(null);
@@ -201,7 +201,7 @@ export function TranslateScreen({react:R, render:F}) {
     } catch { fail('unsupported'); }
   }
   const input=(side,lang)=>hs('label',{className:'translator-language',children:[
-    h('span',{children:side==='source'?'From':'To'}),
+    h('span',{'data-language':lang,children:(side==='source'?'From · ':'To · ')+lang.toUpperCase()}),
     h('select',{value:lang,disabled:busy,'aria-label':side==='source'?'Source language':'Target language',
       onChange:e=>pick(side,e.target.value),
       children:Object.entries(languages).map(([code,language])=>h('option',{value:code,children:language},code))})
@@ -240,7 +240,7 @@ export function TranslateScreen({react:R, render:F}) {
     ]}),
     out&&hs('section',{className:'translator-result','aria-label':'Translation',children:[
       hs('header',{children:[
-        h('h2',{children:languages[target]}),
+        h('h2',{'data-language':target,children:languages[target]}),
         h('button',{type:'button',onClick:copy,'aria-label':'Copy translation',children:copied||'Copy'})
       ]}),
       h('p',{ref:result,lang:target,role:'status',dir:'auto',children:out})
