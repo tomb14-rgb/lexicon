@@ -1,4 +1,4 @@
-# Lexicon v40 · Dictionary search and language inks
+# Lexicon v41 · Search history
 
 This is the static GitHub Pages app. The runtime file `reader.min.js` is checked in. Edit `app.js` and rebuild it with `node build.cjs` (esbuild 0.28.2; CLI alternative in that script). Bump the shell version in `sw.js` when shipping changes. Serve this folder over HTTP locally, e.g. `python3 -m http.server 8765`. The PWA requires an initial online install before offline use.
 
@@ -8,6 +8,11 @@ This is the static GitHub Pages app. The runtime file `reader.min.js` is checked
 - Dictionary starts with search and the bilingual daily word. Weekly review and category practice are in Word Bank. Games contains the puzzles, workouts and Word Relay. Retired campaign records survive backup and sync; there are no campaign controls or routes. Connections selections are marked and survive reload.
 - Category-scoped practice uses saved vocabulary. Cloze needs no IPA, audio or network. Extra practice logs its answers without resetting scheduled reviews. Pronunciation depends on device voices.
 - Regression checks covered Chromium desktop/touch emulation, saved-record upgrade, concurrent capture, offline reload and core lookup, provider failure/cache, both Connections modes, and four practice modes (speech mocked). Physical iPhone/desktop Safari and device audio were not tested.
+
+## v41 · Search history
+
+- Focus the Dictionary search field to see up to five recent queries, narrowed by what you type. Open Search history beneath the field to see and rerun up to 100 distinct queries, newest first. Enter records the search immediately; live lookups are recorded after a short pause. Search history is local to this device and can be cleared with confirmation.
+- The previous recent-search storage key is reused. Word Bank, review data and Translate are unaffected. Distinct accented spelling remains distinct in history.
 
 ## v40 · Dictionary search and language inks
 

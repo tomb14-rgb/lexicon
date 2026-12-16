@@ -353,3 +353,22 @@ html .lex-main .lx-dict-pos {
   color:var(--signal-ink); min-height:44px; text-align:left; font-weight:600; padding-top:4px; border-top:1px solid var(--rule);
 }
 .lex-main .lx-dict-meaning h2,.lex-main .lx-dict-meaning p { overflow-wrap:anywhere; }
+
+/* Search ledger: follows the dictionary's paper, ink and text-size settings. */
+.lex-history { display:grid; gap:4px; min-width:0; }
+.lex-history-action { min-height:44px; padding:0 6px; color:var(--ink-2); text-decoration:underline; text-underline-offset:.18em; font-weight:650; font-size:calc(13px * var(--font-scale, 1)); text-align:left; }
+.lex-history-toggle { justify-self:end; }
+.lex-history-card { border:1px solid var(--grid-hairline); border-radius:var(--r-card); background:var(--surface); padding:10px 12px; min-width:0; }
+.lex-history-card h2 { font-family:var(--serif); font-size:calc(18px * var(--font-scale, 1)); font-weight:650; }
+.lex-history-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 8px; }
+.lex-history-rows { max-height: min(42vh, 360px); overflow:auto; margin:4px 0; }
+.lex-history-rows li + li { border-top:1px solid var(--grid-hairline); }
+.lex-history-term { width:100%; min-height:44px; padding:7px 5px; text-align:left; display:flex; align-items:center; gap:9px; font-size:calc(15px * var(--font-scale, 1)); }
+.lex-history-term svg { flex:none; color:var(--ink-3); }
+.lex-history-term span { overflow-wrap:anywhere; min-width:0; }
+.lex-history-term:is(:hover,:focus-visible) { background:var(--well-fill); }
+.lex-history-term:focus-visible { outline-offset:-3px; }
+.lex-history-note { color:var(--ink-2); font-size:calc(13px * var(--font-scale, 1)); margin:5px 0; }
+.lex-history-confirm { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:6px 0; }
+.lex-history-confirm p { flex:1 0 100%; }
+.lex-history-pill { border-radius:var(--r-ctl); min-height:44px; padding:4px 10px; }

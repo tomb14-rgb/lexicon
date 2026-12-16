@@ -40261,7 +40261,11 @@ function j0() {
     F.jsx(K,{name:'search',size:21,stroke:2,'aria-hidden':true,className:'text-ink-3'}),
     F.jsx('input',{id:'lexicon-search',type:'text',value:query,
       onChange:e=>R.getState().setQuery(e.currentTarget.value),
-      onKeyDown:e=>{if(e.key==='Escape'){e.preventDefault();if(query)R.getState().setQuery('');else e.currentTarget.blur();}},
+      onKeyDown:e=>{
+        if(e.nativeEvent.isComposing)return;
+        if(e.key==='Escape'){e.preventDefault();if(query)R.getState().setQuery('');else e.currentTarget.blur();}
+        if(e.key==='Enter'&&query.trim()){e.preventDefault();Dv(query);e.currentTarget.blur();}
+      },
       placeholder:'Look up a word…',autoCapitalize:'none',autoCorrect:'off',spellCheck:false,enterKeyHint:'search',
       'aria-label':'Search in French, Spanish or English', 'aria-controls':'lexicon-lookup-results'}),
     query?F.jsx('button',{type:'button',onClick:()=>{R.getState().setQuery('');focusLexiconSearch();},className:'lex-lookup-clear',
@@ -42962,24 +42966,31 @@ function wv({ text: e, lang: t, big: n }) {
   });
 }
 var Tv = `lexicon-recent-searches`;
+const lexiconHistoryEvent = 'lexicon-search-history';
+const lexiconHistoryLimit = 100;
+const lexiconHistoryKey = value => value.normalize('NFC').toLowerCase().replace(/[‘’]/gu, "'").replace(/\s+/gu,' ').trim();
 function Ev() {
   try {
-    return JSON.parse(localStorage.getItem(Tv) ?? `[]`);
-  } catch {
-    return [];
-  }
+    const data=JSON.parse(localStorage.getItem(Tv) ?? '[]');
+    if (!Array.isArray(data)) return [];
+    return [...new Map(data.filter(item=>typeof item==='string' && item.trim() && item.length<=200)
+      .map(item=>[lexiconHistoryKey(item),item.trim()]).reverse()).values()].reverse().slice(0,lexiconHistoryLimit);
+  } catch { return []; }
 }
-function Dv(e) {
-  let t = e.trim();
-  if (!(t.length < 2))
-    try {
-      let e = [t, ...Ev().filter((e) => U(e) !== U(t))].slice(0, 8);
-      localStorage.setItem(Tv, JSON.stringify(e));
-    } catch {}
+function Dv(value) {
+  const term=value.trim();
+  if (term.length>200 || !/\p{L}/u.test(term)) return;
+  try {
+    const key=lexiconHistoryKey(term), entries=Ev();
+    if (entries[0]===term) return;
+    localStorage.setItem(Tv, JSON.stringify([term,...entries.filter(item=>lexiconHistoryKey(item)!==key)].slice(0,lexiconHistoryLimit)));
+    window.dispatchEvent(new Event(lexiconHistoryEvent));
+  } catch {}
 }
 function Ov() {
   try {
     localStorage.removeItem(Tv);
+    window.dispatchEvent(new Event(lexiconHistoryEvent));
   } catch {}
 }
 var kv = { m: `masculine`, f: `feminine`, mf: `masculine or feminine` },
@@ -43678,7 +43689,7 @@ function zv({query,onTranslate}){
    }catch{if(!matches.length)show(navigator.onLine?"error":"offline",[],suggestions);}
   })().catch(()=>show("error",[],[]));
   const retry=()=>setAttempt(x=>x+1);window.addEventListener("online",retry);
-  const recent=setTimeout(()=>Dv(query),1500);
+  const recent=setTimeout(()=>{if(R.getState().query.trim()===query)Dv(query);},1500);
   return ()=>{live=false;controller.abort();clearTimeout(timer);clearTimeout(recent);window.removeEventListener("online",retry);};
  },[key,pref,attempt]);
  if(!key)return F.jsx("p",{role:"status",children:"Enter a word or phrase."});
@@ -52210,18 +52221,76 @@ function LexiconRelayCard(){
       F.jsx('p',{children:'Match three words to their meanings. Unlocks at 120 XP.'}))
   ]});
 }
+function LexiconSearchHistory({focused,query,onSelect}) {
+  const [terms,setTerms]=y.useState(Ev), [open,setOpen]=y.useState(false), [confirm,setConfirm]=y.useState(false);
+  const historyButton=y.useRef(null), clearButton=y.useRef(null), cancelButton=y.useRef(null);
+  y.useEffect(()=>{
+    const refresh=event=>{if(event.type!=='storage'||event.key===Tv||event.key===null)setTerms(Ev());};
+    window.addEventListener(lexiconHistoryEvent,refresh);
+    window.addEventListener('storage',refresh);
+    refresh({type:lexiconHistoryEvent});
+    return ()=>{window.removeEventListener(lexiconHistoryEvent,refresh);window.removeEventListener('storage',refresh);};
+  },[]);
+  y.useEffect(()=>{if(confirm)cancelButton.current?.focus();},[confirm]);
+  const filter=U(query), recent=focused&&!open?terms.filter(term=>!filter||U(term).startsWith(filter)).slice(0,5):[];
+  const run=term=>{
+    Dv(term);
+    R.getState().setQuery(term);
+    onSelect();
+    setOpen(false);
+    setConfirm(false);
+    // Keep focus on an existing control when the tapped row disappears.
+    historyButton.current?.focus({preventScroll:true});
+  };
+  const cancel=()=>{
+    setConfirm(false);
+    clearButton.current?.focus();
+  };
+  const rows=list=>F.jsx('ul',{className:'lex-history-rows',children:list.map(term=>F.jsx('li',{children:
+    F.jsxs('button',{className:'lex-history-term',type:'button',onMouseDown:event=>event.preventDefault(),onClick:()=>run(term),children:[
+      F.jsx(K,{name:'search',size:15,'aria-hidden':true}),F.jsx('span',{children:term})
+    ]})
+  },lexiconHistoryKey(term)))});
+  return F.jsxs('div',{className:'lex-history',children:[
+    F.jsx('button',{ref:historyButton,type:'button',className:'lex-history-action lex-history-toggle',
+      'aria-expanded':open,'aria-controls':'lexicon-search-history',
+      onClick:()=>{setOpen(!open);setConfirm(false);},children:'Search history'}),
+    recent.length>0&&F.jsxs('section',{className:'lex-history-card', 'aria-label':'Recent searches',children:[
+      F.jsx('h2',{children:'Recent searches'}),rows(recent)
+    ]}),
+    F.jsxs('section',{id:'lexicon-search-history',hidden:!open,className:'lex-history-card','aria-labelledby':'lexicon-history-title',children:[
+      F.jsxs('div',{className:'lex-history-head',children:[
+        F.jsx('h2',{id:'lexicon-history-title',children:'Search history'}),
+        terms.length>0&&F.jsx('button',{ref:clearButton,className:'lex-history-action',type:'button',
+          onClick:()=>setConfirm(true),children:'Clear history'})
+      ]}),
+      confirm&&F.jsxs('div',{className:'lex-history-confirm',children:[
+        F.jsx('p',{children:'Clear search history on this device?'}),
+        F.jsx('button',{ref:cancelButton,className:'key lex-history-pill',type:'button',onClick:cancel,children:'Cancel'}),
+        F.jsx('button',{className:'key lex-history-pill',type:'button',onClick:()=>{
+          Ov();setConfirm(false);historyButton.current?.focus();
+        },children:'Clear history now'})
+      ]}),
+      terms.length?rows(terms):F.jsx('p',{className:'lex-history-note',children:'No searches yet.'}),
+      F.jsx('p',{className:'lex-history-note',children:'Your last 100 distinct searches are saved on this device.'})
+    ]})
+  ]});
+}
 function L4({onTranslate}) {
   const cards = Vh(), pair = D4();
-  const raw=R(e=>e.query), query=y.useDeferredValue(raw).trim();
+  const raw=R(e=>e.query), query=y.useDeferredValue(raw).trim(), [focused,setFocused]=y.useState(false);
   return (0,F.jsxs)('div',{
     className:'lex-today-layout',
     children:[
-      (0,F.jsxs)('section',{role:'search','aria-label':'Lexicon dictionary',className:'lex-today-lookup',children:[
+      (0,F.jsxs)('section',{role:'search','aria-label':'Lexicon dictionary',className:'lex-today-lookup',
+        onFocus:event=>{if(event.target.id==='lexicon-search')setFocused(true);},
+        onBlur:event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocused(false);},children:[
         (0,F.jsxs)('div',{className:'lex-lookup-heading',children:[
           (0,F.jsx)('h1',{className:'serif lex-lookup-title',children:'Dictionary'}),
           (0,F.jsx)('p',{className:'lex-lookup-editions',children:[F.jsx('span',{'data-language':'en',children:'English'}),' · ',F.jsx('span',{'data-language':'fr',children:'Français'}),' · ',F.jsx('span',{'data-language':'es',children:'Español'})]})
         ]}),
-        (0,F.jsx)(j0,{})
+        (0,F.jsx)(j0,{}),
+        F.jsx(LexiconSearchHistory,{focused,query:raw,onSelect:()=>setFocused(false)})
       ]}),
       (0,F.jsx)('div',{id:'lexicon-lookup-results',hidden:!query,children:query?(
         globalThis.LexiconDictionary ? F.jsx(zv,{query,onTranslate}) :
