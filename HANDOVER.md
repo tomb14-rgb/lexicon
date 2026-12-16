@@ -9,6 +9,12 @@ This is the static GitHub Pages app. The runtime file `reader.min.js` is checked
 - Category-scoped practice uses saved vocabulary. Cloze needs no IPA, audio or network. Extra practice logs its answers without resetting scheduled reviews. Pronunciation depends on device voices.
 - Regression checks covered Chromium desktop/touch emulation, saved-record upgrade, concurrent capture, offline reload and core lookup, provider failure/cache, both Connections modes, and four practice modes (speech mocked). Physical iPhone/desktop Safari and device audio were not tested.
 
+## v43 · Mots mêlés / Sopa de letras
+
+- New French and Spanish boards use disjoint straight word paths that cover every cell of a 6 × 6 grid. No fillers or overlaps. The game retains drag and start/end selection (including keyboard activation). A seeded layout and the selected theme determine each board.
+- The first-letter hint marks the actual tile, reveals the letter on its clue line and announces the row and column. The hint and the separate Reveal all action are available directly beneath the grid.
+- Completed legacy boards remain in the player's history. Unfinished legacy boards are rebuilt on entry; XP already granted is retained and credited before new points. No other game records or vocabulary are changed.
+
 ## v42 · Language colours and advanced daily words
 
 French is blue, Spanish orange and English purple. Language labels remain visible; word types, page fills and the primary action colour are unchanged.

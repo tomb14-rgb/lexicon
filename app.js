@@ -1,3 +1,4 @@
+import { LAYOUT_VERSION as melesLayoutVersion, buildMeles, lineBetween, availableHint } from './lexicon-meles.mjs';
 import { TranslateScreen } from './lexicon-translate.mjs';
 import { mergeLegacyRecords, RELAY_UNLOCK, RELAY_XP, LANGS, languageName, bookmarkStatus, practiceCredit, mergePracticeIds, mergeRelay, relayQuestions } from './lexicon-progress.mjs';
 var e = Object.create,
@@ -30276,7 +30277,7 @@ var qp = {
     ladder: `Change one letter at a time to climb from word to word`,
     anagram: `Unscramble five of your words from their English meaning`,
     conjugate: `Ten verbs, ten tenses, against the clock`,
-    strands: `Find the hidden words of one theme in a grid of letters`,
+    strands: `Find the hidden words and use every letter`,
   },
   Yp = [`wordle`, `connections`, `mini`],
   Xp = [`ladder`, `anagram`, `conjugate`, `strands`],
@@ -47726,9 +47727,8 @@ function d2({ game: e, lang: t, open: n, onClose: r }) {
             children: [
               (0, F.jsxs)(`p`, {
                 children: [
-                  `Six `,
                   i,
-                  ` words on one theme are hidden in the grid: across, down or diagonally.`,
+                  ` words run across or down, in either direction. On a new board, every letter belongs to exactly one answer.`,
                 ],
               }),
               (0, F.jsx)(`p`, {
@@ -47737,7 +47737,7 @@ function d2({ game: e, lang: t, open: n, onClose: r }) {
               }),
               (0, F.jsx)(`p`, {
                 className: `text-ink-2`,
-                children: `Show a first letter rings where a word starts.`,
+                children: `Show a first letter marks a starting tile and fills in the first letter beside its clue.`,
               }),
             ],
           }),
@@ -49133,106 +49133,38 @@ function R2(e, t, n) {
       : `wrong`;
 }
 var z2 = (e, t) => Cy[e][t],
-  B2 = [
-    [0, 1],
-    [1, 0],
-    [1, 1],
-    [-1, 1],
-  ],
   V2 = new Set([
-    `people`,
-    `body`,
-    `food`,
-    `home`,
-    `clothes`,
-    `nature`,
-    `work`,
-    `culture`,
-    `places`,
-  ]),
-  H2 = {
-    fr: `EEEEAAASSIIINNTTRRULLOODCMPVGBFHQ`,
-    es: `EEEEAAAAOOOSSRRNNIIDDLLCTTUMPBGVYQHFZÑ`,
-  };
-function U2(e, t, n, r, i) {
-  let a = T2(`strands`, e, t),
-    o = new Map();
-  for (let t of S2(e, n, i)) {
-    let n = C2(t.word),
-      r = Hm(n, e);
-    if (/[\s'’-]/.test(n) || r.length < 4 || r.length > 8) continue;
-    let i = Ag({
-        en: t.en,
-        pos: t.pos,
-        tags: t.tags ?? [],
-        register: t.register,
-        definition: void 0,
-      }),
-      a = i[0];
-    i.includes(`slang`) ||
-      i.includes(`phrases`) ||
-      (t.register && t.register !== `neutral`) ||
-      !V2.has(a) ||
-      (t.pos === `noun` && (o.has(a) || o.set(a, []), o.get(a).push(t)));
-  }
-  let s = [...o]
-      .filter(([, e]) => e.length >= 6)
-      .sort((e, t) => e[0].localeCompare(t[0])),
-    [c, l] = s.length
-      ? s[Math.floor(a() * s.length)]
-      : [...o].sort((e, t) => t[1].length - e[1].length)[0];
-  for (let n = 0; n < 30; n++) {
-    let n = Array(64).fill(``),
-      i = [],
-      o = Rf(l, a),
-      s = new Set();
-    for (let t of o) {
-      if (i.length === 6) break;
-      let r = C2(t.word).toUpperCase(),
-        o = Hm(r, e);
-      if (!s.has(o))
-        for (let e = 0; e < 120; e++) {
-          let [e, c] = B2[Math.floor(a() * B2.length)],
-            l = Math.floor(a() * 8),
-            u = Math.floor(a() * 8),
-            d = l + e * (o.length - 1),
-            f = u + c * (o.length - 1);
-          if (d < 0 || d >= 8 || f >= 8) continue;
-          let p = [...o].map((t, n) => (l + e * n) * 8 + (u + c * n));
-          if (!p.some((e, t) => n[e] && n[e] !== o[t])) {
-            (p.forEach((e, t) => (n[e] = o[t])),
-              i.push({
-                key: o,
-                display: r,
-                en: w2(t.en),
-                gender: t.pos === `noun` ? t.gender : void 0,
-                cells: p,
-              }),
-              s.add(o));
-            break;
-          }
-        }
-    }
-    if (i.length < 5) continue;
-    let u = H2[e];
-    for (let e = 0; e < n.length; e++)
-      n[e] || (n[e] = u[Math.floor(a() * u.length)]);
-    return (
-      i.sort(
-        (e, t) => e.key.length - t.key.length || e.key.localeCompare(t.key),
-      ),
-      {
-        id: `strands:${e}:${t}`,
-        lang: e,
-        number: r,
-        theme: bg.get(c)?.name ?? `Mixed words`,
-        size: 8,
-        grid: n,
-        words: i,
+    'people','body','food','home','clothes','nature','work','culture','places',
+  ]);
+function U2(lang,seed,library,number,avoid) {
+  const rng=T2('strands',lang,seed);
+  for(const excluded of [avoid,undefined]){
+    const themed=new Map(), mixed=[];
+    for(const item of S2(lang,library,excluded)){
+      const term=C2(item.word);
+      const key=Hm(term,lang);
+      if(/[\s'’-]/u.test(term)||key.length<4||key.length>6||item.pos!=='noun'||!item.en)continue;
+      if(item.register&&item.register!=='neutral')continue;
+      const tags=Ag({en:item.en,pos:item.pos,tags:item.tags??[],register:item.register,definition:undefined});
+      if(tags.includes('slang')||tags.includes('phrases'))continue;
+      const candidate={key,display:term.toUpperCase(),en:w2(item.en),gender:item.gender};
+      if(!candidate.en)continue;
+      mixed.push(candidate);
+      const cat=tags[0];
+      if(V2.has(cat)){
+        if(!themed.has(cat))themed.set(cat,[]);
+        themed.get(cat).push(candidate);
       }
-    );
+    }
+    const pools=Rf([...themed].filter(([,words])=>words.length>=6).sort(([a],[b])=>a.localeCompare(b)),rng);
+    pools.push([null,mixed]);
+    for(const [category,words] of pools){
+      const board=buildMeles(words,rng);
+      if(board)return {id:`strands:${lang}:${seed}`,lang,number,theme:bg.get(category)?.name??'Mixed words',...board};
+    }
+    if(!excluded?.size)break;
   }
-  throw Error(`could not build a word search`);
+  throw Error('Could not build a complete word search');
 }
 function W2(e, t, n, r, i) {
   let a = (0, y.useRef)(Date.now() - (i?.timeMs ?? 0));
@@ -50148,23 +50080,7 @@ function Q2({ puzzle: e, saved: t, id: n }) {
     ],
   });
 }
-var $2 = [
-  `var(--conn-1)`,
-  `var(--conn-2)`,
-  `var(--conn-0)`,
-  `var(--conn-3)`,
-  `var(--tile-hit)`,
-  `var(--accent-2)`,
-];
-function e4(e, t, n) {
-  let [r, i, a, o] = [Math.floor(e / n), e % n, Math.floor(t / n), t % n],
-    s = Math.sign(a - r),
-    c = Math.sign(o - i),
-    l = Math.max(Math.abs(a - r), Math.abs(o - i));
-  return s !== 0 && c !== 0 && Math.abs(a - r) !== Math.abs(o - i)
-    ? null
-    : Array.from({ length: l + 1 }, (e, t) => (r + s * t) * n + (i + c * t));
-}
+const melesWordColours=['#f0ca7e','#aed49f','#a8caeb','#d2b9e8','#f1b1a3','#96d8ce','#d7d999','#edb9d4'];
 function t4({ puzzle: e, saved: t, id: n }) {
   let r = e.lang,
     i = t?.progress,
@@ -50173,9 +50089,13 @@ function t4({ puzzle: e, saved: t, id: n }) {
     [l, u] = (0, y.useState)(!!i?.revealed),
     [d, f] = (0, y.useState)(null),
     [p, m] = (0, y.useState)([]),
-    [h, g] = (0, y.useState)(0),
-    _ = (0, y.useRef)(!1),
+    [message,setMessage]=(0,y.useState)(''),
+    [hintAnnouncement,setHintAnnouncement]=(0,y.useState)(''),
+    gridRef=(0,y.useRef)(null), drag=(0,y.useRef)(null),
     v = W2(n, `strands`, r, e.number, t),
+    packed=e.layoutVersion===melesLayoutVersion,
+    nextHint=availableHint(e.words,a,s),
+    creditFloor=i?.creditFloor??0,
     b = a.length === e.words.length,
     x = b || l,
     S = new Map();
@@ -50189,12 +50109,12 @@ function t4({ puzzle: e, saved: t, id: n }) {
           : `${K2(`strands`, r, e.number)}\n${e.theme}\n${e.words.map((e) => (t.includes(e.key) ? `🟩` : `⬜`)).join(``)}${n.length ? `  ${n.length} hint${n.length > 1 ? `s` : ``}` : ``}`;
       v(
         i,
-        { puzzle: e, found: t, hinted: n, revealed: a },
+        { puzzle: e, found: t, hinted: n, revealed: a, creditFloor },
         { mistakes: n.length, guesses: t.length, share: o },
       );
     },
     w = (t) => {
-      if (t.length < 3) return;
+      if (!t || t.length < 3) { setMessage('Choose two ends of a straight word.'); return; }
       let n = t.map((t) => e.grid[t]).join(``),
         i = e.words.find(
           (e) =>
@@ -50207,17 +50127,25 @@ function t4({ puzzle: e, saved: t, id: n }) {
         let t = [...a, i.key];
         (o(t),
           z.tile(t.length),
-          Xf(10),
+          t.length>creditFloor&&Xf(10),
+          setMessage(`${i.display.toLowerCase()} found.`),
           P1(i.display.toLowerCase(), r),
           t.length === e.words.length && setTimeout(() => z.success(), 350),
           C(t, s, t.length === e.words.length ? `won` : `playing`));
-      } else (z.error(), g((e) => e + 1));
+      } else (z.error(), setMessage('That isn’t an unused word on the list.'));
     },
     T = (e) => {
       let t = document
         .elementFromPoint(e.clientX, e.clientY)
         ?.closest(`[data-cell]`);
-      return t ? Number(t.dataset.cell) : null;
+      return t&&gridRef.current?.contains(t) ? Number(t.dataset.cell) : null;
+    },
+    finish=path=>{w(path);f(null);m([]);},
+    tap=cell=>{
+      if(x||S.has(cell))return;
+      if(d!==null&&d!==cell){finish(lineBetween(d,cell,e.size));return;}
+      if(d===cell){f(null);m([]);return;}
+      z.tick();setMessage('');f(cell);m([cell]);
     };
   return (0, F.jsxs)(`div`, {
     className: `mx-auto flex w-full max-w-[520px] flex-1 flex-col items-center gap-5 px-4 pt-3 pb-8`,
@@ -50239,7 +50167,7 @@ function t4({ puzzle: e, saved: t, id: n }) {
               a.length,
               ` of `,
               e.words.length,
-              ` found · drag across a word, or tap its first and last letter`,
+              ` found · `, packed?`${e.grid.length-S.size} letters left`:'drag or tap the two ends',
             ],
           }),
         ],
@@ -50247,60 +50175,68 @@ function t4({ puzzle: e, saved: t, id: n }) {
       (0, F.jsx)(
         `div`,
         {
-          className: `well grid w-full max-w-[400px] touch-none gap-1 rounded-[18px] p-2 select-none`,
-          style: { gridTemplateColumns: `repeat(${e.size}, 1fr)` },
-          onPointerDown: (t) => {
-            if (x) return;
-            let n = T(t);
-            if (n !== null) {
-              if (
-                (t.currentTarget.setPointerCapture(t.pointerId),
-                (_.current = !1),
-                d !== null && d !== n)
-              ) {
-                let t = e4(d, n, e.size);
-                (f(null), m([]), t && w(t));
-              } else (z.tick(), f(n), m([n]));
-            }
+          ref:gridRef,
+          role:'group',
+          'aria-label':'Word search grid',
+          className: `well lex-meles-grid grid w-full max-w-[400px] touch-none gap-1 rounded-[18px] p-2 select-none`,
+          style: { gridTemplateColumns: `repeat(${e.size}, minmax(0,1fr))` },
+          onPointerDown: event => {
+            if(x||drag.current||event.button!==0)return;
+            const cell=T(event);
+            if(cell===null||S.has(cell))return;
+            event.currentTarget.setPointerCapture(event.pointerId);
+            drag.current={id:event.pointerId,start:cell,end:cell,moved:false,anchor:d};
+            if(d===null){setMessage('');m([cell]);}
           },
-          onPointerMove: (t) => {
-            if (d === null || !t.buttons) return;
-            let n = T(t);
-            if (n === null) return;
-            let r = e4(d, n, e.size);
-            r && r.join() !== p.join() && (n !== d && (_.current = !0), m(r));
+          onPointerMove: event => {
+            const gesture=drag.current;
+            if(!gesture||gesture.id!==event.pointerId)return;
+            const cell=T(event);
+            if(cell===null||cell===gesture.end)return;
+            gesture.end=cell;
+            gesture.moved=true;
+            const path=lineBetween(gesture.start,cell,e.size);
+            m(path??[gesture.start]);
           },
-          onPointerUp: () => {
-            d !== null && _.current && (w(p), f(null), m([]));
+          onPointerUp: event => {
+            const gesture=drag.current;
+            if(!gesture||gesture.id!==event.pointerId)return;
+            drag.current=null;
+            const cell=T(event);
+            if(gesture.moved){finish(lineBetween(gesture.start,cell,e.size));return;}
+            if(cell!==null)tap(cell);
+            else {f(null);m([]);}
           },
-          children: e.grid.map((e, t) => {
-            let n = S.get(t),
-              r = p.includes(t);
-            return (0, F.jsx)(
-              `span`,
-              {
-                "data-cell": t,
-                className: q(
-                  `grid aspect-square place-items-center rounded-[8px] text-[clamp(15px,4.4vw,20px)] font-semibold transition-[background-color,transform] duration-150`,
-                  n === void 0
-                    ? r
-                      ? `key-accent scale-[1.06]`
-                      : `keycap text-ink`
-                    : `tile text-white`,
-                  s.includes(t) && n === void 0 && `ring-2 ring-[var(--amber)]`,
-                ),
-                style:
-                  n === void 0
-                    ? void 0
-                    : { backgroundColor: $2[n % $2.length] },
-                children: e,
-              },
-              t,
-            );
+          onPointerCancel: event=>{if(drag.current?.id===event.pointerId){drag.current=null;f(null);m([]);}},
+          children:e.grid.map((letter,cell)=>{
+            const solved=S.get(cell), selected=p.includes(cell);
+            const hinted=s.includes(cell)&&solved===undefined;
+            return F.jsx('button',{
+              type:'button','data-cell':cell,'data-found':solved!==undefined||undefined,
+              'data-hinted':hinted||undefined,'aria-pressed':selected,
+              'aria-label':`${letter}, row ${Math.floor(cell/e.size)+1}, column ${cell%e.size+1}${hinted?', word starts here':''}${solved!==undefined?', found':''}`,
+              disabled:x||solved!==undefined,
+              className:q('grid aspect-square place-items-center rounded-[8px] font-semibold lex-meles-cell',solved!==undefined?'tile':selected?'key-accent':'keycap text-ink'),
+              style:solved===undefined?undefined:{backgroundColor:melesWordColours[solved%melesWordColours.length]},
+              onClick:event=>{if(event.detail===0)tap(cell);},
+              children:letter
+            },cell);
           }),
         },
-        h,
       ),
+      !x&&F.jsxs('div',{className:'lex-meles-controls',children:[
+        F.jsx(J,{size:'sm',icon:'bulb',silent:true,disabled:!nextHint,
+          onClick:()=>{
+            if(!nextHint)return;
+            const cell=nextHint.cells[0], hinted=[...s,cell];
+            z.bookmark();c(hinted);C(a,hinted,'playing');
+            setMessage('');
+            setHintAnnouncement(`${e.grid[cell]} starts “${nextHint.en}”: row ${Math.floor(cell/e.size)+1}, column ${cell%e.size+1}.`);
+            gridRef.current?.querySelector(`[data-cell="${cell}"]`)?.scrollIntoView({block:'nearest'});
+          },children:nextHint?'Show a first letter':'All starts shown'}),
+        F.jsx(J,{size:'sm',tone:'ghost',silent:true,onClick:()=>{z.click();u(true);C(a,s,'lost',true);},children:'Reveal all'})
+      ]}),
+      !x&&F.jsx('p',{className:'lex-meles-feedback',role:'status',children:message||hintAnnouncement}),
       (0, F.jsx)(`ul`, {
         className: `grid w-full gap-2 sm:grid-cols-2`,
         children: e.words.map((e, t) => {
@@ -50316,7 +50252,7 @@ function t4({ puzzle: e, saved: t, id: n }) {
                 (0, F.jsx)(`span`, {
                   className: `size-2.5 shrink-0 rounded-full`,
                   style: {
-                    background: n ? $2[t % $2.length] : `var(--fill-strong)`,
+                    background: n ? melesWordColours[t % melesWordColours.length] : `var(--fill-strong)`,
                   },
                 }),
                 (0, F.jsxs)(`span`, {
@@ -50348,7 +50284,7 @@ function t4({ puzzle: e, saved: t, id: n }) {
                         })
                       : (0, F.jsx)(`span`, {
                           className: `block font-mono text-[13px] tracking-[0.3em] text-ink-3`,
-                          children: `_`.repeat(e.key.length),
+                          children: s.includes(e.cells[0]) ? e.key[0] + `_`.repeat(e.key.length-1) : `_`.repeat(e.key.length),
                         }),
                   ],
                 }),
@@ -50358,40 +50294,10 @@ function t4({ puzzle: e, saved: t, id: n }) {
           );
         }),
       }),
-      !x &&
-        (0, F.jsxs)(`div`, {
-          className: `flex gap-2`,
-          children: [
-            (0, F.jsx)(J, {
-              size: `sm`,
-              icon: `bulb`,
-              onClick: () => {
-                let t = e.words.find(
-                  (e) => !a.includes(e.key) && !s.includes(e.cells[0]),
-                );
-                if (!t) return;
-                z.bookmark();
-                let n = [...s, t.cells[0]];
-                (c(n), C(a, n, `playing`));
-              },
-              silent: !0,
-              children: `Show a first letter`,
-            }),
-            (0, F.jsx)(J, {
-              size: `sm`,
-              tone: `ghost`,
-              onClick: () => {
-                (z.click(), u(!0), C(a, s, `lost`, !0));
-              },
-              silent: !0,
-              children: `Reveal all`,
-            }),
-          ],
-        }),
       x &&
         (0, F.jsx)(q2, {
           verdict: b
-            ? `Every word found`
+            ? packed?`Every letter used`:`Every word found`
             : `${a.length} of ${e.words.length} found`,
           share: t?.share,
           children: s.length
@@ -50411,7 +50317,9 @@ function n4({
   lib: o,
   avoid: s,
 }) {
-  let c = a?.progress?.puzzle,
+  const previous=a?.progress?.puzzle;
+  const rebuild=e==='strands'&&previous&&previous.layoutVersion!==melesLayoutVersion&&a.status==='playing';
+  let c = rebuild?null:previous,
     [l, u] = (0, y.useState)(c ?? null),
     [d, f] = (0, y.useState)(!1);
   return (
@@ -50439,7 +50347,7 @@ function n4({
             ? (0, F.jsx)(Y2, { puzzle: l, saved: a, id: i })
             : e === `conjugate`
               ? (0, F.jsx)(X2, { puzzle: l, saved: a, id: i })
-              : (0, F.jsx)(t4, { puzzle: l, saved: a, id: i })
+              : (0, F.jsx)(t4, { puzzle: l, saved: rebuild?{...a,progress:{creditFloor:a.progress?.found?.length??0}}:a, id: i })
         : (0, F.jsx)(`p`, {
             className: `px-6 pt-10 text-center text-[15px] text-ink-3`,
             children: `Setting out the board…`,

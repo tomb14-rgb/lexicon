@@ -376,3 +376,17 @@ html .lex-main .lx-dict-pos {
 .lex-history-confirm { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:6px 0; }
 .lex-history-confirm p { flex:1 0 100%; }
 .lex-history-pill { border-radius:var(--r-ctl); min-height:44px; padding:4px 10px; }
+
+/* Mots mêlés: explicit tile cues work without generated utility rings. */
+.lex-meles-cell { min-width:0; position:relative; font-size:clamp(16px,5vw,23px); cursor:pointer; }
+.lex-meles-cell:disabled { opacity:1; cursor:default; }
+.lex-meles-cell[data-found] { color:#171713; }
+.lex-meles-cell[data-hinted] { outline:3px solid var(--lx-language,var(--signal-ink)); outline-offset:-3px; }
+.lex-meles-cell[data-hinted]::after {
+  content:""; position:absolute; right:5px; bottom:5px; width:6px; height:6px;
+  border-radius:50%; background:var(--lx-language,var(--signal-ink));
+}
+.lex-meles-cell:focus-visible { outline:2px solid var(--signal-ink); outline-offset:1px; }
+.lex-meles-controls { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+.lex-meles-controls button { min-height:44px; }
+.lex-meles-feedback { min-height:1.4em; margin-top:-12px; text-align:center; color:var(--ink-2); overflow-wrap:anywhere; }
