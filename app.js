@@ -52058,7 +52058,8 @@ function D4() {
  const localDay = Gh();
  return (0,y.useMemo)(() => {
   const day = Xh(new Date(localDay));
-  const [en,definition,category,fr,es] = lexiconDailyPairs[((day % lexiconDailyPairs.length)+lexiconDailyPairs.length)%lexiconDailyPairs.length];
+  const pairs=globalThis.LexiconDictionary?.dailyPairs ?? lexiconDailyPairs;
+  const [en,definition,category,fr,es] = pairs[((day % pairs.length)+pairs.length)%pairs.length];
   const make = ([word,article,gender,ipa,text,translation],lang) => ({
    id:'daily-lexicon-'+lang+'-'+word,source:'curated',lang,word,article,gender,ipa,en,definition,category,pos:'noun',examples:[{text,en:translation}],tags:[],
   });
@@ -52080,11 +52081,11 @@ function O4({pair,cards}) {
     return jsxs('article',{'aria-label':E4[entry.lang],children:[
       jsx('p',{className:'entry-lang','data-language':entry.lang,children:E4[entry.lang]}),
       jsxs('div',{className:'entry-row',children:[
-        jsx('h3',{lang:entry.lang,children:jsx('button',{type:'button','aria-label':'Look up '+entry.word+' in the dictionary',title:card?'Already in Word Bank':'View entry',children:entry.article+' '+entry.word,
+        jsx('h3',{lang:entry.lang,children:jsx('button',{type:'button','aria-label':'Look up '+entry.word+' in the dictionary',title:card?'Already in Word Bank':'View entry',children:entry.article+(entry.article.endsWith('’')?'':' ')+entry.word,
           onClick:()=>{R.getState().setQuery(entry.word);focusLexiconSearch();}})}),
         jsx('button',{type:'button',className:'entry-audio','aria-label':'Hear '+entry.word+' in '+E4[entry.lang],onClick:()=>typeof speechSynthesis==='undefined'?toast('Pronunciation is unavailable on this device.'):F1(entry.word,entry.lang,entry.audioUrl),children:jsx(K,{name:'speaker',size:19})})
       ]}),
-      jsx('p',{className:'entry-ipa',children:'/'+entry.ipa+'/'}),
+      entry.ipa&&jsx('p',{className:'entry-ipa',children:'/'+entry.ipa+'/'}),
       jsx('p',{className:'entry-example',lang:entry.lang,children:entry.examples[0].text}),
       jsx('p',{className:'entry-translation',children:entry.examples[0].en}),
     ]},entry.lang);

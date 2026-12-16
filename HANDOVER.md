@@ -1,4 +1,4 @@
-# Lexicon v41 · Search history
+# Lexicon v42 · Language colours
 
 This is the static GitHub Pages app. The runtime file `reader.min.js` is checked in. Edit `app.js` and rebuild it with `node build.cjs` (esbuild 0.28.2; CLI alternative in that script). Bump the shell version in `sw.js` when shipping changes. Serve this folder over HTTP locally, e.g. `python3 -m http.server 8765`. The PWA requires an initial online install before offline use.
 
@@ -8,6 +8,12 @@ This is the static GitHub Pages app. The runtime file `reader.min.js` is checked
 - Dictionary starts with search and the bilingual daily word. Weekly review and category practice are in Word Bank. Games contains the puzzles, workouts and Word Relay. Retired campaign records survive backup and sync; there are no campaign controls or routes. Connections selections are marked and survive reload.
 - Category-scoped practice uses saved vocabulary. Cloze needs no IPA, audio or network. Extra practice logs its answers without resetting scheduled reviews. Pronunciation depends on device voices.
 - Regression checks covered Chromium desktop/touch emulation, saved-record upgrade, concurrent capture, offline reload and core lookup, provider failure/cache, both Connections modes, and four practice modes (speech mocked). Physical iPhone/desktop Safari and device audio were not tested.
+
+## v42 · Language colours and advanced daily words
+
+French is blue, Spanish orange and English purple. Language labels remain visible; word types, page fills and the primary action colour are unchanged.
+
+The Dictionary rotates through 16 advanced words with context-specific French and Spanish examples. Each translation opens the same reviewed sense; audio comes from device pronunciation, and no unverified phonetic transcriptions are displayed.
 
 ## v41 · Search history
 

@@ -37,6 +37,29 @@ add("04213626-n","side","noun","A position to the left or right of something.","
  ["côté","le","m","/ko.te/","Attends de l’autre côté de la rue.","Wait on the other side of the street.",null,"côtés"],
  ["lado","el","m","/ˈlado/","Espérame al otro lado de la calle.","Wait for me on the other side of the street.",null,"lados"]);
 
+/* Advanced daily words. Share the same reviewed sense with dictionary lookup. */
+const dailyPairs = [
+ ["equanimity","Steady calm when things go wrong.","",["équanimité","l’","f","","Elle a accueilli la nouvelle avec équanimité.","She took the news with equanimity."],["ecuanimidad","la","f","","Mantuvo la ecuanimidad durante todo el debate.","He kept his composure throughout the debate."]],
+ ["circumspection","Careful thought about the risks before acting or speaking.","",["circonspection","la","f","","Il a accueilli cette proposition avec circonspection.","He treated the proposal with caution."],["circunspección","la","f","","Conviene examinar la oferta con circunspección.","It’s wise to consider the offer carefully."]],
+ ["acerbity","A cutting or bitter quality in someone’s words or tone.","",["âpreté","l’","f","","L’âpreté de sa réponse m’a surpris.","The sharpness of his reply surprised me."],["acritud","la","f","","Le respondió con una acritud inesperada.","She answered him with unexpected bitterness."]],
+ ["obsequiousness","Excessive deference or flattery towards someone in power.","",["obséquiosité","l’","f","","Son obséquiosité envers le directeur mettait ses collègues mal à l’aise.","His excessive deference to the director made his colleagues uncomfortable."],["servilismo","el","m","","Su servilismo ante la jefa incomodaba al equipo.","His obsequiousness towards the boss made the team uncomfortable."]],
+ ["prolixity","The habit of using more words or detail than necessary.","",["prolixité","la","f","","La prolixité du rapport en masquait les conclusions.","The report’s wordiness obscured its conclusions."],["verbosidad","la","f","","La verbosidad del discurso diluyó el mensaje.","The speech’s wordiness diluted its message."]],
+ ["aporia","A point where an argument runs into a difficulty it cannot resolve.","",["aporie","l’","f","","Le raisonnement aboutit à une aporie.","The argument reaches an impasse."],["aporía","la","f","","El filósofo señaló una aporía en el argumento.","The philosopher pointed out an unresolved difficulty in the argument."]],
+ ["dissimulation","The deliberate concealment of feelings, motives or intentions.","",["dissimulation","la","f","","Il a tenté de cacher ses intentions par la dissimulation.","He tried to hide his intentions by keeping up a pretence."],["disimulo","el","m","","Escuchó la noticia y fingió indiferencia con gran disimulo.","She heard the news and skilfully hid her reaction."]],
+ ["intransigence","An unwillingness to compromise or change position.","",["intransigeance","l’","f","","L’intransigeance des deux parties a bloqué les négociations.","The two sides’ refusal to compromise stalled the talks."],["intransigencia","la","f","","La intransigencia de ambas partes impidió el acuerdo.","Neither side would compromise, so no agreement was reached."]],
+ ["perspicacity","The ability to see or understand what others miss.","",["perspicacité","la","f","","Sa perspicacité lui a permis de déceler une faille dans le raisonnement.","Her perceptiveness helped her spot a flaw in the reasoning."],["perspicacia","la","f","","Con gran perspicacia, detectó una contradicción en el informe.","She astutely spotted a contradiction in the report."]],
+ ["paucity","A scarcity or an unusually small amount of something.","",["rareté","la","f","","La rareté des témoignages complique l’enquête.","The scarcity of witness accounts complicates the inquiry."],["escasez","la","f","","La escasez de pruebas dificultó la investigación.","The lack of evidence made the investigation difficult."]],
+ ["recrimination","An accusation or expression of blame, often made in response to another accusation.","",["récrimination","la","f","","La réunion a dégénéré en échange de récriminations.","The meeting descended into mutual accusations."],["recriminación","la","f","","La discusión acabó en recriminaciones mutuas.","The discussion ended with both sides blaming each other."]],
+ ["disquiet","A feeling of worry or unease, often without a clear cause.","",["inquiétude","l’","f","","Cette annonce a suscité une vive inquiétude dans le quartier.","The announcement caused deep unease in the neighbourhood."],["desasosiego","el","m","","Aquel silencio le produjo un desasosiego difícil de explicar.","That silence left him with a hard-to-explain sense of unease."]],
+ ["lassitude","A feeling of weariness or a lack of physical or mental energy.","",["lassitude","la","f","","Une profonde lassitude s’est installée après des semaines de travail.","A deep weariness set in after weeks of work."],["lasitud","la","f","","Tras varios días sin dormir bien, la venció la lasitud.","After several nights of poor sleep, weariness overcame her."]],
+ ["pusillanimity","Lack of courage or resolve, especially when action is needed.","",["pusillanimité","la","f","","On lui a reproché sa pusillanimité au moment de prendre une décision.","He was criticised for losing his nerve when a decision had to be made."],["pusilanimidad","la","f","","Le reprocharon su pusilanimidad ante una decisión difícil.","They criticised him for lacking courage in the face of a difficult decision."]],
+ ["irascibility","A tendency to get angry easily.","",["irascibilité","l’","f","","Son irascibilité rendait les discussions difficiles.","His short temper made discussions difficult."],["irascibilidad","la","f","","Su irascibilidad complicaba cualquier desacuerdo.","Her irritability made any disagreement harder to handle."]],
+ ["vicissitude","A change in fortune or circumstances, especially a difficult one.","",["vicissitude","la","f","","Elle a traversé les vicissitudes de sa carrière sans perdre son humour.","She kept her sense of humour through the ups and downs of her career."],["vicisitud","la","f","","La familia supo adaptarse a las vicisitudes del negocio.","The family learnt to adapt to the ups and downs of the business."]],
+];
+for (const [en,definition,category,fr,es] of dailyPairs) {
+ add('daily-advanced-'+en,en,'noun',definition,category,fr,es);
+}
+
 /* Hand-reviewed bilingual entries for common verbs, short phrases and words
    where an unrestricted synset tends to give a specialised or misleading sense.
    Ordered strings, not bags of matching tokens. */
@@ -631,5 +654,5 @@ function snapshot(s,l){
   en:s.en==="English meaning"?s.definition:s.en,definition:s.definition,pos:s.pos,category,tags:category?[category]:[],
   source:s.source==="Wiktionary"?"online":"lexicon",lexicalSource:s.source,lexicalSourceUrl:s.source==="Wiktionary"?sourceURL(s.pageTitle):undefined};
 }
-globalThis.LexiconDictionary={normal,fold,strip,cleanQuery,canLookup,local,cached,online,nearby,snapshot,sourceURL,language:labels};
+globalThis.LexiconDictionary={dailyPairs,normal,fold,strip,cleanQuery,canLookup,local,cached,online,nearby,snapshot,sourceURL,language:labels};
 })();

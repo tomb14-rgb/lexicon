@@ -316,8 +316,12 @@ html .sheet .lex-settings-body input[type='time'],.lex-main .lex-bank-content .l
 
 /* Ink register. Visible language names/codes carry the meaning without colour.
    No coloured page fills. POS and gender remain secondary annotations. */
-html { --lx-en:#284f79; --lx-fr:#66458a; --lx-es:#08675e; }
-html[data-theme='dark'] { --lx-en:#a9cff7; --lx-fr:#d3b9fa; --lx-es:#84daca; }
+html { --lx-en:#633b87; --lx-fr:#244f87; --lx-es:#98410b; }
+html[data-theme='dark'] { --lx-en:#d3b9fa; --lx-fr:#a9cff7; --lx-es:#ffc184; }
+html[data-theme] { --chart-fr:var(--lx-fr); --chart-es:var(--lx-es); }
+html .lex-play-shell:is([data-language='en'],[data-language='fr'],[data-language='es']) .lex-play-dot {
+  background:var(--lx-language); border-color:transparent;
+}
 html :is([data-language='en'],.lang-en) { --lx-language:var(--lx-en); }
 html :is([data-language='fr'],.lang-fr) { --lx-language:var(--lx-fr); }
 html :is([data-language='es'],.lang-es) { --lx-language:var(--lx-es); }
