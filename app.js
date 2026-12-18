@@ -50162,10 +50162,10 @@ function t4({ puzzle: e, saved: t, id: n }) {
       z.tick();setMessage('');f(cell);m([cell]);
     };
   return (0, F.jsxs)(`div`, {
-    className: `mx-auto flex w-full max-w-[520px] flex-1 flex-col items-center gap-5 px-4 pt-3 pb-8`,
+    className: `lex-meles-play mx-auto flex w-full max-w-[520px] flex-1 flex-col items-center gap-5 px-4 pt-3 pb-8`,
     children: [
       (0, F.jsxs)(`div`, {
-        className: `text-center`,
+        className: `lex-meles-theme text-center`,
         children: [
           (0, F.jsx)(`div`, {
             className: `text-[13px] text-ink-3`,
@@ -50186,6 +50186,11 @@ function t4({ puzzle: e, saved: t, id: n }) {
           }),
         ],
       }),
+      F.jsx('div',{
+        className:'lex-meles-spelling',
+        'aria-live':'polite',
+        children:p.map(cell=>e.grid[cell]).join('')
+      }),
       (0, F.jsx)(
         `div`,
         {
@@ -50193,7 +50198,7 @@ function t4({ puzzle: e, saved: t, id: n }) {
           role:'group',
           'aria-label':'Word search grid',
           className: `lex-meles-grid w-full max-w-[400px] touch-none select-none`,
-          style: { gridTemplateColumns: `repeat(${e.size}, minmax(0,1fr))` },
+          style: { '--meles-ratio':e.size/rows, gridTemplateColumns: `repeat(${e.size}, minmax(0,1fr))` },
           onPointerDown: event => {
             if(x||drag.current||event.button!==0)return;
             const cell=T(event);
@@ -50247,7 +50252,7 @@ function t4({ puzzle: e, saved: t, id: n }) {
         },
       ),
       !x&&F.jsxs('div',{className:'lex-meles-controls',children:[
-        winding&&p.length>0&&F.jsx(J,{size:'sm',tone:'ghost',onClick:()=>{m([]);f(null);setMessage('');},children:'Clear selection'}),
+        winding&&p.length>0&&F.jsx(J,{size:'sm',tone:'ghost',onClick:()=>{m([]);f(null);setMessage('');},children:'Clear'}),
         F.jsx(J,{size:'sm',icon:'bulb',silent:true,disabled:!nextHint,
           onClick:()=>{
             if(!nextHint)return;
@@ -50257,10 +50262,11 @@ function t4({ puzzle: e, saved: t, id: n }) {
             setHintAnnouncement(`${e.grid[cell]} starts “${nextHint.en}”: row ${Math.floor(cell/e.size)+1}, column ${cell%e.size+1}.`);
             gridRef.current?.querySelector(`[data-cell="${cell}"]`)?.scrollIntoView({block:'nearest'});
             z.bookmark();
-          },children:nextHint?'Show a first letter':'All starts shown'}),
+          },'aria-label':nextHint?'Show a first letter':'All starts shown',children:nextHint?'Hint':'Hinted'}),
         F.jsx(J,{size:'sm',tone:'ghost',silent:true,onClick:()=>{z.click();u(true);C(a,s,'lost',true);},children:'Reveal all'})
       ]}),
-      !x&&F.jsx('p',{className:'lex-meles-feedback',role:'status',children:p.length?p.map(cell=>e.grid[cell]).join(''):message||hintAnnouncement}),
+
+      !x&&F.jsx('p',{className:'lex-meles-feedback',role:'status',children:message||hintAnnouncement}),
       (0, F.jsx)(`ul`, {
         className: `grid w-full gap-2 sm:grid-cols-2`,
         children: e.words.map((e) => {
