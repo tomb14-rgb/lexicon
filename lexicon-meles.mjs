@@ -1,24 +1,10 @@
-// Disjoint straight-line covers. Rotations, reflection and direction keep
-// the same endpoints/drag controls while varying where words start.
+// Full-cover themed paths. A spanning answer and every other word own
+// exactly one disjoint section of a seeded, continuous grid traversal.
 export const SIZE = 6;
-export const LAYOUT_VERSION = 2;
-const layouts = [
-  [[0,1,2,3],[4,10,16,22],[5,11,17,23,29],[6,7,8,9],[12,13,14,15],[18,19,20,21],[24,25,26,27,28],[30,31,32,33,34,35]],
-  [[0,1,2,3,4,5],[6,7,8,9,10,11],[12,13,14,15,16],[17,23,29,35],[18,19,20,21,22],[24,25,26,27,28],[30,31,32,33,34]],
-  [[0,6,12,18],[1,7,13,19],[2,8,14,20],[3,9,15,21],[4,10,16,22,28],[5,11,17,23,29],[24,25,26,27],[30,31,32,33,34,35]],
-  [[0,1,2,3,4],[5,11,17,23,29],[6,7,8,9],[10,16,22,28],[12,13,14,15],[18,19,20,21],[24,25,26,27],[30,31,32,33,34,35]],
-  [[0,6,12,18,24,30],[1,7,13,19,25,31],[2,8,14,20,26],[3,9,15,21,27],[4,10,16,22,28],[5,11,17,23,29],[32,33,34,35]],
-  [[0,6,12,18,24,30],[1,7,13,19,25,31],[2,8,14,20],[3,9,15,21],[4,10,16,22],[5,11,17,23],[26,27,28,29],[32,33,34,35]],
-  [[0,6,12,18,24,30],[1,2,3,4,5],[7,8,9,10],[11,17,23,29],[13,14,15,16],[19,20,21,22],[25,26,27,28],[31,32,33,34,35]],
-  [[0,1,2,3,4,5],[6,7,8,9,10],[11,17,23,29,35],[12,13,14,15],[16,22,28,34],[18,19,20,21],[24,25,26,27],[30,31,32,33]],
-  [[0,1,2,3,4,5],[6,7,8,9,10,11],[12,18,24,30],[13,14,15,16,17],[19,20,21,22,23],[25,26,27,28,29],[31,32,33,34,35]],
-  [[0,1,2,3],[4,10,16,22,28],[5,11,17,23,29],[6,12,18,24],[7,13,19,25],[8,14,20,26],[9,15,21,27],[30,31,32,33,34,35]],
-  [[0,1,2,3,4],[5,11,17,23],[6,7,8,9,10],[12,13,14,15,16],[18,19,20,21,22],[24,25,26,27,28,29],[30,31,32,33,34,35]],
-  [[0,1,2,3,4,5],[6,7,8,9,10,11],[12,13,14,15,16,17],[18,19,20,21,22,23],[24,25,26,27,28,29],[30,31,32,33,34,35]],
-];
+export const LAYOUT_VERSION = 3;
 function shuffle(list, random) {
   const values = [...list];
-  for(let i=values.length-1;i>0;i--){
+  for (let i=values.length-1;i>0;i--) {
     const j=Math.floor(random()*(i+1));
     [values[i],values[j]]=[values[j],values[i]];
   }
@@ -38,35 +24,81 @@ export function lineBetween(start,end,size=SIZE) {
   return Array.from({length:Math.max(Math.abs(x),Math.abs(y))+1},(_,i)=>
     (r+Math.sign(y)*i)*size+c+Math.sign(x)*i);
 }
-export function buildMeles(candidates, random) {
-  const groups=new Map(), seen=new Set();
-  for(const entry of shuffle(candidates,random)){
-    if(typeof entry.key!=='string'||!/^[A-ZÑ]{4,6}$/u.test(entry.key)||seen.has(entry.key))continue;
-    seen.add(entry.key);
-    const length=entry.key.length;
-    if(!groups.has(length))groups.set(length,[]);
-    groups.get(length).push(entry);
-  }
-  for(const layout of shuffle(layouts,random)){
-    const take=new Map(), chosen=[];
-    for(const cells of layout){
-      const size=cells.length,index=take.get(size)??0,entry=groups.get(size)?.[index];
-      if(!entry)break;
-      chosen.push(entry);take.set(size,index+1);
+export function adjacent(a,b,size=SIZE) {
+  return Number.isInteger(a)&&Number.isInteger(b)&&a!==b&&a>=0&&b>=0&&a<size*size&&b<size*size&&Math.abs(Math.floor(a/size)-Math.floor(b/size))<=1&&Math.abs(a%size-b%size)<=1;
+}
+export function extendsPath(path,cell,blocked,size=SIZE) {
+  if(blocked.has(cell)||!Number.isInteger(cell)||cell<0||cell>=size*size)return path;
+  if(!path.length)return [cell];
+  if(path.at(-1)===cell)return path;
+  if(path.at(-2)===cell)return path.slice(0,-1);
+  if(path.includes(cell)||!adjacent(path.at(-1),cell,size))return path;
+  return [...path,cell];
+}
+export function spans(cells,size=SIZE) {
+  const rows=cells.map(i=>Math.floor(i/size)), cols=cells.map(i=>i%size);
+  return (rows.includes(0)&&rows.includes(size-1))||(cols.includes(0)&&cols.includes(size-1));
+}
+function exactSubset(items,total) {
+  const sums=new Map([[0,[]]]);
+  for(const item of items) {
+    for(const [sum,words] of [...sums]) {
+      const next=sum+item.key.length;
+      if(next<=total&&!sums.has(next))sums.set(next,[...words,item]);
     }
-    if(chosen.length!==layout.length)continue;
-    const turn=Math.floor(random()*4), mirror=random()<.5;
-    const grid=Array(SIZE*SIZE).fill(null);
-    const words=layout.map((shape,i)=>{
-      const cells=shape.map(index=>transform(index,turn,mirror));
-      if(random()<.5) cells.reverse();
-      const entry=chosen[i];
-      cells.forEach((cell,j)=>{grid[cell]=entry.key[j];});
-      return {...entry,cells};
-    }).sort((a,b)=>a.key.length-b.key.length||a.key.localeCompare(b.key));
-    return {size:SIZE,grid,words,layoutVersion:LAYOUT_VERSION};
   }
-  return null;
+  return sums.get(total);
+}
+function snake() {
+  return Array.from({length:SIZE*SIZE},(_,i)=>{
+    const row=Math.floor(i/SIZE),col=i%SIZE;
+    return row*SIZE+(row%2?SIZE-1-col:col);
+  });
+}
+// Endpoint reversals preserve the complete path and create bends without
+// crossing diagonals. Keep the span as a distinct uninterrupted answer.
+function vary(path,random) {
+  for(let i=0;i<75;i++) {
+    if(random()<.5)path.reverse();
+    const end=path.at(-1);
+    const options=path.slice(0,-2).filter(cell=>adjacent(cell,end)&&lineBetween(cell,end)?.length===2&& (Math.floor(cell/SIZE)===Math.floor(end/SIZE)||cell%SIZE===end%SIZE));
+    if(options.length) {
+      const k=path.indexOf(options[Math.floor(random()*options.length)]);
+      path.splice(k+1,path.length,...path.slice(k+1).reverse());
+    }
+  }
+  return path;
+}
+export function buildMeles(candidates, random, spanningWord) {
+  if(!spanningWord||!/^[A-ZÑ]{6,16}$/u.test(spanningWord.key))return null;
+  const seen=new Set([spanningWord.key]), items=[];
+  for(const entry of shuffle(candidates,random)) {
+    if(typeof entry.key!=='string'||!/^[A-ZÑ]{4,10}$/u.test(entry.key)||seen.has(entry.key))continue;
+    seen.add(entry.key);items.push(entry);
+  }
+  const chosen=exactSubset(items,SIZE*SIZE-spanningWord.key.length);
+  if(!chosen)return null;
+  let path, ordered;
+  for(let attempt=0;attempt<80&&!ordered;attempt++) {
+    const traversal=vary(snake(),random), words=shuffle(chosen,random);
+    for(let i=0,offset=0;i<=words.length;i++) {
+      if(spans(traversal.slice(offset,offset+spanningWord.key.length))) {
+        path=traversal;ordered=[...words.slice(0,i),{...spanningWord,spangram:true},...words.slice(i)];break;
+      }
+      offset+=words[i]?.key.length??0;
+    }
+  }
+  if(!ordered){path=snake();ordered=[{...spanningWord,spangram:true},...shuffle(chosen,random)];}
+  const turn=Math.floor(random()*4),mirror=random()<.5,grid=Array(SIZE*SIZE).fill(null);
+  let offset=0;
+  const words=ordered.map(entry=>{
+    const cells=path.slice(offset,offset+entry.key.length).map(i=>transform(i,turn,mirror));
+    offset+=entry.key.length;
+    if(random()<.5)cells.reverse();
+    cells.forEach((cell,j)=>{grid[cell]=entry.key[j];});
+    return {...entry,cells};
+  }).sort((a,b)=>a.key.length-b.key.length||a.key.localeCompare(b.key));
+  return {size:SIZE,grid,words,layoutVersion:LAYOUT_VERSION};
 }
 export function availableHint(words, found, hinted) {
   return words.find(word=>!found.includes(word.key)&&!hinted.includes(word.cells[0]));

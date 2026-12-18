@@ -1,4 +1,4 @@
-import { LAYOUT_VERSION as melesLayoutVersion, buildMeles, lineBetween, availableHint } from './lexicon-meles.mjs';
+import { LAYOUT_VERSION as melesLayoutVersion, buildMeles, lineBetween, availableHint, extendsPath } from './lexicon-meles.mjs';
 import { TranslateScreen } from './lexicon-translate.mjs';
 import { mergeLegacyRecords, RELAY_UNLOCK, RELAY_XP, LANGS, languageName, bookmarkStatus, practiceCredit, mergePracticeIds, mergeRelay, relayQuestions } from './lexicon-progress.mjs';
 var e = Object.create,
@@ -47728,12 +47728,12 @@ function d2({ game: e, lang: t, open: n, onClose: r }) {
               (0, F.jsxs)(`p`, {
                 children: [
                   i,
-                  ` words run across or down, in either direction. On a new board, every letter belongs to exactly one answer.`,
+                  ` words follow neighbouring letters and can turn. Every letter belongs to exactly one answer on new boards.`,
                 ],
               }),
               (0, F.jsx)(`p`, {
                 className: `text-ink-2`,
-                children: `Their English meanings are listed below the grid. Drag across a word, or tap its first letter and then its last.`,
+                children: `Follow each path by dragging or tapping adjacent letters. Find the gold spanning word that links opposite edges. English clues are below the grid. Older boards use straight paths.`,
               }),
               (0, F.jsx)(`p`, {
                 className: `text-ink-2`,
@@ -49143,7 +49143,7 @@ function U2(lang,seed,library,number,avoid) {
     for(const item of S2(lang,library,excluded)){
       const term=C2(item.word);
       const key=Hm(term,lang);
-      if(/[\s'’-]/u.test(term)||key.length<4||key.length>6||item.pos!=='noun'||!item.en)continue;
+      if(/[\s'’-]/u.test(term)||key.length<4||key.length>10||item.pos!=='noun'||!item.en)continue;
       if(item.register&&item.register!=='neutral')continue;
       const tags=Ag({en:item.en,pos:item.pos,tags:item.tags??[],register:item.register,definition:undefined});
       if(tags.includes('slang')||tags.includes('phrases'))continue;
@@ -49159,7 +49159,12 @@ function U2(lang,seed,library,number,avoid) {
     const pools=Rf([...themed].filter(([,words])=>words.length>=6).sort(([a],[b])=>a.localeCompare(b)),rng);
     pools.push([null,mixed]);
     for(const [category,words] of pools){
-      const board=buildMeles(words,rng);
+      const topicWords={
+        people:['PERSONNES','PERSONAS'],body:['ANATOMIE','ANATOMÍA'],food:['NOURRITURE','ALIMENTOS'],home:['MAISON','VIVIENDA'],clothes:['VÊTEMENTS','VESTUARIO'],nature:['NATURE','NATURALEZA'],work:['TRAVAIL','TRABAJO'],culture:['CULTURE','CULTURA'],places:['ENDROITS','LUGARES']
+      };
+      const display=(topicWords[category]??['VOCABULAIRE','VOCABULARIO'])[lang==='fr'?0:1];
+      const theme=bg.get(category)?.name??'Mixed words';
+      const board=buildMeles(words,rng,{key:Hm(display,lang),display,en:theme});
       if(board)return {id:`strands:${lang}:${seed}`,lang,number,theme:bg.get(category)?.name??'Mixed words',...board};
     }
     if(!excluded?.size)break;
@@ -50093,7 +50098,8 @@ function t4({ puzzle: e, saved: t, id: n }) {
     [hintAnnouncement,setHintAnnouncement]=(0,y.useState)(''),
     gridRef=(0,y.useRef)(null), drag=(0,y.useRef)(null),
     v = W2(n, `strands`, r, e.number, t),
-    packed=e.layoutVersion===melesLayoutVersion,
+    packed=e.layoutVersion>=2,
+    winding=e.layoutVersion===melesLayoutVersion,
     nextHint=availableHint(e.words,a,s),
     creditFloor=i?.creditFloor??0,
     b = a.length === e.words.length,
@@ -50114,7 +50120,7 @@ function t4({ puzzle: e, saved: t, id: n }) {
       );
     },
     w = (t) => {
-      if (!t || t.length < 3) { setMessage('Choose two ends of a straight word.'); return; }
+      if (!t || t.length < 3) { setMessage(winding?'Connect neighbouring letters to make a word.':'Choose two ends of a straight word.'); return; }
       let n = t.map((t) => e.grid[t]).join(``),
         i = e.words.find(
           (e) =>
@@ -50128,7 +50134,7 @@ function t4({ puzzle: e, saved: t, id: n }) {
         (o(t),
           z.tile(t.length),
           t.length>creditFloor&&Xf(10),
-          setMessage(`${i.display.toLowerCase()} found.`),
+          setMessage(`${i.display.toLowerCase()} found${i.spangram?" · Spangram!":"."}`),
           P1(i.display.toLowerCase(), r),
           t.length === e.words.length && setTimeout(() => z.success(), 350),
           C(t, s, t.length === e.words.length ? `won` : `playing`));
@@ -50143,6 +50149,13 @@ function t4({ puzzle: e, saved: t, id: n }) {
     finish=path=>{w(path);f(null);m([]);},
     tap=cell=>{
       if(x||S.has(cell))return;
+      if(winding){
+        const path=extendsPath(p,cell,S,e.size);
+        if(path===p)return;
+        z.tick();setMessage('');m(path);f(null);
+        if(e.words.some(word=>!a.includes(word.key)&&(word.cells.join()===path.join()||[...word.cells].reverse().join()===path.join())))finish(path);
+        return;
+      }
       if(d!==null&&d!==cell){finish(lineBetween(d,cell,e.size));return;}
       if(d===cell){f(null);m([]);return;}
       z.tick();setMessage('');f(cell);m([cell]);
@@ -50185,8 +50198,8 @@ function t4({ puzzle: e, saved: t, id: n }) {
             const cell=T(event);
             if(cell===null||S.has(cell))return;
             event.currentTarget.setPointerCapture(event.pointerId);
-            drag.current={id:event.pointerId,start:cell,end:cell,moved:false,anchor:d};
-            if(d===null){setMessage('');m([cell]);}
+            drag.current={id:event.pointerId,start:cell,end:cell,moved:false,anchor:d,path:[cell]};
+            if(!winding&&d===null){setMessage('');m([cell]);}
           },
           onPointerMove: event => {
             const gesture=drag.current;
@@ -50195,48 +50208,58 @@ function t4({ puzzle: e, saved: t, id: n }) {
             if(cell===null||cell===gesture.end)return;
             gesture.end=cell;
             gesture.moved=true;
-            const path=lineBetween(gesture.start,cell,e.size);
-            m(path??[gesture.start]);
+            if(winding){
+              gesture.path=extendsPath(gesture.path,cell,S,e.size);
+              m(gesture.path);
+            }else{
+              const path=lineBetween(gesture.start,cell,e.size);
+              m(path??[gesture.start]);
+            }
           },
           onPointerUp: event => {
             const gesture=drag.current;
             if(!gesture||gesture.id!==event.pointerId)return;
             drag.current=null;
             const cell=T(event);
-            if(gesture.moved){finish(lineBetween(gesture.start,cell,e.size));return;}
+            if(gesture.moved){finish(winding?extendsPath(gesture.path,cell,S,e.size):lineBetween(gesture.start,cell,e.size));return;}
             if(cell!==null)tap(cell);
             else {f(null);m([]);}
           },
           onPointerCancel: event=>{if(drag.current?.id===event.pointerId){drag.current=null;f(null);m([]);}},
-          children:e.grid.map((letter,cell)=>{
+          children:[winding&&F.jsx('svg',{
+            className:'lex-meles-trails','aria-hidden':true,viewBox:`0 0 ${e.size} ${e.size}`,
+            children:[...e.words.filter(word=>a.includes(word.key)||l).map(word=>({cells:word.cells,color:word.spangram?'#e8b849':melesWordColours[e.words.indexOf(word)%melesWordColours.length],key:word.key})),{cells:p,color:'var(--signal-ink)',key:'selection'}].filter(trail=>trail.cells.length>1).map(trail=>F.jsx('polyline',{points:trail.cells.map(cell=>`${cell%e.size+.5},${Math.floor(cell/e.size)+.5}`).join(' '),fill:'none',stroke:trail.color,strokeWidth:.27,strokeLinecap:'round',strokeLinejoin:'round'},trail.key))
+          }),...e.grid.map((letter,cell)=>{
             const solved=S.get(cell), selected=p.includes(cell);
             const hinted=s.includes(cell)&&solved===undefined;
             return F.jsx('button',{
               type:'button','data-cell':cell,'data-found':solved!==undefined||undefined,
-              'data-hinted':hinted||undefined,'aria-pressed':selected,
+              'data-hinted':hinted||undefined,'data-spangram':solved!==undefined&&e.words[solved].spangram||undefined,'aria-pressed':selected,
               'aria-label':`${letter}, row ${Math.floor(cell/e.size)+1}, column ${cell%e.size+1}${hinted?', word starts here':''}${solved!==undefined?', found':''}`,
               disabled:x||solved!==undefined,
               className:q('grid aspect-square place-items-center rounded-[8px] font-semibold lex-meles-cell',solved!==undefined?'tile':selected?'key-accent':'keycap text-ink'),
-              style:solved===undefined?undefined:{backgroundColor:melesWordColours[solved%melesWordColours.length]},
+              style:solved===undefined?undefined:{backgroundColor:e.words[solved].spangram?"#e8b849":melesWordColours[solved%melesWordColours.length]},
               onClick:event=>{if(event.detail===0)tap(cell);},
               children:letter
             },cell);
-          }),
+          })],
         },
       ),
       !x&&F.jsxs('div',{className:'lex-meles-controls',children:[
+        winding&&p.length>0&&F.jsx(J,{size:'sm',tone:'ghost',onClick:()=>{m([]);f(null);setMessage('');},children:'Clear selection'}),
         F.jsx(J,{size:'sm',icon:'bulb',silent:true,disabled:!nextHint,
           onClick:()=>{
             if(!nextHint)return;
             const cell=nextHint.cells[0], hinted=[...s,cell];
-            z.bookmark();c(hinted);C(a,hinted,'playing');
-            setMessage('');
+            c(hinted);C(a,hinted,'playing');
+            f(null);m([]);setMessage('');
             setHintAnnouncement(`${e.grid[cell]} starts “${nextHint.en}”: row ${Math.floor(cell/e.size)+1}, column ${cell%e.size+1}.`);
             gridRef.current?.querySelector(`[data-cell="${cell}"]`)?.scrollIntoView({block:'nearest'});
+            z.bookmark();
           },children:nextHint?'Show a first letter':'All starts shown'}),
         F.jsx(J,{size:'sm',tone:'ghost',silent:true,onClick:()=>{z.click();u(true);C(a,s,'lost',true);},children:'Reveal all'})
       ]}),
-      !x&&F.jsx('p',{className:'lex-meles-feedback',role:'status',children:message||hintAnnouncement}),
+      !x&&F.jsx('p',{className:'lex-meles-feedback',role:'status',children:p.length?p.map(cell=>e.grid[cell]).join(''):message||hintAnnouncement}),
       (0, F.jsx)(`ul`, {
         className: `grid w-full gap-2 sm:grid-cols-2`,
         children: e.words.map((e, t) => {
@@ -50252,7 +50275,7 @@ function t4({ puzzle: e, saved: t, id: n }) {
                 (0, F.jsx)(`span`, {
                   className: `size-2.5 shrink-0 rounded-full`,
                   style: {
-                    background: n ? melesWordColours[t % melesWordColours.length] : `var(--fill-strong)`,
+                    background: e.spangram ? "#e8b849" : n ? melesWordColours[t % melesWordColours.length] : `var(--fill-strong)`,
                   },
                 }),
                 (0, F.jsxs)(`span`, {
@@ -50263,7 +50286,7 @@ function t4({ puzzle: e, saved: t, id: n }) {
                         `block truncate text-[14px]`,
                         n ? `text-ink-2` : `text-ink`,
                       ),
-                      children: e.en,
+                      children: e.spangram ? "Spangram · " + e.en : e.en,
                     }),
                     n
                       ? (0, F.jsxs)(`button`, {
@@ -50318,7 +50341,7 @@ function n4({
   avoid: s,
 }) {
   const previous=a?.progress?.puzzle;
-  const rebuild=e==='strands'&&previous&&previous.layoutVersion!==melesLayoutVersion&&a.status==='playing';
+  const rebuild=e==='strands'&&previous&&previous.layoutVersion!==melesLayoutVersion&&a.status==='playing'&&(!a.progress?.found?.length||previous.layoutVersion<2);
   let c = rebuild?null:previous,
     [l, u] = (0, y.useState)(c ?? null),
     [d, f] = (0, y.useState)(!1);

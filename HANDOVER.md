@@ -1,4 +1,4 @@
-# Lexicon v42 · Language colours
+# Lexicon v44 · Winding word searches
 
 This is the static GitHub Pages app. The runtime file `reader.min.js` is checked in. Edit `app.js` and rebuild it with `node build.cjs` (esbuild 0.28.2; CLI alternative in that script). Bump the shell version in `sw.js` when shipping changes. Serve this folder over HTTP locally, e.g. `python3 -m http.server 8765`. The PWA requires an initial online install before offline use.
 
@@ -8,6 +8,12 @@ This is the static GitHub Pages app. The runtime file `reader.min.js` is checked
 - Dictionary starts with search and the bilingual daily word. Weekly review and category practice are in Word Bank. Games contains the puzzles, workouts and Word Relay. Retired campaign records survive backup and sync; there are no campaign controls or routes. Connections selections are marked and survive reload.
 - Category-scoped practice uses saved vocabulary. Cloze needs no IPA, audio or network. Extra practice logs its answers without resetting scheduled reviews. Pronunciation depends on device voices.
 - Regression checks covered Chromium desktop/touch emulation, saved-record upgrade, concurrent capture, offline reload and core lookup, provider failure/cache, both Connections modes, and four practice modes (speech mocked). Physical iPhone/desktop Safari and device audio were not tested.
+
+## v44 · Winding word searches
+
+- New French and Spanish 6 × 6 boards are exact covers of the grid with winding, adjacent-letter paths. One gold spangram describes the theme and touches opposite edges. Swipe along a path or tap its letters in order; a selection can backtrack. Found paths remain linked and English clues retain their existing learning role.
+- The first-letter hint marks the precise starting tile with a high-contrast dashed ring and reveals the initial beside the clue, including after reload. Hinting clears a partial selection. Completed legacy rounds and in-progress v2 rounds with found words retain their original straight-line layout.
+- Validation: 800 deterministic bilingual boards, complete cell coverage, spanning answers, legal paths, reverse selection and hint exhaustion. Full solves in mobile Chromium (taps) and WebKit (dragging), with hints restored after reload in WebKit. Physical iPhone testing remains outstanding.
 
 ## v43 · Mots mêlés / Sopa de letras
 

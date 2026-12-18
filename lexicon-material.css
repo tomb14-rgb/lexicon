@@ -390,3 +390,14 @@ html .lex-main .lx-dict-pos {
 .lex-meles-controls { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
 .lex-meles-controls button { min-height:44px; }
 .lex-meles-feedback { min-height:1.4em; margin-top:-12px; text-align:center; color:var(--ink-2); overflow-wrap:anywhere; }
+/* The spanning answer has a dedicated gold colour. Hint ring remains visible
+   in both themes and even when the hinted cell is selected. */
+.lex-meles-grid .lex-meles-cell[data-hinted]:not([data-found]) {
+  outline: 3px dashed #d79418 !important; outline-offset: -4px !important;
+  box-shadow: inset 0 0 0 5px #f4d18a55 !important;
+}
+.lex-meles-grid .lex-meles-cell[data-hinted]::after { background:#d79418; width:8px; height:8px; }
+.lex-meles-grid .lex-meles-cell[data-spangram] { background:#e8b849 !important; color:#271b06 !important; }
+.lex-meles-grid { position:relative; isolation:isolate; display:grid; }
+.lex-meles-trails { position:absolute; inset:8px; width:calc(100% - 16px); height:calc(100% - 16px); pointer-events:none; z-index:0; }
+.lex-meles-grid .lex-meles-cell { z-index:1; }
