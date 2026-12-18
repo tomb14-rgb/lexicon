@@ -50085,7 +50085,7 @@ function Q2({ puzzle: e, saved: t, id: n }) {
     ],
   });
 }
-const melesWordColours=['#f0ca7e','#aed49f','#a8caeb','#d2b9e8','#f1b1a3','#96d8ce','#d7d999','#edb9d4'];
+const melesWordColour='#8ec9e8', melesSpanColour='#f1cb53';
 function t4({ puzzle: e, saved: t, id: n }) {
   let r = e.lang,
     i = t?.progress,
@@ -50099,7 +50099,8 @@ function t4({ puzzle: e, saved: t, id: n }) {
     gridRef=(0,y.useRef)(null), drag=(0,y.useRef)(null),
     v = W2(n, `strands`, r, e.number, t),
     packed=e.layoutVersion>=2,
-    winding=e.layoutVersion===melesLayoutVersion,
+    winding=e.layoutVersion>=3,
+    rows=e.rows??e.size,
     nextHint=availableHint(e.words,a,s),
     creditFloor=i?.creditFloor??0,
     b = a.length === e.words.length,
@@ -50150,13 +50151,13 @@ function t4({ puzzle: e, saved: t, id: n }) {
     tap=cell=>{
       if(x||S.has(cell))return;
       if(winding){
-        const path=extendsPath(p,cell,S,e.size);
+        const path=extendsPath(p,cell,S,e.size,rows);
         if(path===p)return;
         z.tick();setMessage('');m(path);f(null);
         if(e.words.some(word=>!a.includes(word.key)&&(word.cells.join()===path.join()||[...word.cells].reverse().join()===path.join())))finish(path);
         return;
       }
-      if(d!==null&&d!==cell){finish(lineBetween(d,cell,e.size));return;}
+      if(d!==null&&d!==cell){finish(lineBetween(d,cell,e.size,rows));return;}
       if(d===cell){f(null);m([]);return;}
       z.tick();setMessage('');f(cell);m([cell]);
     };
@@ -50209,10 +50210,10 @@ function t4({ puzzle: e, saved: t, id: n }) {
             gesture.end=cell;
             gesture.moved=true;
             if(winding){
-              gesture.path=extendsPath(gesture.path,cell,S,e.size);
+              gesture.path=extendsPath(gesture.path,cell,S,e.size,rows);
               m(gesture.path);
             }else{
-              const path=lineBetween(gesture.start,cell,e.size);
+              const path=lineBetween(gesture.start,cell,e.size,rows);
               m(path??[gesture.start]);
             }
           },
@@ -50221,14 +50222,14 @@ function t4({ puzzle: e, saved: t, id: n }) {
             if(!gesture||gesture.id!==event.pointerId)return;
             drag.current=null;
             const cell=T(event);
-            if(gesture.moved){finish(winding?extendsPath(gesture.path,cell,S,e.size):lineBetween(gesture.start,cell,e.size));return;}
+            if(gesture.moved){finish(winding?extendsPath(gesture.path,cell,S,e.size,rows):lineBetween(gesture.start,cell,e.size,rows));return;}
             if(cell!==null)tap(cell);
             else {f(null);m([]);}
           },
           onPointerCancel: event=>{if(drag.current?.id===event.pointerId){drag.current=null;f(null);m([]);}},
           children:[winding&&F.jsx('svg',{
-            className:'lex-meles-trails','aria-hidden':true,viewBox:`0 0 ${e.size} ${e.size}`,
-            children:[...e.words.filter(word=>a.includes(word.key)||l).map(word=>({cells:word.cells,color:word.spangram?'#e8b849':melesWordColours[e.words.indexOf(word)%melesWordColours.length],key:word.key})),{cells:p,color:'var(--signal-ink)',key:'selection'}].filter(trail=>trail.cells.length>1).map(trail=>F.jsx('polyline',{points:trail.cells.map(cell=>`${cell%e.size+.5},${Math.floor(cell/e.size)+.5}`).join(' '),fill:'none',stroke:trail.color,strokeWidth:.27,strokeLinecap:'round',strokeLinejoin:'round'},trail.key))
+            className:'lex-meles-trails','aria-hidden':true,viewBox:`0 0 ${e.size} ${rows}`,preserveAspectRatio:'none',
+            children:[...e.words.filter(word=>a.includes(word.key)||l).map(word=>({cells:word.cells,color:word.spangram?melesSpanColour:melesWordColour,key:word.key})),{cells:p,color:'var(--signal-ink)',key:'selection'}].filter(trail=>trail.cells.length>1).map(trail=>F.jsx('polyline',{points:trail.cells.map(cell=>`${cell%e.size+.5},${Math.floor(cell/e.size)+.5}`).join(' '),fill:'none',stroke:trail.color,strokeWidth:.27,strokeLinecap:'round',strokeLinejoin:'round'},trail.key))
           }),...e.grid.map((letter,cell)=>{
             const solved=S.get(cell), selected=p.includes(cell);
             const hinted=s.includes(cell)&&solved===undefined;
@@ -50238,7 +50239,7 @@ function t4({ puzzle: e, saved: t, id: n }) {
               'aria-label':`${letter}, row ${Math.floor(cell/e.size)+1}, column ${cell%e.size+1}${hinted?', word starts here':''}${solved!==undefined?', found':''}`,
               disabled:x||solved!==undefined,
               className:q('grid aspect-square place-items-center rounded-[8px] font-semibold lex-meles-cell',solved!==undefined?'tile':selected?'key-accent':'keycap text-ink'),
-              style:solved===undefined?undefined:{backgroundColor:e.words[solved].spangram?"#e8b849":melesWordColours[solved%melesWordColours.length]},
+              style:solved===undefined?undefined:{backgroundColor:e.words[solved].spangram?melesSpanColour:melesWordColour},
               onClick:event=>{if(event.detail===0)tap(cell);},
               children:letter
             },cell);
@@ -50262,7 +50263,7 @@ function t4({ puzzle: e, saved: t, id: n }) {
       !x&&F.jsx('p',{className:'lex-meles-feedback',role:'status',children:p.length?p.map(cell=>e.grid[cell]).join(''):message||hintAnnouncement}),
       (0, F.jsx)(`ul`, {
         className: `grid w-full gap-2 sm:grid-cols-2`,
-        children: e.words.map((e, t) => {
+        children: e.words.map((e) => {
           let n = a.includes(e.key) || l;
           return (0, F.jsxs)(
             `li`,
@@ -50275,7 +50276,7 @@ function t4({ puzzle: e, saved: t, id: n }) {
                 (0, F.jsx)(`span`, {
                   className: `size-2.5 shrink-0 rounded-full`,
                   style: {
-                    background: e.spangram ? "#e8b849" : n ? melesWordColours[t % melesWordColours.length] : `var(--fill-strong)`,
+                    background: e.spangram ? melesSpanColour : n ? melesWordColour : `var(--fill-strong)`,
                   },
                 }),
                 (0, F.jsxs)(`span`, {

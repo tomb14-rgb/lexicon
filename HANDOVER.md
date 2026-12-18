@@ -1,4 +1,4 @@
-# Lexicon v44 · Winding word searches
+# Lexicon v45 · 48-letter word searches
 
 This is the static GitHub Pages app. The runtime file `reader.min.js` is checked in. Edit `app.js` and rebuild it with `node build.cjs` (esbuild 0.28.2; CLI alternative in that script). Bump the shell version in `sw.js` when shipping changes. Serve this folder over HTTP locally, e.g. `python3 -m http.server 8765`. The PWA requires an initial online install before offline use.
 
@@ -8,6 +8,11 @@ This is the static GitHub Pages app. The runtime file `reader.min.js` is checked
 - Dictionary starts with search and the bilingual daily word. Weekly review and category practice are in Word Bank. Games contains the puzzles, workouts and Word Relay. Retired campaign records survive backup and sync; there are no campaign controls or routes. Connections selections are marked and survive reload.
 - Category-scoped practice uses saved vocabulary. Cloze needs no IPA, audio or network. Extra practice logs its answers without resetting scheduled reviews. Pronunciation depends on device voices.
 - Regression checks covered Chromium desktop/touch emulation, saved-record upgrade, concurrent capture, offline reload and core lookup, provider failure/cache, both Connections modes, and four practice modes (speech mocked). Physical iPhone/desktop Safari and device audio were not tested.
+
+## v45 · 6 × 8 word searches
+
+- New French and Spanish boards have six columns and eight rows. Regular solved paths are blue and the spanning word is yellow. All 48 letters belong to exactly one answer.
+- Existing saved boards retain their dimensions when already played. New puzzles use the rectangular generator. All 800 generated-board checks pass; both languages were solved with tapping and verified for hint and colour behaviour in a mobile-sized Chromium browser.
 
 ## v44 · Winding word searches
 

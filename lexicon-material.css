@@ -397,7 +397,9 @@ html .lex-main .lx-dict-pos {
   box-shadow: inset 0 0 0 5px #f4d18a55 !important;
 }
 .lex-meles-grid .lex-meles-cell[data-hinted]::after { background:#d79418; width:8px; height:8px; }
-.lex-meles-grid .lex-meles-cell[data-spangram] { background:#e8b849 !important; color:#271b06 !important; }
+.lex-meles-grid .lex-meles-cell[data-spangram] { background:#f1cb53 !important; color:#271b06 !important; }
 .lex-meles-grid { position:relative; isolation:isolate; display:grid; }
 .lex-meles-trails { position:absolute; inset:8px; width:calc(100% - 16px); height:calc(100% - 16px); pointer-events:none; z-index:0; }
 .lex-meles-grid .lex-meles-cell { z-index:1; }
+
+.lex-meles-grid .lex-meles-cell[data-found]:not([data-spangram]) { background:#8ec9e8 !important; color:#122e43 !important; }
