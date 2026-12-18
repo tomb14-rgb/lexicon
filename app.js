@@ -50192,7 +50192,7 @@ function t4({ puzzle: e, saved: t, id: n }) {
           ref:gridRef,
           role:'group',
           'aria-label':'Word search grid',
-          className: `well lex-meles-grid grid w-full max-w-[400px] touch-none gap-1 rounded-[18px] p-2 select-none`,
+          className: `lex-meles-grid w-full max-w-[400px] touch-none select-none`,
           style: { gridTemplateColumns: `repeat(${e.size}, minmax(0,1fr))` },
           onPointerDown: event => {
             if(x||drag.current||event.button!==0)return;
@@ -50200,7 +50200,7 @@ function t4({ puzzle: e, saved: t, id: n }) {
             if(cell===null||S.has(cell))return;
             event.currentTarget.setPointerCapture(event.pointerId);
             drag.current={id:event.pointerId,start:cell,end:cell,moved:false,anchor:d,path:[cell]};
-            if(!winding&&d===null){setMessage('');m([cell]);}
+            if(d===null&&!p.length){setMessage('');m([cell]);}
           },
           onPointerMove: event => {
             const gesture=drag.current;
@@ -50227,9 +50227,9 @@ function t4({ puzzle: e, saved: t, id: n }) {
             else {f(null);m([]);}
           },
           onPointerCancel: event=>{if(drag.current?.id===event.pointerId){drag.current=null;f(null);m([]);}},
-          children:[winding&&F.jsx('svg',{
+          children:[F.jsx('svg',{
             className:'lex-meles-trails','aria-hidden':true,viewBox:`0 0 ${e.size} ${rows}`,preserveAspectRatio:'none',
-            children:[...e.words.filter(word=>a.includes(word.key)||l).map(word=>({cells:word.cells,color:word.spangram?melesSpanColour:melesWordColour,key:word.key})),{cells:p,color:'var(--signal-ink)',key:'selection'}].filter(trail=>trail.cells.length>1).map(trail=>F.jsx('polyline',{points:trail.cells.map(cell=>`${cell%e.size+.5},${Math.floor(cell/e.size)+.5}`).join(' '),fill:'none',stroke:trail.color,strokeWidth:.27,strokeLinecap:'round',strokeLinejoin:'round'},trail.key))
+            children:[...e.words.filter(word=>a.includes(word.key)||l).map(word=>({cells:word.cells,color:word.spangram?melesSpanColour:melesWordColour,key:word.key})),{cells:p,color:'var(--meles-active)',key:'selection'}].filter(trail=>trail.cells.length>1).map(trail=>F.jsx('polyline',{points:trail.cells.map(cell=>`${cell%e.size+.5},${Math.floor(cell/e.size)+.5}`).join(' '),fill:'none',stroke:trail.color,strokeWidth:.22,strokeLinecap:'round',strokeLinejoin:'round'},trail.key))
           }),...e.grid.map((letter,cell)=>{
             const solved=S.get(cell), selected=p.includes(cell);
             const hinted=s.includes(cell)&&solved===undefined;
@@ -50238,10 +50238,10 @@ function t4({ puzzle: e, saved: t, id: n }) {
               'data-hinted':hinted||undefined,'data-spangram':solved!==undefined&&e.words[solved].spangram||undefined,'aria-pressed':selected,
               'aria-label':`${letter}, row ${Math.floor(cell/e.size)+1}, column ${cell%e.size+1}${hinted?', word starts here':''}${solved!==undefined?', found':''}`,
               disabled:x||solved!==undefined,
-              className:q('grid aspect-square place-items-center rounded-[8px] font-semibold lex-meles-cell',solved!==undefined?'tile':selected?'key-accent':'keycap text-ink'),
-              style:solved===undefined?undefined:{backgroundColor:e.words[solved].spangram?melesSpanColour:melesWordColour},
+              className:'lex-meles-cell',
+              style:solved===undefined?undefined:{'--meles-found':e.words[solved].spangram?melesSpanColour:melesWordColour},
               onClick:event=>{if(event.detail===0)tap(cell);},
-              children:letter
+              children:F.jsx('span',{children:letter})
             },cell);
           })],
         },

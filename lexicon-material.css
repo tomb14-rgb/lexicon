@@ -377,29 +377,34 @@ html .lex-main .lx-dict-pos {
 .lex-history-confirm p { flex:1 0 100%; }
 .lex-history-pill { border-radius:var(--r-ctl); min-height:44px; padding:4px 10px; }
 
-/* Mots mêlés: explicit tile cues work without generated utility rings. */
-.lex-meles-cell { min-width:0; position:relative; font-size:clamp(16px,5vw,23px); cursor:pointer; }
-.lex-meles-cell:disabled { opacity:1; cursor:default; }
-.lex-meles-cell[data-found] { color:#171713; }
-.lex-meles-cell[data-hinted] { outline:3px solid var(--lx-language,var(--signal-ink)); outline-offset:-3px; }
-.lex-meles-cell[data-hinted]::after {
-  content:""; position:absolute; right:5px; bottom:5px; width:6px; height:6px;
-  border-radius:50%; background:var(--lx-language,var(--signal-ink));
+
+/* Full square touch targets, with visible circles on the same centres as the SVG. */
+.lex-meles-grid {
+  --meles-active:#dcd4bc;
+  display:grid; position:relative; isolation:isolate; gap:0;
+  padding:0; touch-action:none; -webkit-touch-callout:none;
 }
-.lex-meles-cell:focus-visible { outline:2px solid var(--signal-ink); outline-offset:1px; }
+.lex-meles-trails {
+  position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
+}
+.lex-meles-grid .lex-meles-cell {
+  display:grid; place-items:center; position:relative; z-index:1;
+  width:100%; min-width:0; aspect-ratio:1; padding:0; border:0;
+  background:transparent; color:var(--ink); box-shadow:none;
+  font:500 clamp(20px,5.6vw,26px)/1 var(--sans); cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.lex-meles-cell > span {
+  display:grid; place-items:center; width:76%; aspect-ratio:1;
+  border-radius:50%; pointer-events:none;
+}
+.lex-meles-grid .lex-meles-cell:disabled { opacity:1; cursor:default; }
+.lex-meles-cell:is([aria-pressed=true],[data-found]) > span {
+  background:var(--meles-found,var(--meles-active)); color:#102337;
+  -webkit-text-fill-color:#102337;
+}
+.lex-meles-cell[data-hinted] > span { outline:2px dashed currentColor; outline-offset:1px; }
+.lex-meles-cell:focus-visible > span { outline:2px solid var(--signal-ink); outline-offset:2px; }
 .lex-meles-controls { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
 .lex-meles-controls button { min-height:44px; }
 .lex-meles-feedback { min-height:1.4em; margin-top:-12px; text-align:center; color:var(--ink-2); overflow-wrap:anywhere; }
-/* The spanning answer has a dedicated gold colour. Hint ring remains visible
-   in both themes and even when the hinted cell is selected. */
-.lex-meles-grid .lex-meles-cell[data-hinted]:not([data-found]) {
-  outline: 3px dashed #d79418 !important; outline-offset: -4px !important;
-  box-shadow: inset 0 0 0 5px #f4d18a55 !important;
-}
-.lex-meles-grid .lex-meles-cell[data-hinted]::after { background:#d79418; width:8px; height:8px; }
-.lex-meles-grid .lex-meles-cell[data-spangram] { background:#f1cb53 !important; color:#271b06 !important; }
-.lex-meles-grid { position:relative; isolation:isolate; display:grid; }
-.lex-meles-trails { position:absolute; inset:8px; width:calc(100% - 16px); height:calc(100% - 16px); pointer-events:none; z-index:0; }
-.lex-meles-grid .lex-meles-cell { z-index:1; }
-
-.lex-meles-grid .lex-meles-cell[data-found]:not([data-spangram]) { background:#8ec9e8 !important; color:#122e43 !important; }
